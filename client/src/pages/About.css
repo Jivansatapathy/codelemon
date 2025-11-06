@@ -1,0 +1,18 @@
+/* About page styles */
+.About {
+  padding: var(--spacing-2xl) 0;
+  min-height: 60vh;
+}
+
+.About__title {
+  text-align: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.About__text {
+  text-align: center;
+  color: var(--neutral-700);
+  max-width: 800px;
+  margin: 0 auto;
+}
+

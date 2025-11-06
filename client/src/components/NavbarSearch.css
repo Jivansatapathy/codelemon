@@ -1,0 +1,145 @@
+/* NavbarSearch component styles - Search input with suggestions overlay, glassmorphism effect, mobile responsiveness */
+.NavbarSearch {
+  position: relative;
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+  width: 100%;
+  max-width: 350px;
+}
+
+.NavbarSearch__input-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.NavbarSearch__input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 14px;
+  transition: border-color var(--transition-default), box-shadow var(--transition-default), background-color var(--transition-default);
+}
+
+.NavbarSearch__input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.NavbarSearch__input:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.NavbarSearch__input:focus {
+  border-color: rgba(255, 255, 255, 0.5);
+  background-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+  outline: none;
+}
+
+.NavbarSearch__suggestions {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-height: 320px;
+  overflow-y: auto;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  list-style: none;
+  z-index: 1000;
+  margin: 0;
+  padding: var(--spacing-sm) 0;
+}
+
+.NavbarSearch__suggestion-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color var(--transition-default);
+  color: var(--neutral-900);
+}
+
+.NavbarSearch__suggestion-item:hover,
+.NavbarSearch__suggestion-item--active {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.NavbarSearch__suggestion-name {
+  font-weight: 500;
+  color: var(--neutral-900);
+}
+
+.NavbarSearch__suggestion-tag {
+  font-size: 12px;
+  color: var(--neutral-700);
+  background-color: rgba(0, 0, 0, 0.08);
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-left: var(--spacing-sm);
+}
+
+.NavbarSearch__button {
+  padding: 10px 20px;
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: transform var(--transition-default), box-shadow var(--transition-default), background-color var(--transition-default), border-color var(--transition-default);
+  white-space: nowrap;
+}
+
+.NavbarSearch__button:hover {
+  transform: translateY(-2px);
+  background-color: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.NavbarSearch__button:active {
+  transform: translateY(0);
+}
+
+/* Mobile styles */
+@media (max-width: 767px) {
+  .NavbarSearch {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .NavbarSearch__input-wrapper {
+    width: 100%;
+  }
+
+  .NavbarSearch__suggestions {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-height: 60vh;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .NavbarSearch__button {
+    width: 100%;
+  }
+}
+

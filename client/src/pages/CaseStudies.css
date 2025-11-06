@@ -1,0 +1,16 @@
+/* CaseStudies page styles */
+.CaseStudies {
+  padding: var(--spacing-2xl) 0;
+  min-height: 60vh;
+}
+
+.CaseStudies__title {
+  text-align: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.CaseStudies__subtitle {
+  text-align: center;
+  color: var(--neutral-700);
+}
+
