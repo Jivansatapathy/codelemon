@@ -1,0 +1,405 @@
+/* Working Process Section Styles */
+
+/* Desktop Working Process Section */
+.working-process {
+  padding: 80px 0 120px 0;
+  background: #f8f9fa;
+  position: relative;
+  min-height: 140vh;
+}
+
+.working-process-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  gap: 4rem;
+  align-items: flex-start;
+}
+
+.working-process-content {
+  position: sticky;
+  top: 120px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  flex: 1;
+  min-width: 0;
+  justify-content: space-around;
+  align-self: flex-start;
+}
+
+.working-process-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #e9ecef;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #495057;
+  margin-bottom: 1.5rem;
+}
+
+.working-process-badge-icon {
+  font-size: 0.8rem;
+  color: #495057;
+  display: inline-block;
+}
+
+.working-process-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #212529;
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+}
+
+.working-process-cta {
+  margin-top: 2rem;
+}
+
+.working-process-button {
+  background: #000;
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.working-process-button:hover {
+  background: #333;
+  transform: translateY(-2px);
+}
+
+.working-process-cards {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.process-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  position: relative;
+  transform: scale(0.8) translateY(100px);
+  opacity: 0;
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: 400px;
+  margin-left: auto;
+}
+
+.process-card.animate {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.process-card-number {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-size: 4rem;
+  font-weight: 800;
+  color: #e9ecef;
+  line-height: 1;
+}
+
+.process-card-icon {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 1.5rem;
+}
+
+.process-card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #212529;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.process-card-description {
+  font-size: 1rem;
+  color: #6c757d;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Desktop Only - Hide on Mobile/Tablet */
+.desktop-only {
+  display: block;
+}
+
+/* Mobile Working Process Section */
+.working-process-mobile {
+  padding: 80px 0 120px 0;
+  background: #f8f9fa;
+  position: relative;
+  display: none;
+}
+
+.working-process-mobile-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.working-process-mobile-content {
+  text-align: center;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.working-process-mobile .working-process-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #e9ecef;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #495057;
+  margin-bottom: 1.5rem;
+}
+
+.working-process-mobile .working-process-badge-icon {
+  font-size: 0.8rem;
+  color: #495057;
+  display: inline-block;
+}
+
+.working-process-mobile .working-process-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #212529;
+  margin-bottom: 2rem;
+  line-height: 1.1;
+}
+
+.working-process-mobile .working-process-cta {
+  margin-top: 2rem;
+}
+
+.working-process-mobile .working-process-button {
+  background: #000;
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.working-process-mobile .working-process-button:hover {
+  background: #333;
+  transform: translateY(-2px);
+}
+
+.working-process-mobile-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+}
+
+.working-process-mobile .process-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  position: relative;
+  max-width: 400px;
+  width: 100%;
+  opacity: 1;
+  visibility: visible;
+}
+
+.working-process-mobile .process-card-number {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-size: 4rem;
+  font-weight: 800;
+  color: #e9ecef;
+  line-height: 1;
+}
+
+.working-process-mobile .process-card-icon {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 1.5rem;
+}
+
+.working-process-mobile .process-card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #212529;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  opacity: 1;
+  visibility: visible;
+}
+
+.working-process-mobile .process-card-description {
+  font-size: 1rem;
+  color: #6c757d;
+  line-height: 1.6;
+  margin: 0;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Responsive Design for Working Process */
+@media (max-width: 1024px) {
+  /* Hide original working process on tablet/mobile */
+  .desktop-only {
+    display: none;
+  }
+  
+  /* Show mobile working process on tablet/mobile */
+  .working-process-mobile {
+    display: block !important;
+  }
+  
+  /* Force mobile card visibility and styling */
+  .working-process-mobile .process-card {
+    background: white !important;
+    padding: 2.5rem !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+    position: relative !important;
+    max-width: 400px !important;
+    width: 100% !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  
+  .working-process-mobile .process-card-number {
+    position: absolute !important;
+    top: 1.5rem !important;
+    right: 1.5rem !important;
+    font-size: 4rem !important;
+    font-weight: 800 !important;
+    color: #e9ecef !important;
+    line-height: 1 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  
+  .working-process-mobile .process-card-icon {
+    width: 50px !important;
+    height: 50px !important;
+    margin-bottom: 1.5rem !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  
+  .working-process-mobile .process-card-title {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    color: #212529 !important;
+    margin-bottom: 1rem !important;
+    line-height: 1.2 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  
+  .working-process-mobile .process-card-description {
+    font-size: 1rem !important;
+    color: #6c757d !important;
+    line-height: 1.6 !important;
+    margin: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .working-process-container {
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .working-process-content {
+    text-align: center;
+    padding-top: 0;
+  }
+
+  .working-process-title {
+    font-size: 2.5rem;
+  }
+
+  .working-process-cards {
+    height: 180vh;
+    gap: 1.5rem;
+  }
+
+  .process-card {
+    max-width: 100%;
+    margin-left: 0;
+  }
+
+  .working-process-mobile .working-process-title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .working-process {
+    padding: 60px 0 80px 0;
+  }
+
+  .working-process-title {
+    font-size: 2rem;
+  }
+
+  .process-card {
+    padding: 2rem;
+  }
+
+  .process-card-number {
+    font-size: 3rem;
+  }
+
+  .working-process-mobile {
+    padding: 60px 0 80px 0;
+  }
+
+  .working-process-mobile .working-process-title {
+    font-size: 2rem;
+  }
+
+  .working-process-mobile .process-card {
+    padding: 2rem;
+  }
+
+  .working-process-mobile .process-card-number {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 1025px) {
+  /* Hide mobile working process on desktop */
+  .working-process-mobile {
+    display: none;
+  }
+}
+
+

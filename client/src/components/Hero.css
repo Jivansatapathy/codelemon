@@ -5,7 +5,6 @@
   display: flex;
   align-items: center;
   padding: var(--spacing-2xl) 0;
-  padding-top: calc(var(--spacing-2xl) + 80px);
   overflow: hidden;
   margin-top: 0;
 }
@@ -26,7 +25,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.2);
   z-index: 1;
 }
 
@@ -110,7 +109,6 @@
   .Hero {
     min-height: 70vh;
     padding: var(--spacing-xl) 0;
-    padding-top: calc(var(--spacing-xl) + 70px);
   }
 
   .Hero__video {
@@ -123,7 +121,6 @@
   .Hero {
     min-height: 60vh;
     padding: var(--spacing-lg) 0;
-    padding-top: calc(var(--spacing-lg) + 60px);
   }
 
   .Hero__video {
@@ -164,7 +161,6 @@
   .Hero {
     min-height: 50vh;
     padding: var(--spacing-md) 0;
-    padding-top: calc(var(--spacing-md) + 55px);
   }
 
   .Hero__video {

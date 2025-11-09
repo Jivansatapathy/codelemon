@@ -1,0 +1,708 @@
+/* Web Development Service Page Styles */
+.web-development-page {
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+/* Hero Section */
+.web-dev-hero {
+  padding: 60px 0 40px;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  height: calc(100vh - 80px);
+  max-height: 800px;
+  display: flex;
+  align-items: center;
+}
+
+.web-dev-hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.web-dev-hero-text {
+  color: #000000;
+}
+
+.web-dev-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0, 0, 0, 0.05);
+  padding: 0.4rem 0.875rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.web-dev-badge-icon {
+  font-size: 0.875rem;
+  color: var(--brand-secondary);
+}
+
+.web-dev-title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  color: #000000;
+}
+
+.web-dev-title-accent {
+  display: block;
+  color: var(--brand-secondary);
+}
+
+.web-dev-description {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.9);
+  margin-bottom: 1.5rem;
+  max-width: 550px;
+}
+
+.web-dev-cta-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.web-dev-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.875rem 1.75rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  vertical-align: middle;
+  line-height: 1.5;
+}
+
+.web-dev-btn--primary {
+  background: var(--brand-secondary);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 166, 251, 0.3);
+}
+
+.web-dev-btn--primary:hover {
+  background: #0088d4;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 166, 251, 0.4);
+}
+
+.web-dev-btn--secondary {
+  background: transparent;
+  color: #000000;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+}
+
+.web-dev-btn--secondary:hover {
+  background: rgba(0, 0, 0, 0.03);
+  color: #000000;
+  border-color: rgba(0, 0, 0, 0.4);
+}
+
+.web-dev-btn--large {
+  padding: 1.25rem 2.5rem;
+  font-size: 1.1rem;
+}
+
+.web-dev-btn--outline {
+  background: transparent;
+  color: #000000;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+}
+
+.web-dev-btn--outline:hover {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.3);
+}
+
+.web-dev-stats {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.web-dev-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.web-dev-stat-number {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--brand-secondary);
+  line-height: 1;
+}
+
+.web-dev-stat-label {
+  font-size: 0.875rem;
+  color: rgba(0, 0, 0, 0.7);
+  font-weight: 500;
+}
+
+.web-dev-hero-animation {
+  width: 100%;
+  height: 500px;
+  position: relative;
+  max-height: 100%;
+  transform: scale(1.2);
+  transform-origin: center center;
+}
+
+/* Features Section */
+.web-dev-features {
+  padding: 80px 0;
+  background: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.web-dev-section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.web-dev-section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: #000000;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.web-dev-section-description {
+  font-size: 1.125rem;
+  color: rgba(0, 0, 0, 0.7);
+  line-height: 1.7;
+}
+
+.web-dev-features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.web-dev-feature-card {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.web-dev-feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.web-dev-feature-icon {
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 1.5rem;
+  background: rgba(0, 166, 251, 0.05);
+  border-radius: 50%;
+  border: 1px solid rgba(0, 166, 251, 0.1);
+}
+
+.web-dev-feature-icon i {
+  font-size: 2.5rem;
+  color: var(--brand-secondary);
+  transition: all 0.3s ease;
+}
+
+.web-dev-feature-card:hover .web-dev-feature-icon i {
+  transform: scale(1.1);
+  color: var(--brand-secondary);
+}
+
+.web-dev-feature-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 0.75rem;
+}
+
+.web-dev-feature-description {
+  font-size: 1rem;
+  color: rgba(0, 0, 0, 0.7);
+  line-height: 1.6;
+}
+
+/* Process Section */
+.web-dev-process {
+  padding: 80px 0;
+  background: #ffffff;
+}
+
+.web-dev-process-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 3rem;
+  position: relative;
+}
+
+.web-dev-process-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.web-dev-process-step-number {
+  font-size: 4rem;
+  font-weight: 800;
+  color: var(--brand-secondary);
+  line-height: 1;
+  opacity: 0.2;
+}
+
+.web-dev-process-step-content {
+  margin-top: -2rem;
+}
+
+.web-dev-process-step-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--neutral-900);
+  margin-bottom: 0.75rem;
+}
+
+.web-dev-process-step-description {
+  font-size: 1rem;
+  color: var(--neutral-700);
+  line-height: 1.6;
+}
+
+/* Technologies Section */
+.web-dev-technologies {
+  padding: 80px 0;
+  background: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.web-dev-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.web-dev-tech-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.web-dev-tech-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.web-dev-tech-icon {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.web-dev-tech-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--neutral-900);
+}
+
+/* Projects Section */
+.web-dev-projects {
+  padding: 80px 0;
+  background: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.web-dev-projects-carousel {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  background: #ffffff;
+}
+
+.web-dev-projects-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+  width: 100%;
+}
+
+.web-dev-project-slide {
+  min-width: 100%;
+  width: 100%;
+  flex-shrink: 0;
+  display: block;
+  overflow: visible;
+}
+
+.web-dev-project-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  background: #ffffff;
+  min-height: 500px;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+}
+
+.web-dev-project-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  background: #f5f5f5;
+  min-height: 500px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.web-dev-project-image {
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  max-height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transition: transform 0.6s ease;
+  display: block;
+}
+
+.web-dev-project-slide:hover .web-dev-project-image {
+  transform: scale(1.05);
+}
+
+.web-dev-project-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0, 166, 251, 0.1) 0%, rgba(0, 0, 0, 0.05) 100%);
+  pointer-events: none;
+}
+
+.web-dev-project-info {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #ffffff;
+  min-height: 500px;
+  overflow-y: auto;
+}
+
+.web-dev-project-name {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #000000;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.web-dev-project-description {
+  font-size: 1.1rem;
+  color: rgba(0, 0, 0, 0.7);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.web-dev-project-technologies {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.web-dev-project-tech-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.web-dev-project-tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.web-dev-project-tech-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 166, 251, 0.1);
+  color: var(--brand-secondary);
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid rgba(0, 166, 251, 0.2);
+  transition: all 0.3s ease;
+}
+
+.web-dev-project-tech-tag:hover {
+  background: rgba(0, 166, 251, 0.15);
+  transform: translateY(-2px);
+}
+
+.web-dev-projects-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem 0 1rem;
+  background: #ffffff;
+}
+
+.web-dev-projects-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.web-dev-projects-indicator:hover {
+  border-color: var(--brand-secondary);
+  background: rgba(0, 166, 251, 0.2);
+}
+
+.web-dev-projects-indicator.active {
+  background: var(--brand-secondary);
+  border-color: var(--brand-secondary);
+  width: 32px;
+  border-radius: 6px;
+}
+
+.web-dev-projects-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1rem;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.web-dev-projects-nav-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  pointer-events: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.web-dev-projects-nav-btn:hover {
+  background: var(--brand-secondary);
+  border-color: var(--brand-secondary);
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 166, 251, 0.3);
+}
+
+.web-dev-projects-nav-btn i {
+  font-size: 1.25rem;
+  color: #000000;
+  transition: color 0.3s ease;
+}
+
+.web-dev-projects-nav-btn:hover i {
+  color: #ffffff;
+}
+
+/* CTA Section */
+.web-dev-cta {
+  padding: 80px 0;
+  background: #ffffff;
+  color: #000000;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.web-dev-cta-content {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.web-dev-cta-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+  color: #000000;
+}
+
+.web-dev-cta-description {
+  font-size: 1.25rem;
+  color: rgba(0, 0, 0, 0.7);
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+}
+
+.web-dev-cta-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Responsive Design */
+@media (max-width: 1023px) {
+  .web-dev-hero {
+    height: auto;
+    min-height: auto;
+    padding: 60px 0 40px;
+  }
+
+  .web-dev-hero-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .web-dev-hero-animation {
+    height: 800px;
+    max-height: none;
+    transform: scale(1.1);
+  }
+
+  .web-dev-process-timeline {
+    grid-template-columns: 1fr;
+  }
+
+  .web-dev-project-content {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .web-dev-project-image-wrapper {
+    min-height: 400px;
+  }
+
+  .web-dev-project-image {
+    min-height: 400px;
+  }
+
+  .web-dev-project-info {
+    padding: 2rem;
+    min-height: auto;
+  }
+
+  .web-dev-projects-nav {
+    padding: 0 0.5rem;
+  }
+
+  .web-dev-projects-nav-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .web-dev-hero {
+    padding: 60px 0 40px;
+    height: auto;
+    min-height: auto;
+  }
+
+  .web-dev-features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .web-dev-stats {
+    gap: 2rem;
+  }
+
+  .web-dev-cta-buttons {
+    flex-direction: column;
+  }
+
+  .web-dev-btn {
+    width: 100%;
+  }
+
+  .web-dev-projects {
+    padding: 60px 0;
+  }
+
+  .web-dev-project-content {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .web-dev-project-image-wrapper {
+    min-height: 250px;
+  }
+
+  .web-dev-project-image {
+    min-height: 250px;
+  }
+
+  .web-dev-project-info {
+    padding: 1.5rem;
+    min-height: auto;
+  }
+
+  .web-dev-project-name {
+    font-size: 1.5rem;
+  }
+
+  .web-dev-project-description {
+    font-size: 1rem;
+  }
+
+  .web-dev-projects-nav-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .web-dev-projects-nav-btn i {
+    font-size: 1rem;
+  }
+}
+

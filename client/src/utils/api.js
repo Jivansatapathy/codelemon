@@ -1,14 +1,27 @@
 /* API utility functions - Axios-based HTTP client for all backend API calls */
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+// In development, use Vite proxy (/api), in production use full URL
+const API_BASE_URL = 'https://my-backend-206828888005.asia-south1.run.app/api'
 
 const api = axios.create({
   baseURL: API_BASE_URL,
   headers: {
     'Content-Type': 'application/json',
   },
+  timeout: 10000, // 10 second timeout
 });
+
+// Add error interceptor for better error handling
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.code === 'ECONNREFUSED' || error.message === 'Network Error') {
+      error.message = 'Unable to connect to server. Please ensure the backend server is running on port 5000.';
+    }
+    return Promise.reject(error);
+  }
+);
 
 // Get all unique tags
 export const getTags = async () => {

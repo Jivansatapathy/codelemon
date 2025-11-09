@@ -1,0 +1,1521 @@
+/* Investors Page Styles */
+.investors-page {
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+/* Animation Classes */
+.fade-up-hidden {
+  opacity: 0 !important;
+  transform: translateY(30px) !important;
+  visibility: hidden;
+  transition: none;
+}
+
+.fade-up-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  visibility: visible !important;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Hero Section */
+.investors-hero {
+  position: relative;
+  padding: 140px 0 100px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.investors-hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.investors-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0, 136, 212, 0.1);
+  padding: 0.5rem 1.25rem;
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0088d4;
+  margin-bottom: 1.5rem;
+}
+
+.investors-badge-icon {
+  font-size: 0.75rem;
+  color: #0088d4;
+}
+
+.investors-hero-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #000000;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.investors-hero-title-accent {
+  color: #0088d4;
+}
+
+.investors-hero-description {
+  font-size: 1.125rem;
+  color: rgba(0, 0, 0, 0.7);
+  line-height: 1.8;
+  max-width: 700px;
+  margin: 0 auto 2.5rem;
+}
+
+.investors-hero-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.investors-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.investors-hero-btn--primary {
+  background: linear-gradient(135deg, #0088d4 0%, #0066a3 100%);
+  color: #ffffff;
+}
+
+.investors-hero-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 136, 212, 0.3);
+  background: linear-gradient(135deg, #0066a3 0%, #005588 100%);
+}
+
+.investors-hero-btn--secondary {
+  background: #ffffff;
+  color: #0088d4;
+  border: 2px solid #0088d4;
+}
+
+.investors-hero-btn--secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 136, 212, 0.2);
+  background: #0088d4;
+  color: #ffffff;
+}
+
+.investors-hero-btn--tertiary {
+  background: rgba(0, 136, 212, 0.1);
+  color: #0088d4;
+  border: 2px solid #0088d4;
+}
+
+.investors-hero-btn--tertiary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 136, 212, 0.2);
+  background: #0088d4;
+  color: #ffffff;
+}
+
+.investors-hero-btn i {
+  font-size: 0.875rem;
+}
+
+/* Stats Section */
+.investors-stats {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.investors-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.investors-stat-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.investors-stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+  border-color: #0088d4;
+}
+
+.investors-stat-icon {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, #0088d4 0%, #0066a3 100%);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.investors-stat-icon i {
+  font-size: 1.5rem;
+  color: #ffffff;
+}
+
+.investors-stat-content {
+  flex: 1;
+}
+
+.investors-stat-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #000000;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+.investors-stat-number.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.investors-stat-label {
+  font-size: 0.9375rem;
+  color: rgba(0, 0, 0, 0.6);
+  font-weight: 500;
+}
+
+/* Why Invest Section */
+.investors-why {
+  padding: 100px 0;
+  background: #ffffff;
+}
+
+.investors-why-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 4rem;
+}
+
+.investors-why-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0, 136, 212, 0.1);
+  padding: 0.5rem 1.25rem;
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0088d4;
+  margin-bottom: 1.5rem;
+}
+
+.investors-why-badge-icon {
+  font-size: 0.75rem;
+  color: #0088d4;
+}
+
+.investors-why-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #000000;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.investors-why-title-accent {
+  color: #0088d4;
+}
+
+.investors-why-description {
+  font-size: 1.125rem;
+  color: rgba(0, 0, 0, 0.7);
+  line-height: 1.8;
+}
+
+.investors-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.investors-why-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.investors-why-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+  border-color: #0088d4;
+}
+
+.investors-why-card-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #0088d4 0%, #0066a3 100%);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.investors-why-card:hover .investors-why-card-icon {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 10px 30px rgba(0, 136, 212, 0.3);
+}
+
+.investors-why-card-icon i {
+  font-size: 2rem;
+  color: #ffffff;
+}
+
+.investors-why-card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 1rem;
+}
+
+.investors-why-card-description {
+  font-size: 0.9375rem;
+  color: rgba(0, 0, 0, 0.7);
+  line-height: 1.7;
+}
+
+/* Investment Opportunities Section */
+.investors-opportunities {
+  padding: 100px 0;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.investors-opportunities-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 4rem;
+}
+
+.investors-opportunities-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0, 136, 212, 0.1);
+  padding: 0.5rem 1.25rem;
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0088d4;
+  margin-bottom: 1.5rem;
+}
+
+.investors-opportunities-badge-icon {
+  font-size: 0.75rem;
+  color: #0088d4;
+}
+
+.investors-opportunities-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #000000;
+  line-height: 1.2;
+}
+
+.investors-opportunities-title-accent {
+  color: #0088d4;
+}
+
+.investors-opportunities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.investors-opportunity-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 24px;
+  padding: 2.5rem;
+  transition: all 0.3s ease;
+}
+
+.investors-opportunity-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+  border-color: #0088d4;
+}
+
+.investors-opportunity-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #0088d4 0%, #0066a3 100%);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.investors-opportunity-card:hover .investors-opportunity-icon {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 10px 30px rgba(0, 136, 212, 0.3);
+}
+
+.investors-opportunity-icon i {
+  font-size: 2rem;
+  color: #ffffff;
+}
+
+.investors-opportunity-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 1rem;
+}
+
+.investors-opportunity-description {
+  font-size: 0.9375rem;
+  color: rgba(0, 0, 0, 0.7);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.investors-opportunity-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.investors-opportunity-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.investors-opportunity-features li i {
+  color: #0088d4;
+  font-size: 0.875rem;
+  flex-shrink: 0;
+}
+
+/* Investment Form Section */
+.investors-form-section {
+  padding: 100px 0;
+  background: #ffffff;
+}
+
+.investors-form-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 3rem;
+}
+
+.investors-form-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0, 136, 212, 0.1);
+  padding: 0.5rem 1.25rem;
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0088d4;
+  margin-bottom: 1.5rem;
+}
+
+.investors-form-badge-icon {
+  font-size: 0.75rem;
+  color: #0088d4;
+}
+
+.investors-form-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #000000;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.investors-form-title-accent {
+  color: #0088d4;
+}
+
+.investors-form-subtitle {
+  font-size: 1.125rem;
+  color: rgba(0, 0, 0, 0.7);
+  line-height: 1.8;
+}
+
+.investors-form-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 24px;
+  padding: 3rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.investors-message {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.investors-message i {
+  font-size: 1.125rem;
+  flex-shrink: 0;
+}
+
+.investors-message--success {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.investors-message--success i {
+  color: #059669;
+}
+
+.investors-message--error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.investors-message--error i {
+  color: #dc2626;
+}
+
+.investors-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.investors-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.investors-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.investors-form-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #000000;
+}
+
+.investors-form-group label i {
+  font-size: 0.875rem;
+  color: #0088d4;
+}
+
+.investors-form-group input,
+.investors-form-group textarea,
+.investors-form-select {
+  padding: 0.875rem 1.25rem;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: #000000;
+  background: #ffffff;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.investors-form-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%230088d4' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 3rem;
+}
+
+.investors-form-group input::placeholder,
+.investors-form-group textarea::placeholder {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.investors-form-group input:focus,
+.investors-form-group textarea:focus,
+.investors-form-select:focus {
+  outline: none;
+  border-color: #0088d4;
+  box-shadow: 0 0 0 4px rgba(0, 136, 212, 0.1);
+}
+
+.investors-form-group textarea {
+  resize: vertical;
+  min-height: 140px;
+  font-family: inherit;
+}
+
+.investors-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.25rem 2.5rem;
+  background: linear-gradient(135deg, #0088d4 0%, #0066a3 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 0.5rem;
+}
+
+.investors-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 136, 212, 0.3);
+  background: linear-gradient(135deg, #0066a3 0%, #005588 100%);
+}
+
+.investors-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.investors-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.investors-submit i {
+  font-size: 0.875rem;
+}
+
+/* The Opportunity Section */
+.investors-opportunity {
+  padding: 100px 0;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.investors-opportunity-header {
+  text-align: center;
+  max-width: 1000px;
+  margin: 0 auto 3rem;
+}
+
+.investors-opportunity-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0, 136, 212, 0.1);
+  padding: 0.5rem 1.25rem;
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0088d4;
+  margin-bottom: 1.5rem;
+}
+
+.investors-opportunity-badge-icon {
+  font-size: 0.75rem;
+  color: #0088d4;
+}
+
+.investors-opportunity-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #000000;
+  line-height: 1.2;
+  margin-bottom: 2rem;
+}
+
+.investors-opportunity-title-accent {
+  color: #0088d4;
+}
+
+.investors-opportunity-content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.investors-opportunity-text {
+  text-align: left;
+}
+
+.investors-opportunity-statement {
+  font-size: 1.125rem;
+  color: rgba(0, 0, 0, 0.8);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.investors-opportunity-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.investors-opportunity-stat {
+  text-align: center;
+  padding: 1.5rem;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.investors-opportunity-stat-number {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0088d4;
+  margin-bottom: 0.5rem;
+}
+
+.investors-opportunity-stat-label {
+  font-size: 0.875rem;
+  color: rgba(0, 0, 0, 0.7);
+  font-weight: 500;
+}
+
+.investors-opportunity-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.investors-opportunity-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1rem;
+  height: 200px;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.chart-bar {
+  flex: 1;
+  background: linear-gradient(135deg, #0088d4 0%, #0066a3 100%);
+  border-radius: 8px 8px 0 0;
+  min-height: 40px;
+  transition: all 0.3s ease;
+}
+
+.chart-bar:hover {
+  opacity: 0.8;
+  transform: translateY(-5px);
+}
+
+.chart-label {
+  font-size: 0.875rem;
+  color: rgba(0, 0, 0, 0.6);
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Your Solution Section */
+.investors-solution {
+  padding: 100px 0;
+  background: #ffffff;
+}
+
+.investors-solution-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 3rem;
+}
+
+.investors-solution-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0, 136, 212, 0.1);
+  padding: 0.5rem 1.25rem;
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0088d4;
+  margin-bottom: 1.5rem;
+}
+
+.investors-solution-badge-icon {
+  font-size: 0.75rem;
+  color: #0088d4;
+}
+
+.investors-solution-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #000000;
+  line-height: 1.2;
+}
+
+.investors-solution-title-accent {
+  color: #0088d4;
+}
+
+.investors-solution-content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.investors-solution-description {
+  font-size: 1.125rem;
+  color: rgba(0, 0, 0, 0.8);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.investors-solution-subtitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 1.5rem;
+}
+
+.investors-solution-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.investors-solution-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  font-size: 1rem;
+  color: rgba(0, 0, 0, 0.8);
+  line-height: 1.7;
+}
+
+.investors-solution-features li i {
+  color: #0088d4;
+  font-size: 1.125rem;
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+}
+
+.investors-solution-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.investors-solution-image {
+  width: 300px;
+  height: 300px;
+  background: linear-gradient(135deg, #0088d4 0%, #0066a3 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 136, 212, 0.3);
+}
+
+.investors-solution-image i {
+  font-size: 6rem;
+  color: #ffffff;
+  z-index: 2;
+  position: relative;
+}
+
+.solution-glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 136, 212, 0.3) 0%, transparent 70%);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+/* Traction & Achievements Section */
+.investors-traction {
+  padding: 100px 0;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.investors-traction-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 3rem;
+}
+
+.investors-traction-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0, 136, 212, 0.1);
+  padding: 0.5rem 1.25rem;
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0088d4;
+  margin-bottom: 1.5rem;
+}
+
+.investors-traction-badge-icon {
+  font-size: 0.75rem;
+  color: #0088d4;
+}
+
+.investors-traction-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #000000;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.investors-traction-title-accent {
+  color: #0088d4;
+}
+
+.investors-traction-description {
+  font-size: 1.125rem;
+  color: rgba(0, 0, 0, 0.7);
+  line-height: 1.8;
+}
+
+.investors-traction-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.investors-traction-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.investors-traction-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+  border-color: #0088d4;
+}
+
+.investors-traction-icon {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, #0088d4 0%, #0066a3 100%);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+}
+
+.investors-traction-icon i {
+  font-size: 1.5rem;
+  color: #ffffff;
+}
+
+.investors-traction-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #000000;
+  margin-bottom: 0.5rem;
+}
+
+.investors-traction-label {
+  font-size: 0.9375rem;
+  color: rgba(0, 0, 0, 0.7);
+  line-height: 1.5;
+}
+
+.investors-traction-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+  padding: 2rem;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.investors-traction-logo-item {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.6);
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.investors-traction-logo-item:hover {
+  opacity: 1;
+  color: #0088d4;
+}
+
+/* Market Potential Section */
+.investors-market {
+  padding: 100px 0;
+  background: #ffffff;
+}
+
+.investors-market-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 3rem;
+}
+
+.investors-market-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0, 136, 212, 0.1);
+  padding: 0.5rem 1.25rem;
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0088d4;
+  margin-bottom: 1.5rem;
+}
+
+.investors-market-badge-icon {
+  font-size: 0.75rem;
+  color: #0088d4;
+}
+
+.investors-market-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #000000;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.investors-market-title-accent {
+  color: #0088d4;
+}
+
+.investors-market-description {
+  font-size: 1.125rem;
+  color: rgba(0, 0, 0, 0.7);
+  line-height: 1.8;
+}
+
+.investors-market-content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-top: 3rem;
+}
+
+.market-chart-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.market-segment {
+  height: 80px;
+  position: relative;
+}
+
+.market-segment-bar {
+  background: linear-gradient(135deg, #0088d4 0%, #0066a3 100%);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  transition: all 0.3s ease;
+}
+
+.market-segment-bar:hover {
+  opacity: 0.9;
+  transform: scaleX(1.02);
+}
+
+.market-tam .market-segment-bar {
+  background: linear-gradient(135deg, #0088d4 0%, #0066a3 100%);
+}
+
+.market-sam .market-segment-bar {
+  background: linear-gradient(135deg, #0066a3 0%, #005588 100%);
+}
+
+.market-som .market-segment-bar {
+  background: linear-gradient(135deg, #005588 0%, #004466 100%);
+}
+
+.market-segment-label {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.market-chart-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.legend-tam {
+  background: linear-gradient(135deg, #0088d4 0%, #0066a3 100%);
+}
+
+.legend-sam {
+  background: linear-gradient(135deg, #0066a3 0%, #005588 100%);
+}
+
+.legend-som {
+  background: linear-gradient(135deg, #005588 0%, #004466 100%);
+}
+
+.investors-market-subtitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 1.5rem;
+}
+
+.investors-market-drivers {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.investors-market-drivers li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1rem;
+  color: rgba(0, 0, 0, 0.8);
+  line-height: 1.7;
+}
+
+.investors-market-drivers li i {
+  color: #0088d4;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* Financial Overview Section */
+.investors-financial {
+  padding: 100px 0;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.investors-financial-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 3rem;
+}
+
+.investors-financial-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0, 136, 212, 0.1);
+  padding: 0.5rem 1.25rem;
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0088d4;
+  margin-bottom: 1.5rem;
+}
+
+.investors-financial-badge-icon {
+  font-size: 0.75rem;
+  color: #0088d4;
+}
+
+.investors-financial-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #000000;
+  line-height: 1.2;
+}
+
+.investors-financial-title-accent {
+  color: #0088d4;
+}
+
+.investors-financial-content {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 4rem;
+  margin-top: 3rem;
+}
+
+.investors-financial-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.investors-financial-stat {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.investors-financial-stat-label {
+  font-size: 0.9375rem;
+  color: rgba(0, 0, 0, 0.7);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.investors-financial-stat-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #0088d4;
+  margin-bottom: 0.5rem;
+}
+
+.investors-financial-stat-growth {
+  font-size: 1rem;
+  color: rgba(0, 0, 0, 0.6);
+  font-weight: 600;
+}
+
+.investors-financial-subtitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 1.5rem;
+}
+
+.investors-financial-uses {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.investors-financial-uses li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1rem;
+  color: rgba(0, 0, 0, 0.8);
+  line-height: 1.7;
+}
+
+.investors-financial-uses li i {
+  color: #0088d4;
+  font-size: 1.125rem;
+  flex-shrink: 0;
+}
+
+.investors-financial-note {
+  background: rgba(0, 136, 212, 0.1);
+  border-left: 4px solid #0088d4;
+  padding: 1.5rem;
+  border-radius: 12px;
+}
+
+.investors-financial-note p {
+  font-size: 1rem;
+  color: rgba(0, 0, 0, 0.8);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Testimonials Section */
+.investors-testimonials {
+  padding: 100px 0;
+  background: #ffffff;
+}
+
+.investors-testimonials-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 3rem;
+}
+
+.investors-testimonials-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0, 136, 212, 0.1);
+  padding: 0.5rem 1.25rem;
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0088d4;
+  margin-bottom: 1.5rem;
+}
+
+.investors-testimonials-badge-icon {
+  font-size: 0.75rem;
+  color: #0088d4;
+}
+
+.investors-testimonials-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #000000;
+  line-height: 1.2;
+}
+
+.investors-testimonials-title-accent {
+  color: #0088d4;
+}
+
+.investors-testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.investors-testimonial-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  padding: 2rem;
+  transition: all 0.3s ease;
+}
+
+.investors-testimonial-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+  border-color: #0088d4;
+}
+
+.investors-testimonial-quote {
+  margin-bottom: 1.5rem;
+}
+
+.investors-testimonial-quote i {
+  font-size: 2rem;
+  color: #0088d4;
+  opacity: 0.3;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.investors-testimonial-quote p {
+  font-size: 1rem;
+  color: rgba(0, 0, 0, 0.8);
+  line-height: 1.7;
+  margin: 0;
+  font-style: italic;
+}
+
+.investors-testimonial-author-name {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 0.25rem;
+}
+
+.investors-testimonial-author-role {
+  font-size: 0.9375rem;
+  color: rgba(0, 0, 0, 0.7);
+  margin-bottom: 0.25rem;
+}
+
+.investors-testimonial-company {
+  font-size: 0.875rem;
+  color: #0088d4;
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 1023px) {
+  .investors-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .investors-why-grid,
+  .investors-opportunities-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .investors-hero-title,
+  .investors-why-title,
+  .investors-opportunities-title,
+  .investors-form-title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .investors-hero {
+    padding: 100px 0 60px;
+  }
+
+  .investors-hero-title {
+    font-size: 2.25rem;
+  }
+
+  .investors-hero-description {
+    font-size: 1rem;
+  }
+
+  .investors-hero-cta {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .investors-hero-btn {
+    width: 100%;
+  }
+
+  .investors-stats {
+    padding: 60px 0;
+  }
+
+  .investors-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .investors-why,
+  .investors-opportunities,
+  .investors-form-section {
+    padding: 60px 0;
+  }
+
+  .investors-why-grid,
+  .investors-opportunities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .investors-why-title,
+  .investors-opportunities-title,
+  .investors-form-title {
+    font-size: 2rem;
+  }
+
+  .investors-form-wrapper {
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+
+  .investors-form-row {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .investors-opportunity-title,
+  .investors-solution-title,
+  .investors-traction-title,
+  .investors-market-title,
+  .investors-financial-title,
+  .investors-testimonials-title {
+    font-size: 2rem;
+  }
+
+  .investors-traction-grid,
+  .investors-testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .investors-opportunity-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .investors-traction-logos {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .investors-solution-image {
+    width: 200px;
+    height: 200px;
+  }
+
+  .investors-solution-image i {
+    font-size: 4rem;
+  }
+}
+

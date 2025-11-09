@@ -39,8 +39,10 @@ const Products = () => {
         setProducts(data.items || []);
         setTotal(data.total || 0);
       } catch (err) {
-        setError(err.message || 'Failed to load products');
+        const errorMessage = err.response?.data?.error || err.message || 'Failed to load products';
+        setError(errorMessage);
         setProducts([]);
+        console.error('Products fetch error:', err);
       } finally {
         setLoading(false);
       }

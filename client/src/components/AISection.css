@@ -1,0 +1,484 @@
+/* AI Section component styles - Future-proof Your Business With Our Intelligent AI Tech */
+.lets-talk-ai-sec {
+  position: relative;
+  padding: 0 0 134px;
+  background: #ffffff;
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
+.webskitters-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  font-size: clamp(6rem, 15vw, 14rem);
+  font-weight: 800;
+  color: rgba(0, 0, 0, 0.03);
+  z-index: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+  text-align: center;
+  transform: none;
+  overflow: visible;
+}
+
+.lets-talk-ai-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.lets-talk-ai-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-2xl);
+  align-items: flex-start;
+}
+
+/* Left Column Styles */
+.lets-talk-ai-left {
+  position: relative;
+  z-index: 3;
+  padding-top: 19rem;
+}
+
+.lets-talk-ai-left-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 600px;
+}
+
+.lets-talk-ai-main-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  z-index: 2;
+}
+
+.lets-talk-ai-img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* Happy Customers Overlay */
+.ai-happy-customers {
+  position: absolute;
+  top: 5%;
+  left: -8%;
+  background: #ffffff;
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+  min-width: 200px;
+  transition: transform 0.1s ease-out;
+}
+
+.ai-happy-customers-profiles {
+  display: flex;
+  gap: -8px;
+  margin-bottom: 0.75rem;
+}
+
+.ai-profile-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  object-fit: cover;
+  margin-left: -8px;
+}
+
+.ai-profile-img:first-child {
+  margin-left: 0;
+}
+
+.ai-happy-customers-stars {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.ai-star {
+  color: #ffc107;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.ai-happy-customers-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--neutral-900);
+  margin: 0;
+}
+
+/* Success Projects Overlay */
+.ai-success-project {
+  position: absolute;
+  bottom: 10%;
+  right: -8%;
+  left: auto;
+  background: #ffffff;
+  padding: 1.25rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+  min-width: 220px;
+  transition: transform 0.1s ease-out;
+}
+
+.ai-success-project-img {
+  width: 50px;
+  height: 50px;
+  margin: 0 0 0.75rem 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ai-success-project-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ai-success-project p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--neutral-700);
+  line-height: 1.4;
+}
+
+.ai-success-project p span {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--brand-secondary);
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+/* Decorative Elements */
+.lets-talk-ai-round-shp {
+  position: absolute;
+  top: 20%;
+  right: -10%;
+  width: 300px;
+  height: 300px;
+  opacity: 0.3;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.lets-talk-ai-blue-dot {
+  position: absolute;
+  bottom: 20%;
+  left: 10%;
+  width: 20px;
+  height: 20px;
+  opacity: 0.6;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.lets-talk-ai-glow {
+  position: absolute;
+  top: 50%;
+  right: -15%;
+  transform: translateY(-50%);
+  width: 400px;
+  height: 400px;
+  opacity: 0.2;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Right Column Styles */
+.lets-talk-ai-right {
+  position: relative;
+  z-index: 2;
+  padding-top: 0;
+}
+
+.lets-talk-ai-content-wrap {
+  max-width: 600px;
+  margin-top: 0;
+}
+
+/* Fade-up Animation */
+.fade-up-hidden {
+  opacity: 0;
+  transform: translateY(30px);
+  visibility: hidden;
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out, visibility 0.6s;
+}
+
+.fade-up-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  visibility: visible !important;
+}
+
+.section-head {
+  margin-bottom: var(--spacing-xl);
+  margin-top: 0;
+}
+
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fff4e6;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #d97706;
+  margin-bottom: 1.5rem;
+}
+
+.ai-badge-icon {
+  font-size: 0.8rem;
+  color: #d97706;
+  display: inline-block;
+}
+
+.section-head h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  color: var(--neutral-900);
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.2;
+}
+
+.section-head h2 span {
+  color: var(--brand-secondary);
+  display: block;
+}
+
+.ai-description {
+  font-size: 1.1rem;
+  color: var(--neutral-700);
+  line-height: 1.7;
+  margin-bottom: var(--spacing-xl);
+}
+
+/* Checklist Styles */
+.cmn-orange-cehcklist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--spacing-xl) 0;
+}
+
+.cmn-orange-cehcklist li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  color: var(--neutral-700);
+}
+
+.cmn-orange-cehcklist li::before {
+  content: '✓';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: #fff4e6;
+  color: #d97706;
+  border-radius: 50%;
+  font-size: 0.875rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.cmn-orange-cehcklist li a {
+  color: var(--neutral-700);
+  text-decoration: none;
+  transition: color var(--transition-default);
+}
+
+.cmn-orange-cehcklist li a:hover {
+  color: var(--brand-secondary);
+}
+
+/* Button Styles */
+.lets-talk-ai-btn-wrap {
+  margin-top: var(--spacing-xl);
+}
+
+.common-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--brand-secondary);
+  color: #ffffff;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition-default);
+  box-shadow: 0 4px 12px rgba(0, 166, 251, 0.3);
+}
+
+.common-button:hover {
+  background: #0088d4;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 166, 251, 0.4);
+}
+
+.btn-up-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.btn-up-arrow svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Background Dot Pattern */
+.talk-blue-marge-dot {
+  position: absolute;
+  bottom: 5%;
+  right: 5%;
+  width: 200px;
+  height: auto;
+  opacity: 0.1;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Tablet styles (768px - 1023px) */
+@media (max-width: 1023px) {
+  .lets-talk-ai-sec {
+    padding: 0 0 100px;
+  }
+
+  .lets-talk-ai-row {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2xl);
+  }
+
+  .lets-talk-ai-left {
+    padding-top: 0;
+  }
+
+  .lets-talk-ai-left-inner {
+    min-height: 500px;
+  }
+
+  .ai-happy-customers {
+    top: 5%;
+    left: 5%;
+  }
+
+  .ai-success-project {
+    bottom: 10%;
+    right: 5%;
+    left: auto;
+  }
+
+  .lets-talk-ai-content-wrap {
+    max-width: 100%;
+  }
+}
+
+/* Mobile styles (≤767px) */
+@media (max-width: 767px) {
+  .lets-talk-ai-sec {
+    padding: 0 0 80px;
+  }
+
+  .webskitters-text {
+    font-size: 3rem;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    text-align: center;
+    transform: none;
+  }
+
+  .lets-talk-ai-left-inner {
+    min-height: 400px;
+  }
+
+  .ai-happy-customers {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin-bottom: var(--spacing-md);
+    width: 100%;
+    max-width: 250px;
+  }
+
+  .ai-success-project {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    margin-top: var(--spacing-md);
+    width: 100%;
+    max-width: 250px;
+  }
+
+  .lets-talk-ai-round-shp,
+  .lets-talk-ai-glow {
+    display: none;
+  }
+
+  .lets-talk-ai-blue-dot {
+    width: 15px;
+    height: 15px;
+  }
+
+  .section-head h2 {
+    font-size: 2rem;
+  }
+
+  .ai-description {
+    font-size: 1rem;
+  }
+
+  .common-button {
+    padding: 0.875rem 1.5rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* Small mobile (≤480px) */
+@media (max-width: 480px) {
+  .lets-talk-ai-sec {
+    padding: 40px 0 60px;
+  }
+
+  .webskitters-text {
+    font-size: 2rem;
+  }
+
+  .section-head h2 {
+    font-size: 1.75rem;
+  }
+
+  .ai-description {
+    font-size: 0.9rem;
+  }
+
+  .ai-happy-customers,
+  .ai-success-project {
+    padding: 1rem;
+  }
+}
+
