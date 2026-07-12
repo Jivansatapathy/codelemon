@@ -1,11 +1,34 @@
 /* CTA Section - Professional call to action section with two buttons before footer */
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { gsap } from 'gsap';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 import './CTASection.css';
 
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const CTASection = () => {
+  const sectionRef = useScrollReveal({ stagger: 0.1 });
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || prefersReducedMotion()) return;
+
+    const tween = gsap.to(el, {
+      backgroundPosition: '100% 100%',
+      duration: 8,
+      ease: 'sine.inOut',
+      repeat: -1,
+      yoyo: true
+    });
+
+    return () => tween.kill();
+  }, [sectionRef]);
+
   return (
-    <section className="cta-section">
+    <section className="cta-section" ref={sectionRef}>
       <div className="cta-background-elements">
         <div className="cta-gradient-orb cta-gradient-orb--1"></div>
         <div className="cta-gradient-orb cta-gradient-orb--2"></div>
@@ -13,19 +36,19 @@ const CTASection = () => {
       </div>
       <div className="container">
         <div className="cta-content">
-          <div className="cta-badge">
+          <div className="cta-badge" data-reveal>
             <span className="cta-badge-icon">◆</span>
             <span>Get Started</span>
           </div>
-          <h2 className="cta-title">
+          <h2 className="cta-title" data-reveal>
             Ready to Transform Your Business?
             <span className="cta-title-accent">Let's Build Something Amazing Together</span>
           </h2>
-          <p className="cta-description">
-            Join hundreds of successful businesses that trust Code Lemon Tech to deliver innovative solutions, 
+          <p className="cta-description" data-reveal>
+            Join hundreds of successful businesses that trust Code Lemon Tech to deliver innovative solutions,
             cutting-edge technology, and exceptional results. Start your journey today.
           </p>
-          <div className="cta-buttons">
+          <div className="cta-buttons" data-reveal>
             <Link to="/contact" className="cta-button cta-button--primary">
               <span className="cta-button-text">
                 <span className="cta-button-label">Book a Call</span>
@@ -41,7 +64,7 @@ const CTASection = () => {
               <span className="cta-button-icon">→</span>
             </Link>
           </div>
-          <div className="cta-trust-indicators">
+          <div className="cta-trust-indicators" data-reveal>
             <div className="cta-trust-item">
               <span className="cta-trust-number">500+</span>
               <span className="cta-trust-label">Happy Clients</span>

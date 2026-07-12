@@ -1,11 +1,13 @@
 /* Testimonials Section component - Displays client testimonials with carousel navigation */
 import React, { useState, useEffect, useRef } from 'react';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 import './TestimonialsSection.css';
 
 const TestimonialsSection = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const cardsContainerRef = useRef(null);
   const cardRef = useRef(null);
+  const headerRef = useScrollReveal({ stagger: 0.1 });
 
   const testimonials = [
     {
@@ -125,18 +127,18 @@ const TestimonialsSection = () => {
   return (
     <section className="testimonials-section">
       <div className="container">
-        <div className="testimonials-header">
-          <div className="testimonials-badge">
+        <div className="testimonials-header" ref={headerRef}>
+          <div className="testimonials-badge" data-reveal>
             <span className="testimonials-badge-icon">◆</span>
             <span>Client Testimonials</span>
           </div>
           <div className="testimonials-header-content">
             <div className="testimonials-title-wrapper">
-              <h2 className="testimonials-title">
+              <h2 className="testimonials-title" data-reveal>
                 What Our Client Says{' '}
                 <span>About Code Lemon Technologies</span>
               </h2>
-              <p className="testimonials-description">
+              <p className="testimonials-description" data-reveal>
                 We go beyond maintaining operations—we empower businesses with data, insights, and best practices to stay ahead in an ever-evolving digital landscape.
               </p>
             </div>

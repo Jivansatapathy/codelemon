@@ -67,6 +67,18 @@
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
 }
 
+.lets-talk-ai-img-glow {
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  width: 80%;
+  height: 80%;
+  background: var(--gradient-mesh-1);
+  filter: blur(60px);
+  z-index: 1;
+  pointer-events: none;
+}
+
 /* Happy Customers Overlay */
 .ai-happy-customers {
   position: absolute;
@@ -211,18 +223,8 @@
   margin-top: 0;
 }
 
-/* Fade-up Animation */
-.fade-up-hidden {
+.lets-talk-ai-right [data-reveal] {
   opacity: 0;
-  transform: translateY(30px);
-  visibility: hidden;
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out, visibility 0.6s;
-}
-
-.fade-up-visible {
-  opacity: 1 !important;
-  transform: translateY(0) !important;
-  visibility: visible !important;
 }
 
 .section-head {
@@ -234,18 +236,18 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: #fff4e6;
+  background: rgba(255, 183, 3, 0.12);
   padding: 0.5rem 1rem;
-  border-radius: 20px;
+  border-radius: var(--radius-full);
   font-size: 0.9rem;
   font-weight: 500;
-  color: #d97706;
+  color: var(--brand-primary);
   margin-bottom: 1.5rem;
 }
 
 .ai-badge-icon {
   font-size: 0.8rem;
-  color: #d97706;
+  color: var(--brand-accent);
   display: inline-block;
 }
 
@@ -292,8 +294,8 @@
   justify-content: center;
   width: 24px;
   height: 24px;
-  background: #fff4e6;
-  color: #d97706;
+  background: rgba(255, 183, 3, 0.12);
+  color: var(--brand-primary);
   border-radius: 50%;
   font-size: 0.875rem;
   font-weight: bold;
@@ -331,9 +333,9 @@
 }
 
 .common-button:hover {
-  background: #0088d4;
+  background: var(--brand-primary);
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 166, 251, 0.4);
+  box-shadow: var(--glow-secondary);
 }
 
 .btn-up-arrow {

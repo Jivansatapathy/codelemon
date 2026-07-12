@@ -92,6 +92,10 @@
   margin: 0 auto;
 }
 
+.cta-content [data-reveal] {
+  opacity: 0;
+}
+
 /* Badge */
 .cta-badge {
   display: inline-flex;

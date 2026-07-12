@@ -1,10 +1,20 @@
 /* Testimonials Section component styles - Client testimonials with carousel navigation */
 .testimonials-section {
+  position: relative;
   padding: var(--spacing-2xl) 0;
   background: #ffffff;
+  background-image: var(--gradient-mesh-2), var(--gradient-mesh-3);
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.testimonials-header [data-reveal] {
+  opacity: 0;
 }
 
 .testimonials-header {
+  position: relative;
+  z-index: var(--z-content);
   margin-bottom: var(--spacing-2xl);
 }
 
@@ -12,18 +22,18 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: #fff4e6;
+  background: rgba(255, 183, 3, 0.12);
   padding: 0.5rem 1rem;
-  border-radius: 20px;
+  border-radius: var(--radius-full);
   font-size: 0.9rem;
   font-weight: 500;
-  color: #d97706;
+  color: var(--brand-primary);
   margin-bottom: 1.5rem;
 }
 
 .testimonials-badge-icon {
   font-size: 0.8rem;
-  color: #d97706;
+  color: var(--brand-accent);
   display: inline-block;
 }
 
@@ -72,20 +82,22 @@
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: #f1f3f5;
-  border: none;
+  background: var(--glass-bg-light);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: all var(--transition-default);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-sm);
 }
 
 .testimonials-nav-button:hover {
   background: var(--brand-secondary);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 166, 251, 0.3);
+  box-shadow: var(--glow-secondary);
 }
 
 .testimonials-nav-button:hover .nav-arrow {
@@ -103,6 +115,7 @@
   overflow: hidden;
   width: 100%;
   position: relative;
+  z-index: var(--z-content);
   padding-bottom: var(--spacing-md);
 }
 
@@ -114,10 +127,14 @@
 }
 
 .testimonial-card {
-  background: #ffffff;
+  background: var(--glass-bg-light);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
   padding: 2rem;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  transition: box-shadow var(--transition-default);
   position: relative;
   overflow: hidden;
   min-height: 280px;
@@ -127,10 +144,19 @@
   flex-shrink: 0;
 }
 
+.testimonial-card:hover {
+  box-shadow: var(--glow-secondary);
+}
+
 .testimonial-quote-icon {
   font-size: 4rem;
   font-weight: 800;
-  color: var(--brand-secondary);
+  background: var(--gradient-text);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
   line-height: 1;
   margin-bottom: var(--spacing-md);
   position: relative;

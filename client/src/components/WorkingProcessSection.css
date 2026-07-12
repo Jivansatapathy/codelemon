@@ -4,6 +4,8 @@
 .working-process {
   padding: 80px 0 120px 0;
   background: #f8f9fa;
+  background-image: var(--gradient-mesh-1), var(--gradient-mesh-2);
+  background-repeat: no-repeat;
   position: relative;
   min-height: 140vh;
 }
@@ -23,7 +25,7 @@
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   padding: 20px;
-  background: #f8f9fa;
+  background: transparent;
   border-radius: 8px;
   flex: 1;
   min-width: 0;
@@ -35,25 +37,28 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: #e9ecef;
+  background: var(--glass-bg-light);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
   padding: 0.5rem 1rem;
-  border-radius: 20px;
+  border-radius: var(--radius-full);
   font-size: 0.9rem;
   font-weight: 500;
-  color: #495057;
+  color: var(--neutral-700);
   margin-bottom: 1.5rem;
 }
 
 .working-process-badge-icon {
   font-size: 0.8rem;
-  color: #495057;
+  color: var(--brand-accent);
   display: inline-block;
 }
 
 .working-process-title {
   font-size: 3.5rem;
   font-weight: 800;
-  color: #212529;
+  color: var(--neutral-900);
   margin-bottom: 1.5rem;
   line-height: 1.1;
 }
@@ -63,11 +68,11 @@
 }
 
 .working-process-button {
-  background: #000;
+  background: var(--gradient-primary);
   color: white;
   border: none;
   padding: 1rem 2rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -75,8 +80,8 @@
 }
 
 .working-process-button:hover {
-  background: #333;
   transform: translateY(-2px);
+  box-shadow: var(--glow-secondary);
 }
 
 .working-process-cards {
@@ -87,10 +92,13 @@
 }
 
 .process-card {
-  background: white;
+  background: var(--glass-bg-light);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
   padding: 2.5rem;
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
   position: relative;
   transform: scale(0.8) translateY(100px);
   opacity: 0;
@@ -102,6 +110,7 @@
 .process-card.animate {
   transform: scale(1) translateY(0);
   opacity: 1;
+  box-shadow: var(--glow-secondary);
 }
 
 .process-card-number {
@@ -110,27 +119,43 @@
   right: 1.5rem;
   font-size: 4rem;
   font-weight: 800;
-  color: #e9ecef;
+  background: var(--gradient-text);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  opacity: 0.5;
   line-height: 1;
 }
 
-.process-card-icon {
-  width: 50px;
-  height: 50px;
+.process-card-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-mesh-1);
   margin-bottom: 1.5rem;
+}
+
+.process-card-icon {
+  width: 32px;
+  height: 32px;
 }
 
 .process-card-title {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #212529;
+  color: var(--neutral-900);
   margin-bottom: 1rem;
   line-height: 1.2;
 }
 
 .process-card-description {
   font-size: 1rem;
-  color: #6c757d;
+  color: var(--neutral-700);
   line-height: 1.6;
   margin: 0;
 }
@@ -144,6 +169,8 @@
 .working-process-mobile {
   padding: 80px 0 120px 0;
   background: #f8f9fa;
+  background-image: var(--gradient-mesh-1), var(--gradient-mesh-2);
+  background-repeat: no-repeat;
   position: relative;
   display: none;
 }
@@ -160,7 +187,7 @@
 .working-process-mobile-content {
   text-align: center;
   padding: 20px;
-  background: #f8f9fa;
+  background: transparent;
   border-radius: 8px;
 }
 
@@ -168,25 +195,28 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: #e9ecef;
+  background: var(--glass-bg-light);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
   padding: 0.5rem 1rem;
-  border-radius: 20px;
+  border-radius: var(--radius-full);
   font-size: 0.9rem;
   font-weight: 500;
-  color: #495057;
+  color: var(--neutral-700);
   margin-bottom: 1.5rem;
 }
 
 .working-process-mobile .working-process-badge-icon {
   font-size: 0.8rem;
-  color: #495057;
+  color: var(--brand-accent);
   display: inline-block;
 }
 
 .working-process-mobile .working-process-title {
   font-size: 3.5rem;
   font-weight: 800;
-  color: #212529;
+  color: var(--neutral-900);
   margin-bottom: 2rem;
   line-height: 1.1;
 }
@@ -196,11 +226,11 @@
 }
 
 .working-process-mobile .working-process-button {
-  background: #000;
+  background: var(--gradient-primary);
   color: white;
   border: none;
   padding: 1rem 2rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -208,8 +238,8 @@
 }
 
 .working-process-mobile .working-process-button:hover {
-  background: #333;
   transform: translateY(-2px);
+  box-shadow: var(--glow-secondary);
 }
 
 .working-process-mobile-cards {
@@ -220,10 +250,13 @@
 }
 
 .working-process-mobile .process-card {
-  background: white;
+  background: var(--glass-bg-light);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
   padding: 2.5rem;
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
   position: relative;
   max-width: 400px;
   width: 100%;
@@ -237,20 +270,37 @@
   right: 1.5rem;
   font-size: 4rem;
   font-weight: 800;
-  color: #e9ecef;
+  background: var(--gradient-text);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  opacity: 0.5;
   line-height: 1;
 }
 
-.working-process-mobile .process-card-icon {
-  width: 50px;
-  height: 50px;
+.working-process-mobile .process-card-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-mesh-1);
   margin-bottom: 1.5rem;
+}
+
+.working-process-mobile .process-card-icon {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 0;
 }
 
 .working-process-mobile .process-card-title {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #212529;
+  color: var(--neutral-900);
   margin-bottom: 1rem;
   line-height: 1.2;
   opacity: 1;
@@ -259,7 +309,7 @@
 
 .working-process-mobile .process-card-description {
   font-size: 1rem;
-  color: #6c757d;
+  color: var(--neutral-700);
   line-height: 1.6;
   margin: 0;
   opacity: 1;
@@ -280,50 +330,57 @@
   
   /* Force mobile card visibility and styling */
   .working-process-mobile .process-card {
-    background: white !important;
+    background: var(--glass-bg-light) !important;
     padding: 2.5rem !important;
-    border-radius: 20px !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-lg) !important;
     position: relative !important;
     max-width: 400px !important;
     width: 100% !important;
     opacity: 1 !important;
     visibility: visible !important;
   }
-  
+
   .working-process-mobile .process-card-number {
     position: absolute !important;
     top: 1.5rem !important;
     right: 1.5rem !important;
     font-size: 4rem !important;
     font-weight: 800 !important;
-    color: #e9ecef !important;
+    opacity: 0.5 !important;
     line-height: 1 !important;
-    opacity: 1 !important;
     visibility: visible !important;
   }
-  
-  .working-process-mobile .process-card-icon {
-    width: 50px !important;
-    height: 50px !important;
+
+  .working-process-mobile .process-card-icon-wrap {
+    width: 72px !important;
+    height: 72px !important;
     margin-bottom: 1.5rem !important;
     opacity: 1 !important;
     visibility: visible !important;
   }
-  
+
+  .working-process-mobile .process-card-icon {
+    width: 32px !important;
+    height: 32px !important;
+    margin-bottom: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
   .working-process-mobile .process-card-title {
     font-size: 1.5rem !important;
     font-weight: 700 !important;
-    color: #212529 !important;
+    color: var(--neutral-900) !important;
     margin-bottom: 1rem !important;
     line-height: 1.2 !important;
     opacity: 1 !important;
     visibility: visible !important;
   }
-  
+
   .working-process-mobile .process-card-description {
     font-size: 1rem !important;
-    color: #6c757d !important;
+    color: var(--neutral-700) !important;
     line-height: 1.6 !important;
     margin: 0 !important;
     opacity: 1 !important;

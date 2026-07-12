@@ -1,90 +1,15 @@
 /* AI Section component - Future-proof Your Business With Our Intelligent AI Tech */
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
+import { useScrollReveal, useParallax } from '../hooks/useScrollReveal';
 import './AISection.css';
 
 const AISection = () => {
-  const happyCustomersRef = useRef(null);
-  const successProjectsRef = useRef(null);
-  const sectionRef = useRef(null);
-  const contentRefs = useRef([]);
-
-  // Parallax scroll effect
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!sectionRef.current) return;
-
-      const rect = sectionRef.current.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-      const sectionTop = rect.top;
-      const sectionBottom = rect.bottom;
-
-      // Only animate when section is in viewport
-      if (sectionBottom > 0 && sectionTop < windowHeight) {
-        // Calculate scroll progress (0 when section enters, 1 when it leaves)
-        const scrollProgress = Math.max(0, Math.min(1, (windowHeight - sectionTop) / (windowHeight + rect.height)));
-        
-        // Parallax offset based on scroll position
-        // When scrolling down, sectionTop decreases, so we calculate movement
-        const baseOffset = (windowHeight - sectionTop) * 0.5;
-        
-        // Happy Customers card moves down when scrolling down (positive parallax = 0.4)
-        if (happyCustomersRef.current) {
-          const offset = baseOffset * 0.4;
-          happyCustomersRef.current.style.transform = `translateY(${offset}px)`;
-        }
-
-        // Success Projects card moves up when scrolling down (negative parallax = -0.5)
-        if (successProjectsRef.current) {
-          const offset = -baseOffset * 0.5;
-          successProjectsRef.current.style.transform = `translateY(${offset}px)`;
-        }
-      } else {
-        // Reset transforms when out of viewport
-        if (happyCustomersRef.current) {
-          happyCustomersRef.current.style.transform = 'translateY(0)';
-        }
-        if (successProjectsRef.current) {
-          successProjectsRef.current.style.transform = 'translateY(0)';
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // Initial call
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
-
-  // Fade-up animation on scroll
-  useEffect(() => {
-    const observerOptions = {
-      threshold: 0.2,
-      rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('fade-up-visible');
-        }
-      });
-    }, observerOptions);
-
-    contentRefs.current.forEach((ref) => {
-      if (ref) observer.observe(ref);
-    });
-
-    return () => {
-      contentRefs.current.forEach((ref) => {
-        if (ref) observer.unobserve(ref);
-      });
-    };
-  }, []);
+  const contentRef = useScrollReveal({ stagger: 0.1 });
+  const happyCustomersRef = useParallax(0.25);
+  const successProjectsRef = useParallax(-0.3);
 
   return (
-    <section ref={sectionRef} className="lets-talk-ai-sec">
+    <section className="lets-talk-ai-sec">
       <span className="webskitters-text">CODE LEMON</span>
       <div className="container">
         <div className="lets-talk-ai-inner">
@@ -93,24 +18,23 @@ const AISection = () => {
             <div className="lets-talk-ai-left">
               <div className="lets-talk-ai-left-inner">
                 {/* Happy Customers Overlay */}
-                <div 
+                <div
                   ref={happyCustomersRef}
                   className="ai-happy-customers"
-                  data-parallax="0.4"
                 >
                   <div className="ai-happy-customers-profiles">
-                    <img 
-                      src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop&fm=webp" 
+                    <img
+                      src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop&fm=webp"
                       alt="Customer 1"
                       className="ai-profile-img"
                     />
-                    <img 
-                      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&fm=webp" 
+                    <img
+                      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&fm=webp"
                       alt="Customer 2"
                       className="ai-profile-img"
                     />
-                    <img 
-                      src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&fm=webp" 
+                    <img
+                      src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&fm=webp"
                       alt="Customer 3"
                       className="ai-profile-img"
                     />
@@ -125,38 +49,40 @@ const AISection = () => {
                   <p className="ai-happy-customers-text">Happy Customers</p>
                 </div>
 
+                {/* Glow Effect behind main image */}
+                <span className="lets-talk-ai-img-glow"></span>
+
                 {/* Main Handshake Image */}
                 <figure className="lets-talk-ai-main-img">
-                  <img 
-                    src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&h=600&fit=crop&fm=webp" 
+                  <img
+                    src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&h=600&fit=crop&fm=webp"
                     alt="AI Technology Handshake"
                     className="lets-talk-ai-img"
                   />
                 </figure>
 
                 {/* Round Shape Background */}
-                <img 
-                  className="lets-talk-ai-round-shp" 
-                  src="/Image/dot-img.svg" 
+                <img
+                  className="lets-talk-ai-round-shp"
+                  src="/Image/dot-img.svg"
                   alt="Shape"
                 />
 
                 {/* Blue Dot */}
-                <img 
-                  className="lets-talk-ai-blue-dot" 
-                  src="/Image/dot-img.svg" 
+                <img
+                  className="lets-talk-ai-blue-dot"
+                  src="/Image/dot-img.svg"
                   alt="Blue Dot"
                 />
 
                 {/* Success Projects Overlay */}
-                <div 
+                <div
                   ref={successProjectsRef}
                   className="ai-success-project"
-                  data-parallax="-0.5"
                 >
                   <figure className="ai-success-project-img">
-                    <img 
-                      src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=100&h=100&fit=crop&fm=webp" 
+                    <img
+                      src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=100&h=100&fit=crop&fm=webp"
                       alt="Success Projects"
                     />
                   </figure>
@@ -166,42 +92,33 @@ const AISection = () => {
                 </div>
 
                 {/* Glow Effect */}
-                <img 
-                  className="lets-talk-ai-glow" 
-                  src="/Image/stats-blur.webp" 
+                <img
+                  className="lets-talk-ai-glow"
+                  src="/Image/stats-blur.webp"
                   alt="Let's talk AI shape"
                 />
               </div>
             </div>
 
             {/* Right Column - Content */}
-            <div className="lets-talk-ai-right">
+            <div className="lets-talk-ai-right" ref={contentRef}>
               <div className="lets-talk-ai-content-wrap">
-                <div 
-                  className="section-head"
-                  ref={(el) => (contentRefs.current[0] = el)}
-                >
-                  <span className="toptitle ai-badge fade-up-hidden">
+                <div className="section-head" data-reveal>
+                  <span className="toptitle ai-badge">
                     <span className="ai-badge-icon">◆</span>
                     let's Talk AI
                   </span>
-                  <h2 className="fade-up-hidden">
+                  <h2>
                     Future-proof Your Business With Our{' '}
                     <span>Intelligent AI Tech</span>
                   </h2>
                 </div>
 
-                <p 
-                  className="ai-description fade-up-hidden"
-                  ref={(el) => (contentRefs.current[1] = el)}
-                >
+                <p className="ai-description" data-reveal>
                   Take advantage of our complete range of AI services, built to drive tangible business impact. Our robust AI systems are designed using industry best practices to streamline your business operations, strengthen customer loyalty, unlock new capabilities, and create opportunities in untapped markets.
                 </p>
 
-                <ul 
-                  className="cmn-orange-cehcklist fade-up-hidden"
-                  ref={(el) => (contentRefs.current[2] = el)}
-                >
+                <ul className="cmn-orange-cehcklist" data-reveal>
                   <li>
                     <a href="/services">AI service solutions</a>
                   </li>
@@ -216,10 +133,7 @@ const AISection = () => {
                   </li>
                 </ul>
 
-                <div 
-                  className="lets-talk-ai-btn-wrap fade-up-hidden"
-                  ref={(el) => (contentRefs.current[3] = el)}
-                >
+                <div className="lets-talk-ai-btn-wrap" data-reveal>
                   <a href="/contact" className="common-button">
                     Explore AI Tech With Us
                     <i className="btn-up-arrow">
@@ -234,9 +148,9 @@ const AISection = () => {
           </div>
         </div>
       </div>
-      <img 
-        className="talk-blue-marge-dot" 
-        src="/Image/dot-img.svg" 
+      <img
+        className="talk-blue-marge-dot"
+        src="/Image/dot-img.svg"
         alt="Dot"
       />
     </section>
@@ -244,4 +158,3 @@ const AISection = () => {
 };
 
 export default AISection;
-

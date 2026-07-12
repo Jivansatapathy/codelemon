@@ -1,28 +1,32 @@
 /* Services Section component - Displays company services with hover effects and images */
 import React from 'react';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 import './ServicesSection.css';
 
 const ServicesSection = () => {
+  const sectionRef = useScrollReveal({ stagger: 0.06 });
+
   return (
-    <section className="services">
+    <section className="services" ref={sectionRef}>
       <div className="services-container">
         <div className="services-header">
-          <div className="services-badge">
+          <div className="services-badge" data-reveal>
             <span className="services-badge-icon">◆</span>
             <span>Services</span>
           </div>
-          <h2 className="services-title">Your Needs, Our Expertise</h2>
-          <p className="services-description">
+          <h2 className="services-title" data-reveal>Your Needs, Our Expertise</h2>
+          <p className="services-description" data-reveal>
             Your Vision, Our Expertise — Together, we bring ideas to life with tailored solutions that deliver real results. Let's build something amazing.
           </p>
         </div>
-        
+
         <div className="services-content">
           <div className="services-list">
-            <div 
-              className="service-item" 
-              data-service="web-development" 
-              onClick={() => window.location.href = '/web-development'} 
+            <div
+              className="service-item"
+              data-service="web-development"
+              data-reveal
+              onClick={() => window.location.href = '/web-development'}
               style={{cursor: 'pointer'}}
             >
               <div className="service-number">01</div>
@@ -42,7 +46,8 @@ const ServicesSection = () => {
             
             <div 
               className="service-item" 
-              data-service="app-development" 
+              data-service="app-development"
+              data-reveal
               onClick={() => window.location.href = '/app-development'} 
               style={{cursor: 'pointer'}}
             >
@@ -63,7 +68,8 @@ const ServicesSection = () => {
             
             <div 
               className="service-item" 
-              data-service="ecommerce-development" 
+              data-service="ecommerce-development"
+              data-reveal
               onClick={() => window.location.href = '/ecommerce-development'} 
               style={{cursor: 'pointer'}}
             >
@@ -84,7 +90,8 @@ const ServicesSection = () => {
             
             <div 
               className="service-item" 
-              data-service="ios-development" 
+              data-service="ios-development"
+              data-reveal
               onClick={() => window.location.href = '/ios-development'} 
               style={{cursor: 'pointer'}}
             >
@@ -105,7 +112,8 @@ const ServicesSection = () => {
             
             <div 
               className="service-item" 
-              data-service="digital-reach" 
+              data-service="digital-reach"
+              data-reveal
               onClick={() => window.location.href = '/digital-reach'} 
               style={{cursor: 'pointer'}}
             >
@@ -126,7 +134,8 @@ const ServicesSection = () => {
             
             <div 
               className="service-item" 
-              data-service="software-development" 
+              data-service="software-development"
+              data-reveal
               onClick={() => window.location.href = '/software-development'} 
               style={{cursor: 'pointer'}}
             >
@@ -147,7 +156,8 @@ const ServicesSection = () => {
             
             <div 
               className="service-item" 
-              data-service="digital-marketing" 
+              data-service="digital-marketing"
+              data-reveal
               onClick={() => window.location.href = '/digital-marketing'} 
               style={{cursor: 'pointer'}}
             >

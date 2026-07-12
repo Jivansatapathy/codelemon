@@ -5,11 +5,11 @@ import './Hero.css';
 const Hero = () => {
   return (
     <section className="Hero">
-      <video 
-        className="Hero__video" 
-        autoPlay 
-        loop 
-        muted 
+      <video
+        className="Hero__video"
+        autoPlay
+        loop
+        muted
         playsInline
       >
         <source src="/Video/banner.mp4" type="video/mp4" />
@@ -20,4 +20,3 @@ const Hero = () => {
 };
 
 export default Hero;
-

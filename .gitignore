@@ -2,3 +2,5 @@
 .env.local
 client/.env
 server/.env
+client/dist/
+client/node_modules/.vite/deps/gsap_*

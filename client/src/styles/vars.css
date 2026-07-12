@@ -39,5 +39,39 @@
   --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
   --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.12);
   --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.15);
+
+  /* Gradient tokens - bold gradient/tech-SaaS direction */
+  --gradient-primary: linear-gradient(135deg, #0B4F6C 0%, #00A6FB 100%);
+  --gradient-mesh-1: radial-gradient(circle at 20% 20%, rgba(0, 166, 251, 0.35), transparent 50%);
+  --gradient-mesh-2: radial-gradient(circle at 80% 30%, rgba(255, 183, 3, 0.25), transparent 50%);
+  --gradient-mesh-3: radial-gradient(circle at 50% 80%, rgba(11, 79, 108, 0.4), transparent 55%);
+  --gradient-text: linear-gradient(90deg, #00A6FB 0%, #FFB703 50%, #00A6FB 100%);
+  --gradient-dark: linear-gradient(180deg, #0E1726 0%, #0B4F6C 100%);
+
+  /* Glass / glow tokens */
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-bg-light: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-blur: 16px;
+  --glow-secondary: 0 0 40px rgba(0, 166, 251, 0.35);
+  --glow-accent: 0 0 40px rgba(255, 183, 3, 0.3);
+
+  /* Radius scale */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  /* Motion tokens */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 300ms;
+  --duration-medium: 600ms;
+  --duration-slow: 1000ms;
+
+  /* Z-index scale */
+  --z-bg: 0;
+  --z-content: 2;
+  --z-overlay: 10;
 }
 

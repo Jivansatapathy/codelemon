@@ -61,7 +61,9 @@ const WorkingProcessSection = () => {
               ref={(el) => (cardsRef.current[0] = el)}
             >
               <div className="process-card-number">01</div>
-              <img src="/Image/icon5.svg" alt="Discovery Icon" className="process-card-icon" />
+              <div className="process-card-icon-wrap">
+                <img src="/Image/icon5.svg" alt="Discovery Icon" className="process-card-icon" />
+              </div>
               <h3 className="process-card-title">Discovery & Strategy</h3>
               <p className="process-card-description">
                 We start by understanding your vision, goals, and target audience to create a comprehensive strategy that aligns with your business objectives.
@@ -73,7 +75,9 @@ const WorkingProcessSection = () => {
               ref={(el) => (cardsRef.current[1] = el)}
             >
               <div className="process-card-number">02</div>
-              <img src="/Image/icon6.svg" alt="Design Icon" className="process-card-icon" />
+              <div className="process-card-icon-wrap">
+                <img src="/Image/icon6.svg" alt="Design Icon" className="process-card-icon" />
+              </div>
               <h3 className="process-card-title">Design & Development</h3>
               <p className="process-card-description">
                 Our team creates stunning designs and develops robust solutions using cutting-edge technologies to bring your vision to life.
@@ -85,7 +89,9 @@ const WorkingProcessSection = () => {
               ref={(el) => (cardsRef.current[2] = el)}
             >
               <div className="process-card-number">03</div>
-              <img src="/Image/icon7.svg" alt="Launch Icon" className="process-card-icon" />
+              <div className="process-card-icon-wrap">
+                <img src="/Image/icon7.svg" alt="Launch Icon" className="process-card-icon" />
+              </div>
               <h3 className="process-card-title">Launch & Optimize</h3>
               <p className="process-card-description">
                 We launch your project with precision and continuously optimize performance to ensure maximum impact and success.
@@ -114,7 +120,9 @@ const WorkingProcessSection = () => {
           <div className="working-process-mobile-cards">
             <div className="process-card">
               <div className="process-card-number">01</div>
-              <img src="/Image/icon5.svg" alt="Discovery Icon" className="process-card-icon" />
+              <div className="process-card-icon-wrap">
+                <img src="/Image/icon5.svg" alt="Discovery Icon" className="process-card-icon" />
+              </div>
               <h3 className="process-card-title">Discovery & Strategy</h3>
               <p className="process-card-description">
                 We start by understanding your vision, goals, and target audience to create a comprehensive strategy that aligns with your business objectives.
@@ -123,7 +131,9 @@ const WorkingProcessSection = () => {
             
             <div className="process-card">
               <div className="process-card-number">02</div>
-              <img src="/Image/icon6.svg" alt="Design Icon" className="process-card-icon" />
+              <div className="process-card-icon-wrap">
+                <img src="/Image/icon6.svg" alt="Design Icon" className="process-card-icon" />
+              </div>
               <h3 className="process-card-title">Design & Development</h3>
               <p className="process-card-description">
                 Our team creates stunning designs and develops robust solutions using cutting-edge technologies to bring your vision to life.
@@ -132,7 +142,9 @@ const WorkingProcessSection = () => {
             
             <div className="process-card">
               <div className="process-card-number">03</div>
-              <img src="/Image/icon7.svg" alt="Launch Icon" className="process-card-icon" />
+              <div className="process-card-icon-wrap">
+                <img src="/Image/icon7.svg" alt="Launch Icon" className="process-card-icon" />
+              </div>
               <h3 className="process-card-title">Launch & Optimize</h3>
               <p className="process-card-description">
                 We launch your project with precision and continuously optimize performance to ensure maximum impact and success.

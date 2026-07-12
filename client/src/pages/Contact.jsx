@@ -129,8 +129,8 @@ const Contact = () => {
                   </div>
                   <div className="contact-info-content">
                     <h3 className="contact-info-item-title">Email</h3>
-                    <p className="contact-info-item-text">info@codelemon.com</p>
-                    <p className="contact-info-item-text">support@codelemon.com</p>
+                    <p className="contact-info-item-text">sales@codelemontech.com</p>
+                    <p className="contact-info-item-text">info@codelemontech.com</p>
                   </div>
                 </div>
 
@@ -176,7 +176,6 @@ const Contact = () => {
                   <div className="contact-info-content">
                     <h3 className="contact-info-item-title">Business Hours</h3>
                     <p className="contact-info-item-text">Monday - Friday: 9:00 AM - 6:00 PM</p>
-                    <p className="contact-info-item-text">Saturday: 10:00 AM - 4:00 PM</p>
                   </div>
                 </div>
               </div>

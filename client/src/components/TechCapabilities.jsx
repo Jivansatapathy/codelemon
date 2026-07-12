@@ -1,8 +1,12 @@
 /* Tech Capabilities Section - Displays technology logos in a grid */
 import React from 'react';
+import DotGrid from './DotGrid';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 import './TechCapabilities.css';
 
 const TechCapabilities = () => {
+  const sectionRef = useScrollReveal({ stagger: 0.04, y: 16 });
+
   const technologies = [
     {
       name: 'WordPress',
@@ -71,9 +75,10 @@ const TechCapabilities = () => {
   ];
 
   return (
-    <section className="tech-capabilities">
+    <section className="tech-capabilities" ref={sectionRef}>
+      <DotGrid dotSize={3} gap={30} baseColor="#C7D9E3" activeColor="#00A6FB" proximity={110} shockRadius={200} shockStrength={4} resistance={750} returnDuration={1.5} />
       <div className="container">
-        <div className="tech-capabilities-header">
+        <div className="tech-capabilities-header" data-reveal>
           <div className="tech-capabilities-badge">
             <span className="tech-capabilities-badge-icon">◆</span>
             <span>TECHNOLOGY</span>
@@ -82,10 +87,10 @@ const TechCapabilities = () => {
         </div>
         <div className="tech-capabilities-grid">
           {technologies.map((tech, index) => (
-            <div key={index} className="tech-capability-item">
+            <div key={index} className="tech-capability-item" data-reveal>
               <div className="tech-capability-icon-wrapper">
-                <img 
-                  src={tech.icon} 
+                <img
+                  src={tech.icon}
                   alt={tech.name}
                   className="tech-capability-icon"
                   onError={(e) => {
