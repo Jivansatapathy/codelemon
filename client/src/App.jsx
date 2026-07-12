@@ -20,7 +20,9 @@ import CaseStudies from './pages/CaseStudies';
 import CaseStudyDetail from './pages/CaseStudyDetail';
 import Projects from './pages/Projects';
 import Blog from './pages/Blog';
+import BlogDetail from './pages/BlogDetail';
 import Investors from './pages/Investors';
+import NotFound from './pages/NotFound';
 
 function App() {
   return (
@@ -46,7 +48,9 @@ function App() {
             <Route path="/case-study/:id" element={<CaseStudyDetail />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:id" element={<BlogDetail />} />
             <Route path="/investors" element={<Investors />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
         <Footer />

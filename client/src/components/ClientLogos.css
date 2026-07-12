@@ -2,9 +2,7 @@
 .ClientLogos {
   position: relative;
   background-color: #ffffff;
-  background-image: var(--gradient-mesh-3);
-  background-repeat: no-repeat;
-  padding: var(--spacing-lg) 0;
+  padding: var(--spacing-md) 0;
   border-top: 1px solid rgba(0, 0, 0, 0.05);
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   overflow: hidden;
@@ -81,7 +79,7 @@
 /* Tablet styles (768px - 1023px) */
 @media (max-width: 1023px) {
   .ClientLogos {
-    padding: var(--spacing-md) 0;
+    padding: var(--spacing-sm) 0;
   }
 
   .ClientLogos__wrapper {
@@ -100,7 +98,7 @@
 /* Mobile styles (≤767px) */
 @media (max-width: 767px) {
   .ClientLogos {
-    padding: var(--spacing-sm) 0;
+    padding: var(--spacing-xs) 0;
   }
 
   .ClientLogos__wrapper {

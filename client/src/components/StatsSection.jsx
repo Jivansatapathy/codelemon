@@ -14,10 +14,10 @@ const StatsSection = () => {
 
   const statsData = [
     { number: 2022, suffix: '', description: 'A National Award-Winning Company', isYear: true },
-    { number: 1500, suffix: '+', description: 'Clients Worldwide' },
-    { number: 750, suffix: '+', description: 'Professionals' },
+    { number: 500, suffix: '+', description: 'Clients Worldwide' },
+    { number: 50, suffix: '+', description: 'Professionals' },
     { number: 98.5, suffix: '%', description: 'Retention Rate', isDecimal: true },
-    { number: 8000, suffix: '+', description: 'Projects Executed' },
+    { number: 500, suffix: '+', description: 'Projects Executed' },
     { number: 2, suffix: '', description: 'Location Presence' },
   ];
 
