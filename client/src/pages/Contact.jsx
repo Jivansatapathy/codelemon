@@ -140,8 +140,7 @@ const Contact = () => {
                   </div>
                   <div className="contact-info-content">
                     <h3 className="contact-info-item-title">Phone</h3>
-                    <p className="contact-info-item-text">+1 (555) 123-4567</p>
-                    <p className="contact-info-item-text">+1 (555) 987-6543</p>
+                    <p className="contact-info-item-text">+91 98314 53360</p>
                   </div>
                 </div>
 
@@ -150,9 +149,23 @@ const Contact = () => {
                     <i className="fas fa-map-marker-alt"></i>
                   </div>
                   <div className="contact-info-content">
-                    <h3 className="contact-info-item-title">Address</h3>
-                    <p className="contact-info-item-text">123 Tech Street</p>
-                    <p className="contact-info-item-text">San Francisco, CA 94105</p>
+                    <h3 className="contact-info-item-title">US Office</h3>
+                    <p className="contact-info-item-text">Code Lemon Technologies</p>
+                    <p className="contact-info-item-text">224 W 35th St Ste 500 #2368</p>
+                    <p className="contact-info-item-text">New York, NY 10001</p>
+                  </div>
+                </div>
+
+                <div className="contact-info-item">
+                  <div className="contact-info-icon">
+                    <i className="fas fa-map-marker-alt"></i>
+                  </div>
+                  <div className="contact-info-content">
+                    <h3 className="contact-info-item-title">India Office</h3>
+                    <p className="contact-info-item-text">Convergence Contact Centre, Workzone</p>
+                    <p className="contact-info-item-text">1st Floor, Block D2, EP&GP 2, GP Block</p>
+                    <p className="contact-info-item-text">Sector V, Bidhannagar, Kolkata</p>
+                    <p className="contact-info-item-text">West Bengal 700091</p>
                   </div>
                 </div>
 
