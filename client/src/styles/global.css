@@ -20,6 +20,22 @@ body {
   background-color: var(--bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+  padding-top: 82px;
+}
+
+@media (max-width: 1023px) {
+  body {
+    padding-top: 72px;
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-top: 60px;
+  }
 }
 
 h1, h2, h3, h4, h5, h6 {

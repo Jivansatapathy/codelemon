@@ -127,13 +127,14 @@ const SoftwareDataAI = () => {
   ];
 
   const technologies = [
-    { name: 'Python', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/python.svg' },
-    { name: 'TensorFlow', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/tensorflow.svg' },
-    { name: 'PyTorch', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/pytorch.svg' },
-    { name: 'Apache Spark', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/apachespark.svg' },
-    { name: 'AWS', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/amazonaws.svg' },
-    { name: 'Docker', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/docker.svg' }
+    { name: 'Python', icon: 'https://cdn.simpleicons.org/python' },
+    { name: 'TensorFlow', icon: 'https://cdn.simpleicons.org/tensorflow' },
+    { name: 'PyTorch', icon: 'https://cdn.simpleicons.org/pytorch' },
+    { name: 'Apache Spark', icon: 'https://cdn.simpleicons.org/apachespark' },
+    { name: 'AWS', icon: 'https://cdn.jsdelivr.net/npm/devicon@2.15.1/icons/amazonwebservices/amazonwebservices-original.svg' },
+    { name: 'Docker', icon: 'https://cdn.simpleicons.org/docker' }
   ];
+  const technologiesLoop = [...technologies, ...technologies];
 
   return (
     <div className="web-development-page">
@@ -257,20 +258,22 @@ const SoftwareDataAI = () => {
               We leverage the latest AI, ML, and data processing technologies to build robust solutions.
             </p>
           </div>
-          <div className="web-dev-tech-grid">
-            {technologies.map((tech, index) => (
-              <div key={index} className="web-dev-tech-item">
-                <img 
-                  src={tech.icon} 
-                  alt={tech.name}
-                  className="web-dev-tech-icon"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                  }}
-                />
-                <span className="web-dev-tech-name">{tech.name}</span>
-              </div>
-            ))}
+          <div className="web-dev-tech-scroll-wrapper">
+            <div className="web-dev-tech-grid">
+              {technologiesLoop.map((tech, index) => (
+                <div key={index} className="web-dev-tech-item">
+                  <img
+                    src={tech.icon}
+                    alt={tech.name}
+                    className="web-dev-tech-icon"
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                    }}
+                  />
+                  <span className="web-dev-tech-name">{tech.name}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

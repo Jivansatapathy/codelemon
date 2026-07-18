@@ -129,13 +129,14 @@ const WebDevelopment = () => {
   ];
 
   const technologies = [
-    { name: 'React', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/react.svg' },
-    { name: 'Next.js', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/nextdotjs.svg' },
-    { name: 'Vue.js', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/vuedotjs.svg' },
-    { name: 'Angular', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/angular.svg' },
-    { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/nodedotjs.svg' },
-    { name: 'WordPress', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/wordpress.svg' }
+    { name: 'React', icon: 'https://cdn.simpleicons.org/react' },
+    { name: 'Next.js', icon: 'https://cdn.simpleicons.org/nextdotjs' },
+    { name: 'Vue.js', icon: 'https://cdn.simpleicons.org/vuedotjs' },
+    { name: 'Angular', icon: 'https://cdn.simpleicons.org/angular' },
+    { name: 'Node.js', icon: 'https://cdn.simpleicons.org/nodedotjs' },
+    { name: 'WordPress', icon: 'https://cdn.simpleicons.org/wordpress' }
   ];
+  const technologiesLoop = [...technologies, ...technologies];
 
   return (
     <div className="web-development-page">
@@ -265,20 +266,22 @@ const WebDevelopment = () => {
               We leverage the latest and most reliable technologies to build robust web solutions.
             </p>
           </div>
-          <div className="web-dev-tech-grid">
-            {technologies.map((tech, index) => (
-              <div key={index} className="web-dev-tech-item">
-                <img 
-                  src={tech.icon} 
-                  alt={tech.name}
-                  className="web-dev-tech-icon"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                  }}
-                />
-                <span className="web-dev-tech-name">{tech.name}</span>
-              </div>
-            ))}
+          <div className="web-dev-tech-scroll-wrapper">
+            <div className="web-dev-tech-grid">
+              {technologiesLoop.map((tech, index) => (
+                <div key={index} className="web-dev-tech-item">
+                  <img
+                    src={tech.icon}
+                    alt={tech.name}
+                    className="web-dev-tech-icon"
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                    }}
+                  />
+                  <span className="web-dev-tech-name">{tech.name}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

@@ -1,0 +1,88 @@
+/* Shared layout for Privacy Policy / Terms of Service pages */
+.legal-page {
+  background: #ffffff;
+  min-height: 100vh;
+}
+
+.legal-hero {
+  padding: 120px 0 50px;
+  background: #f8f9fa;
+  text-align: center;
+}
+
+.legal-hero-title {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  color: var(--neutral-900);
+  margin-bottom: 0.75rem;
+}
+
+.legal-hero-updated {
+  font-size: 0.9375rem;
+  color: var(--neutral-700);
+}
+
+.legal-body {
+  padding: 60px 0 100px;
+}
+
+.legal-content {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.legal-intro {
+  font-size: 1.0625rem;
+  color: var(--neutral-700);
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+}
+
+.legal-section {
+  margin-bottom: 2.25rem;
+}
+
+.legal-section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--neutral-900);
+  margin-bottom: 0.875rem;
+}
+
+.legal-section p {
+  font-size: 1rem;
+  color: var(--neutral-700);
+  line-height: 1.75;
+  margin-bottom: 0.875rem;
+}
+
+.legal-section ul {
+  margin: 0 0 0.875rem 0;
+  padding-left: 1.25rem;
+}
+
+.legal-section li {
+  font-size: 1rem;
+  color: var(--neutral-700);
+  line-height: 1.75;
+  margin-bottom: 0.5rem;
+}
+
+.legal-section a {
+  color: var(--brand-secondary);
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .legal-hero {
+    padding: 100px 0 40px;
+  }
+
+  .legal-body {
+    padding: 40px 0 70px;
+  }
+
+  .legal-section-title {
+    font-size: 1.125rem;
+  }
+}

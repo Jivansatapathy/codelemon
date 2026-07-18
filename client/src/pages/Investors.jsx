@@ -1,6 +1,7 @@
 /* Investors Page - Designed to attract investors and partners */
 import React, { useState, useEffect, useRef } from 'react';
 import { submitContact } from '../utils/api';
+import { createInquiry } from '../firebase/inquiriesService';
 import DotGrid from '../components/DotGrid';
 import CTASection from '../components/CTASection';
 import './Investors.css';
@@ -42,6 +43,11 @@ const Investors = () => {
         subject: 'Investment Inquiry',
         message: `Investment Amount: ${formData.investmentAmount}\nCompany: ${formData.company}\n\n${formData.message}`,
       });
+      try {
+        await createInquiry({ ...formData, subject: 'Investment Inquiry', type: 'investor' });
+      } catch {
+        // Firebase may not be configured yet - the email above already went out
+      }
       setSuccess(true);
       setFormData({
         name: '',

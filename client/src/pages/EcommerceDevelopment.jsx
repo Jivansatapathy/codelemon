@@ -127,13 +127,14 @@ const EcommerceDevelopment = () => {
   ];
 
   const technologies = [
-    { name: 'Shopify', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/shopify.svg' },
-    { name: 'WooCommerce', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/woocommerce.svg' },
-    { name: 'Magento', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/magento.svg' },
-    { name: 'BigCommerce', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/bigcommerce.svg' },
-    { name: 'Stripe', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/stripe.svg' },
-    { name: 'PayPal', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/paypal.svg' }
+    { name: 'Shopify', icon: 'https://cdn.simpleicons.org/shopify' },
+    { name: 'WooCommerce', icon: 'https://cdn.simpleicons.org/woocommerce' },
+    { name: 'Magento', icon: 'https://cdn.jsdelivr.net/npm/devicon@2.15.1/icons/magento/magento-original.svg' },
+    { name: 'BigCommerce', icon: 'https://cdn.simpleicons.org/bigcommerce' },
+    { name: 'Stripe', icon: 'https://cdn.simpleicons.org/stripe' },
+    { name: 'PayPal', icon: 'https://cdn.simpleicons.org/paypal' }
   ];
+  const technologiesLoop = [...technologies, ...technologies];
 
   return (
     <div className="web-development-page">
@@ -257,20 +258,22 @@ const EcommerceDevelopment = () => {
               We leverage the latest and most reliable e-commerce technologies to build robust online stores.
             </p>
           </div>
-          <div className="web-dev-tech-grid">
-            {technologies.map((tech, index) => (
-              <div key={index} className="web-dev-tech-item">
-                <img 
-                  src={tech.icon} 
-                  alt={tech.name}
-                  className="web-dev-tech-icon"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                  }}
-                />
-                <span className="web-dev-tech-name">{tech.name}</span>
-              </div>
-            ))}
+          <div className="web-dev-tech-scroll-wrapper">
+            <div className="web-dev-tech-grid">
+              {technologiesLoop.map((tech, index) => (
+                <div key={index} className="web-dev-tech-item">
+                  <img
+                    src={tech.icon}
+                    alt={tech.name}
+                    className="web-dev-tech-icon"
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                    }}
+                  />
+                  <span className="web-dev-tech-name">{tech.name}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

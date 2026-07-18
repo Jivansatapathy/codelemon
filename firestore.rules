@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Admin allowlist - a user can only read their own membership doc.
+    // Add/remove admins manually via the Firebase Console (no self-service writes).
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Blog posts - public can read published posts, admins can read/write everything.
+    match /blogPosts/{postId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Job postings - public can read active postings, admins can read/write everything.
+    match /jobs/{jobId} {
+      allow read: if resource.data.active == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Contact / investor inquiries submitted via public forms.
+    // Anyone can submit one (that's the point of a contact form); only admins can
+    // read the inbox or change/delete entries.
+    match /inquiries/{inquiryId} {
+      allow create: if request.resource.data.name is string
+        && request.resource.data.email is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.email.size() > 0;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Job applications submitted via the public Careers page.
+    match /jobApplications/{applicationId} {
+      allow create: if request.resource.data.name is string
+        && request.resource.data.email is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.email.size() > 0;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

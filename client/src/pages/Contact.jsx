@@ -1,7 +1,9 @@
 /* Contact page - Contact form with validation and submission */
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import { submitContact } from '../utils/api';
+import { createInquiry } from '../firebase/inquiriesService';
 import DotGrid from '../components/DotGrid';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 import './Contact.css';
 
 const Contact = () => {
@@ -15,8 +17,8 @@ const Contact = () => {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState(null);
-  const [visibleElements, setVisibleElements] = useState({});
-  const contactRef = useRef(null);
+  const heroRef = useScrollReveal({ stagger: 0.1 });
+  const contactRef = useScrollReveal({ stagger: 0.15, y: 40 });
 
   const handleChange = (e) => {
     setFormData({
@@ -33,6 +35,11 @@ const Contact = () => {
 
     try {
       await submitContact(formData);
+      try {
+        await createInquiry({ ...formData, type: 'contact' });
+      } catch {
+        // Firebase may not be configured yet - the email above already went out
+      }
       setSuccess(true);
       setFormData({
         name: '',
@@ -48,60 +55,25 @@ const Contact = () => {
     }
   };
 
-  useEffect(() => {
-    const animationObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const elementId = entry.target.getAttribute('data-animate-id');
-            if (elementId) {
-              setVisibleElements(prev => ({ ...prev, [elementId]: true }));
-            }
-          }
-        });
-      },
-      { threshold: 0.2, rootMargin: '0px 0px -50px 0px' }
-    );
-
-    setTimeout(() => {
-      const animatedElements = document.querySelectorAll('[data-animate-id]');
-      animatedElements.forEach(el => animationObserver.observe(el));
-    }, 100);
-
-    return () => {
-      const animatedElements = document.querySelectorAll('[data-animate-id]');
-      animatedElements.forEach(el => animationObserver.unobserve(el));
-    };
-  }, []);
-
   return (
     <div className="contact-page">
       {/* Hero Section */}
-      <section className="contact-hero">
+      <section className="contact-hero" ref={heroRef}>
         <DotGrid
           dotSize={4} gap={25} baseColor="#E5E5E5" activeColor="#A0A0A0"
           proximity={120} shockRadius={250} shockStrength={5} resistance={750} returnDuration={1.5}
         />
         <div className="container">
           <div className="contact-hero-content">
-            <div 
-              className={`contact-badge ${visibleElements.heroBadge ? 'fade-up-visible' : 'fade-up-hidden'}`}
-              data-animate-id="heroBadge"
-            >
+            <div className="contact-badge" data-reveal>
               <span className="contact-badge-icon">◆</span>
               <span>Get in Touch</span>
             </div>
-            <h1 
-              className={`contact-hero-title ${visibleElements.heroTitle ? 'fade-up-visible' : 'fade-up-hidden'}`}
-              data-animate-id="heroTitle"
-            >
+            <h1 className="contact-hero-title" data-reveal>
               Let's Start a
               <span className="contact-hero-title-accent"> Conversation</span>
             </h1>
-            <p 
-              className={`contact-hero-description ${visibleElements.heroDesc ? 'fade-up-visible' : 'fade-up-hidden'}`}
-              data-animate-id="heroDesc"
-            >
+            <p className="contact-hero-description" data-reveal>
               Have a project in mind? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
             </p>
           </div>
@@ -113,10 +85,7 @@ const Contact = () => {
         <div className="container">
           <div className="contact-wrapper">
             {/* Contact Info Side */}
-            <div 
-              className={`contact-info ${visibleElements.contactInfo ? 'fade-up-visible' : 'fade-up-hidden'}`}
-              data-animate-id="contactInfo"
-            >
+            <div className="contact-info" data-reveal>
               <h2 className="contact-info-title">Contact Information</h2>
               <p className="contact-info-description">
                 Reach out to us through any of these channels. We're here to help you bring your ideas to life.
@@ -129,8 +98,12 @@ const Contact = () => {
                   </div>
                   <div className="contact-info-content">
                     <h3 className="contact-info-item-title">Email</h3>
-                    <p className="contact-info-item-text">sales@codelemontech.com</p>
-                    <p className="contact-info-item-text">info@codelemontech.com</p>
+                    <p className="contact-info-item-text">
+                      <a href="mailto:sales@codelemontech.com">sales@codelemontech.com</a>
+                    </p>
+                    <p className="contact-info-item-text">
+                      <a href="mailto:info@codelemontech.com">info@codelemontech.com</a>
+                    </p>
                   </div>
                 </div>
 
@@ -140,7 +113,12 @@ const Contact = () => {
                   </div>
                   <div className="contact-info-content">
                     <h3 className="contact-info-item-title">Phone</h3>
-                    <p className="contact-info-item-text">+91 98314 53360</p>
+                    <p className="contact-info-item-text">
+                      <a href="tel:+919831453360">+91 98314 53360</a>
+                    </p>
+                    <p className="contact-info-item-text">
+                      <a href="tel:+918584075014">+91 85840 75014</a>
+                    </p>
                   </div>
                 </div>
 
@@ -182,10 +160,7 @@ const Contact = () => {
             </div>
 
             {/* Contact Form Side */}
-            <div 
-              className={`contact-form-wrapper ${visibleElements.contactForm ? 'fade-up-visible' : 'fade-up-hidden'}`}
-              data-animate-id="contactForm"
-            >
+            <div className="contact-form-wrapper" data-reveal>
               <div className="contact-form-header">
                 <h2 className="contact-form-title">Send us a Message</h2>
                 <p className="contact-form-subtitle">Fill out the form below and we'll get back to you within 24 hours.</p>
@@ -315,4 +290,3 @@ const Contact = () => {
 };
 
 export default Contact;
-
