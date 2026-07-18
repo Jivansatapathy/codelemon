@@ -147,7 +147,7 @@ const Header = () => {
         <div className="nav-divider"></div>
 
         <div className="nav-contact">
-          <div className="contact-info">
+          <div className="nav-contact-info">
             <div className="contact-text">Call Any Time</div>
             <div className="contact-number" onClick={() => window.open(callHref, '_blank')} style={{ cursor: 'pointer' }}>
               +919831453360

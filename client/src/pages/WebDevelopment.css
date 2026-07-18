@@ -622,7 +622,9 @@
   .web-dev-hero {
     height: auto;
     min-height: auto;
-    padding: 60px 0 40px;
+    max-height: none;
+    align-items: flex-start;
+    padding: 24px 0 40px;
   }
 
   .web-dev-hero-content {
@@ -631,9 +633,9 @@
   }
 
   .web-dev-hero-animation {
-    height: 800px;
+    height: 380px;
     max-height: none;
-    transform: scale(1.1);
+    transform: none;
   }
 
   .web-dev-process-timeline {
@@ -670,9 +672,15 @@
 
 @media (max-width: 767px) {
   .web-dev-hero {
-    padding: 60px 0 40px;
+    padding: 16px 0 32px;
     height: auto;
     min-height: auto;
+    max-height: none;
+    align-items: flex-start;
+  }
+
+  .web-dev-hero-animation {
+    height: 260px;
   }
 
   .web-dev-features-grid {

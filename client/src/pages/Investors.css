@@ -1412,6 +1412,19 @@
 
 /* Responsive Design */
 @media (max-width: 1023px) {
+  .investors-stats,
+  .investors-why,
+  .investors-opportunities,
+  .investors-opportunity,
+  .investors-solution,
+  .investors-traction,
+  .investors-market,
+  .investors-financial,
+  .investors-testimonials,
+  .investors-form-section {
+    padding: 70px 0;
+  }
+
   .investors-stats-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1426,6 +1439,14 @@
   .investors-opportunities-title,
   .investors-form-title {
     font-size: 2.5rem;
+  }
+
+  .investors-opportunity-content,
+  .investors-solution-content,
+  .investors-market-content,
+  .investors-financial-content {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
   }
 }
 
@@ -1451,7 +1472,13 @@
     width: 100%;
   }
 
-  .investors-stats {
+  .investors-stats,
+  .investors-opportunity,
+  .investors-solution,
+  .investors-traction,
+  .investors-market,
+  .investors-financial,
+  .investors-testimonials {
     padding: 60px 0;
   }
 

@@ -49,9 +49,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  min-width: 120px;
-  max-width: 220px;
-  width: auto;
+  width: max-content;
   height: 60px;
   padding: 0 var(--spacing-md);
   opacity: 0.6;
@@ -88,10 +86,12 @@
   }
 
   .ClientLogos__item {
-    min-width: 100px;
-    max-width: 150px;
-    width: 130px;
+    width: max-content;
     height: 50px;
+  }
+
+  .ClientLogos__name {
+    font-size: 1.05rem;
   }
 }
 
@@ -107,10 +107,12 @@
   }
 
   .ClientLogos__item {
-    min-width: 80px;
-    max-width: 120px;
-    width: 100px;
+    width: max-content;
     height: 40px;
+  }
+
+  .ClientLogos__name {
+    font-size: 0.9rem;
   }
 }
 
@@ -122,10 +124,12 @@
   }
 
   .ClientLogos__item {
-    min-width: 70px;
-    max-width: 100px;
-    width: 90px;
+    width: max-content;
     height: 35px;
+  }
+
+  .ClientLogos__name {
+    font-size: 0.8rem;
   }
 }
 

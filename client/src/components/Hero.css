@@ -124,7 +124,7 @@
   }
 
   .Hero__video {
-    object-fit: contain;
+    object-fit: cover;
     object-position: center;
   }
 
@@ -164,7 +164,7 @@
   }
 
   .Hero__video {
-    object-fit: contain;
+    object-fit: cover;
     object-position: center;
   }
 
