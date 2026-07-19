@@ -470,6 +470,21 @@
   border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
+/* Same tag shape as .web-dev-project-tech-tag, but for light-background cards
+   (e.g. the AI Services Industries grid) - that one is white-on-transparent-white,
+   made for dark photo overlays, and is invisible on a plain white card. */
+.web-dev-industry-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.7rem;
+  background: rgba(0, 166, 251, 0.1);
+  color: var(--brand-secondary);
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid rgba(0, 166, 251, 0.2);
+}
+
 .web-dev-project-card-link {
   display: inline-flex;
   align-items: center;

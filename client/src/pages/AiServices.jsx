@@ -206,7 +206,7 @@ const AiServices = () => {
                 <h3 className="web-dev-feature-title">{industry.name}</h3>
                 <div className="web-dev-project-tech-tags">
                   {industry.solutions.map((solution, sIndex) => (
-                    <span key={sIndex} className="web-dev-project-tech-tag">
+                    <span key={sIndex} className="web-dev-industry-tag">
                       {solution}
                     </span>
                   ))}
