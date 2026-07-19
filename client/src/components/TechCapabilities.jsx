@@ -10,47 +10,47 @@ const TechCapabilities = () => {
   const technologies = [
     {
       name: 'WordPress',
-      icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/wordpress.svg'
+      icon: 'https://cdn.simpleicons.org/wordpress'
     },
     {
       name: 'React',
-      icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/react.svg'
+      icon: 'https://cdn.simpleicons.org/react'
     },
     {
       name: 'Angular',
-      icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/angular.svg'
+      icon: 'https://cdn.simpleicons.org/angular'
     },
     {
       name: 'Node.js',
-      icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/nodedotjs.svg'
+      icon: 'https://cdn.simpleicons.org/nodedotjs'
     },
     {
       name: 'WooCommerce',
-      icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/woocommerce.svg'
+      icon: 'https://cdn.simpleicons.org/woocommerce'
     },
     {
       name: 'Webflow',
-      icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/webflow.svg'
+      icon: 'https://cdn.simpleicons.org/webflow'
     },
     {
       name: 'Shopify',
-      icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/shopify.svg'
+      icon: 'https://cdn.simpleicons.org/shopify'
     },
     {
       name: 'React Native',
-      icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/react.svg'
+      icon: 'https://cdn.simpleicons.org/react'
     },
     {
       name: 'PHP',
-      icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/php.svg'
+      icon: 'https://cdn.simpleicons.org/php'
     },
     {
       name: 'Squarespace',
-      icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/squarespace.svg'
+      icon: 'https://cdn.simpleicons.org/squarespace'
     },
     {
       name: 'Python',
-      icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/python.svg'
+      icon: 'https://cdn.simpleicons.org/python'
     },
     {
       name: 'Magento',
@@ -62,15 +62,15 @@ const TechCapabilities = () => {
     },
     {
       name: 'HubSpot',
-      icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/hubspot.svg'
+      icon: 'https://cdn.simpleicons.org/hubspot'
     },
     {
       name: 'Laravel',
-      icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/laravel.svg'
+      icon: 'https://cdn.simpleicons.org/laravel'
     },
     {
       name: 'Flutter',
-      icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/flutter.svg'
+      icon: 'https://cdn.simpleicons.org/flutter'
     }
   ];
 

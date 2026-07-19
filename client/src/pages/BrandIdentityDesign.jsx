@@ -29,7 +29,7 @@ const BrandIdentityDesign = () => {
       name: 'Healthcare Brand Refresh',
       description: 'A modern brand identity refresh for a healthcare organization that builds trust and communicates professionalism. The refresh improved brand perception and increased patient trust scores by 40%.',
       tags: ['Logo Redesign', 'Brand Guidelines', 'Stationery Design', 'Digital Assets', 'Brand Refresh'],
-      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&h=600&fit=crop'
+      image: '/Image/healthcare.png'
     },
     {
       name: 'Fashion Brand Identity',

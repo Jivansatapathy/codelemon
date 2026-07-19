@@ -332,7 +332,7 @@ const CaseStudyDetail = () => {
       title: 'Healthcare Portal & Telemedicine',
       category: 'Web Development',
       industry: 'Healthcare',
-      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=1200&h=600&fit=crop',
+      image: '/Image/healthcare.png',
       challenge: {
         title: 'The Challenge',
         description: 'MedCare Systems needed a modern healthcare portal with telemedicine capabilities to improve patient access and streamline operations.',

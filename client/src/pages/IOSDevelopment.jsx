@@ -41,7 +41,7 @@ const IOSDevelopment = () => {
       name: 'iOS Healthcare App',
       description: 'Telemedicine iOS app with video consultations and HealthKit integration.',
       tags: ['Swift', 'SwiftUI', 'HealthKit', 'WebRTC'],
-      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&h=600&fit=crop'
+      image: '/Image/healthcare.png'
     },
     {
       name: 'iOS Food Delivery App',

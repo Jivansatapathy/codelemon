@@ -29,7 +29,7 @@ const UiuxDesign = () => {
       name: 'Healthcare Patient Portal Design',
       description: 'An accessible, WCAG 2.1 AA-compliant patient portal design that simplifies medical record access and appointment scheduling, resulting in a 50% reduction in support calls.',
       tags: ['Accessibility Design', 'User Testing', 'Responsive Design', 'Design System', 'WCAG Compliance'],
-      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&h=600&fit=crop'
+      image: '/Image/healthcare.png'
     },
     {
       name: 'FinTech Mobile Banking UI',

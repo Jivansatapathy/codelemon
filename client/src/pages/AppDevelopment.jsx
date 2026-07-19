@@ -47,7 +47,7 @@ const AppDevelopment = () => {
       name: 'Healthcare App',
       description: 'Telemedicine app with video consultations, prescription management, and health records.',
       tags: ['Flutter', 'Node.js', 'MongoDB', 'Twilio'],
-      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&h=600&fit=crop'
+      image: '/Image/healthcare.png'
     }
   ];
 

@@ -92,12 +92,10 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: grayscale(20%);
-  transition: filter var(--transition-default), transform var(--transition-default);
+  transition: transform var(--transition-default);
 }
 
 .tech-capability-item:hover .tech-capability-icon {
-  filter: grayscale(0%);
   transform: scale(1.05);
 }
 

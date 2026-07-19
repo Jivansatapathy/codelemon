@@ -1,11 +1,11 @@
 /* Firestore service functions for contact/investor inquiries and job applications,
-   plus resume upload to Firebase Storage. Create calls are public (no auth required -
+   plus resume upload to Cloudinary. Create calls are public (no auth required -
    these back public-facing forms); everything else requires an admin session. */
 import {
   collection, doc, getDocs, addDoc, updateDoc, deleteDoc, query, orderBy, serverTimestamp
 } from 'firebase/firestore';
-import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
-import { db, storage, isFirebaseConfigured } from './config';
+import { db, isFirebaseConfigured } from './config';
+import { uploadToCloudinary } from '../utils/cloudinaryUpload';
 
 const requireDb = (name) => {
   if (!isFirebaseConfigured) throw new Error('Firebase is not configured.');
@@ -13,13 +13,7 @@ const requireDb = (name) => {
 };
 
 /* Resumes */
-export const uploadResume = async (file) => {
-  if (!isFirebaseConfigured) throw new Error('Firebase is not configured.');
-  const fileName = `resumes/${Date.now()}-${file.name}`;
-  const storageRef = ref(storage, fileName);
-  await uploadBytes(storageRef, file);
-  return getDownloadURL(storageRef);
-};
+export const uploadResume = (file) => uploadToCloudinary(file, 'codelemon/resumes');
 
 /* Inquiries (Contact + Investors forms) */
 export const createInquiry = async (data) => {

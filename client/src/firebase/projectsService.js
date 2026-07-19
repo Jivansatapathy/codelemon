@@ -6,21 +6,15 @@ import {
   collection, doc, getDoc, getDocs, addDoc, updateDoc, deleteDoc,
   query, where, orderBy, serverTimestamp
 } from 'firebase/firestore';
-import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
-import { db, storage, isFirebaseConfigured } from './config';
+import { db, isFirebaseConfigured } from './config';
+import { uploadToCloudinary } from '../utils/cloudinaryUpload';
 
 const requireDb = () => {
   if (!isFirebaseConfigured) throw new Error('Firebase is not configured.');
   return collection(db, 'serviceProjects');
 };
 
-export const uploadProjectImage = async (file) => {
-  if (!isFirebaseConfigured) throw new Error('Firebase is not configured.');
-  const fileName = `project-images/${Date.now()}-${file.name}`;
-  const storageRef = ref(storage, fileName);
-  await uploadBytes(storageRef, file);
-  return getDownloadURL(storageRef);
-};
+export const uploadProjectImage = (file) => uploadToCloudinary(file, 'codelemon/project-images');
 
 export const getProjectsByService = async (service) => {
   const projectsCollection = requireDb();

@@ -5,8 +5,8 @@ import {
   collection, doc, getDoc, getDocs, addDoc, updateDoc, deleteDoc,
   query, where, orderBy, serverTimestamp
 } from 'firebase/firestore';
-import { ref, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage';
-import { db, storage, isFirebaseConfigured } from './config';
+import { db, isFirebaseConfigured } from './config';
+import { uploadToCloudinary } from '../utils/cloudinaryUpload';
 
 const requireDb = () => {
   if (!isFirebaseConfigured) throw new Error('Firebase is not configured.');
@@ -57,20 +57,4 @@ export const deletePost = async (id) => {
   await deleteDoc(doc(db, 'blogPosts', id));
 };
 
-export const uploadBlogImage = async (file) => {
-  if (!isFirebaseConfigured) throw new Error('Firebase is not configured.');
-  const fileName = `blog-images/${Date.now()}-${file.name}`;
-  const storageRef = ref(storage, fileName);
-  await uploadBytes(storageRef, file);
-  return getDownloadURL(storageRef);
-};
-
-export const deleteBlogImage = async (url) => {
-  if (!isFirebaseConfigured) return;
-  try {
-    const storageRef = ref(storage, url);
-    await deleteObject(storageRef);
-  } catch {
-    // Image may already be deleted or URL may not be a Storage ref - safe to ignore
-  }
-};
+export const uploadBlogImage = (file) => uploadToCloudinary(file, 'codelemon/blog-images');

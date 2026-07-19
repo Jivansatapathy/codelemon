@@ -92,7 +92,7 @@ const CaseStudies = () => {
       title: 'Healthcare Portal & Telemedicine',
       category: 'Web Development',
       industry: 'Healthcare',
-      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&h=600&fit=crop',
+      image: '/Image/healthcare.png',
       challenge: 'Inefficient patient management and limited telemedicine capabilities',
       solution: 'Developed HIPAA-compliant healthcare portal with telemedicine features',
       results: {
