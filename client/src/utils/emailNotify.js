@@ -44,6 +44,7 @@ export const sendInquiryNotification = async ({ formType, name, email, phone = '
         phone,
         subject: subject || formType,
         message,
+        time: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
       },
     }),
   });
