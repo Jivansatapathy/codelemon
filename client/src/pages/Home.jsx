@@ -1,7 +1,7 @@
 /* Home page - Landing page with hero, client logos, stats, services, working process, AI section, testimonials, KPIs, featured products, and CTA */
 import React from 'react';
 import Hero from '../components/Hero';
-import ClientLogos from '../components/ClientLogos';
+import ServicesMarquee from '../components/ServicesMarquee';
 import StatsSection from '../components/StatsSection';
 import ServicesSection from '../components/ServicesSection';
 import ProjectsShowcase from '../components/ProjectsShowcase';
@@ -16,7 +16,7 @@ const Home = () => {
   return (
     <div className="Home">
       <Hero />
-      <ClientLogos />
+      <ServicesMarquee />
       <StatsSection />
       <ServicesSection />
       <ProjectsShowcase />

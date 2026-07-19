@@ -1,20 +1,18 @@
-/* Client Logos component styles - Horizontal row of monochromatic company logos with infinite scroll */
-.ClientLogos {
+/* Services Marquee styles - dark horizontal strip of service names with infinite scroll */
+.ServicesMarquee {
   position: relative;
-  background-color: #ffffff;
+  background-color: var(--neutral-900);
   padding: var(--spacing-md) 0;
-  border-top: 1px solid rgba(0, 0, 0, 0.05);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   overflow: hidden;
 }
 
-.ClientLogos .container {
+.ServicesMarquee .container {
   max-width: 1600px;
   margin: 0 auto;
   padding: 0 var(--spacing-lg);
 }
 
-.ClientLogos__scroll-wrapper {
+.ServicesMarquee__scroll-wrapper {
   overflow: hidden;
   width: 100%;
   position: relative;
@@ -22,16 +20,16 @@
   mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
 }
 
-.ClientLogos__wrapper {
+.ServicesMarquee__wrapper {
   display: flex;
   align-items: center;
   gap: var(--spacing-2xl);
   width: max-content;
-  animation: scroll 40s linear infinite;
+  animation: services-scroll 45s linear infinite;
   will-change: transform;
 }
 
-@keyframes scroll {
+@keyframes services-scroll {
   0% {
     transform: translateX(0);
   }
@@ -40,11 +38,11 @@
   }
 }
 
-.ClientLogos__wrapper:hover {
+.ServicesMarquee__wrapper:hover {
   animation-play-state: paused;
 }
 
-.ClientLogos__item {
+.ServicesMarquee__item {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -52,84 +50,90 @@
   width: max-content;
   height: 60px;
   padding: 0 var(--spacing-md);
-  opacity: 0.6;
+  opacity: 0.7;
   transition: opacity var(--transition-default), transform var(--transition-default);
 }
 
-.ClientLogos__item:hover {
+.ServicesMarquee__item:not(:last-child)::after {
+  content: '◆';
+  margin-left: var(--spacing-2xl);
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 0.75rem;
+}
+
+.ServicesMarquee__item:hover {
   opacity: 1;
   transform: scale(1.05);
 }
 
-.ClientLogos__name {
+.ServicesMarquee__name {
   white-space: nowrap;
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: var(--neutral-700);
+  color: #ffffff;
   transition: color var(--transition-default);
 }
 
-.ClientLogos__item:hover .ClientLogos__name {
-  color: var(--brand-primary);
+.ServicesMarquee__item:hover .ServicesMarquee__name {
+  color: var(--brand-secondary);
 }
 
 /* Tablet styles (768px - 1023px) */
 @media (max-width: 1023px) {
-  .ClientLogos {
+  .ServicesMarquee {
     padding: var(--spacing-sm) 0;
   }
 
-  .ClientLogos__wrapper {
+  .ServicesMarquee__wrapper {
     gap: var(--spacing-xl);
-    animation-duration: 25s;
+    animation-duration: 32s;
   }
 
-  .ClientLogos__item {
+  .ServicesMarquee__item {
     width: max-content;
     height: 50px;
   }
 
-  .ClientLogos__name {
+  .ServicesMarquee__name {
     font-size: 1.05rem;
   }
 }
 
 /* Mobile styles (≤767px) */
 @media (max-width: 767px) {
-  .ClientLogos {
+  .ServicesMarquee {
     padding: var(--spacing-xs) 0;
   }
 
-  .ClientLogos__wrapper {
+  .ServicesMarquee__wrapper {
     gap: var(--spacing-lg);
-    animation-duration: 20s;
+    animation-duration: 26s;
   }
 
-  .ClientLogos__item {
+  .ServicesMarquee__item {
     width: max-content;
     height: 40px;
   }
 
-  .ClientLogos__name {
+  .ServicesMarquee__name {
     font-size: 0.9rem;
   }
 }
 
 /* Small mobile (≤480px) */
 @media (max-width: 480px) {
-  .ClientLogos__wrapper {
+  .ServicesMarquee__wrapper {
     gap: var(--spacing-md);
-    animation-duration: 18s;
+    animation-duration: 22s;
   }
 
-  .ClientLogos__item {
+  .ServicesMarquee__item {
     width: max-content;
     height: 35px;
   }
 
-  .ClientLogos__name {
+  .ServicesMarquee__name {
     font-size: 0.8rem;
   }
 }
-
