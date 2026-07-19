@@ -1,13 +1,16 @@
 /* Admin - Blog Posts list, with publish/unpublish and delete */
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getAllPosts, deletePost, updatePost } from '../../firebase/blogService';
-import { stripHtml } from '../../utils/blogBlocks';
+import { getAllPosts, deletePost, updatePost, createPost } from '../../firebase/blogService';
+import { stripHtml, slugify } from '../../utils/blogBlocks';
+import { blogPostsSeed } from '../../data/blogPostsSeed';
 import './Admin.css';
 
 const BlogAdmin = () => {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [seeding, setSeeding] = useState(false);
+  const [seedProgress, setSeedProgress] = useState(0);
 
   const loadPosts = async () => {
     setLoading(true);
@@ -31,6 +34,23 @@ const BlogAdmin = () => {
     loadPosts();
   };
 
+  const handleSeed = async () => {
+    if (!window.confirm(`Add the ${blogPostsSeed.length} existing blog posts (currently only static fallback content)? You can edit or delete any of them afterward.`)) return;
+    setSeeding(true);
+    setSeedProgress(0);
+    try {
+      for (const post of blogPostsSeed) {
+        await createPost({ ...post, slug: slugify(post.title) });
+        setSeedProgress((n) => n + 1);
+      }
+      await loadPosts();
+    } catch (err) {
+      window.alert(err.message || 'Failed to seed blog posts.');
+    } finally {
+      setSeeding(false);
+    }
+  };
+
   return (
     <div className="admin-page">
       <div className="admin-page-header">
@@ -39,6 +59,15 @@ const BlogAdmin = () => {
           <p>Manage articles shown on the public Blog page.</p>
         </div>
         <div className="admin-page-header-actions">
+          {posts.length === 0 && (
+            <button className="admin-btn admin-btn--secondary" onClick={handleSeed} disabled={seeding}>
+              {seeding ? (
+                <><i className="fas fa-spinner fa-spin"></i> Seeding {seedProgress}/{blogPostsSeed.length}...</>
+              ) : (
+                <><i className="fas fa-magic"></i> Seed Existing Blog Posts</>
+              )}
+            </button>
+          )}
           <Link to="/admin/blog/new" className="admin-btn">
             <i className="fas fa-plus"></i> New Blog Post
           </Link>
@@ -50,7 +79,14 @@ const BlogAdmin = () => {
       ) : posts.length === 0 ? (
         <div className="admin-empty-state">
           <i className="fas fa-newspaper"></i>
-          <p>No blog posts yet. Create your first one.</p>
+          <p>No blog posts yet. Seed the {blogPostsSeed.length} posts currently live on the site, or create your own from scratch.</p>
+          <button className="admin-btn" onClick={handleSeed} disabled={seeding} style={{ marginTop: '1rem' }}>
+            {seeding ? (
+              <><i className="fas fa-spinner fa-spin"></i> Seeding {seedProgress}/{blogPostsSeed.length}...</>
+            ) : (
+              <><i className="fas fa-magic"></i> Seed Existing Blog Posts</>
+            )}
+          </button>
         </div>
       ) : (
         <div className="admin-table-wrapper">
