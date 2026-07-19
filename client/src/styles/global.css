@@ -38,6 +38,12 @@ body {
   }
 }
 
+/* Pages without the public site's fixed Header (the admin panel) don't need
+   the spacer above - see hooks/useNoHeaderOffset.js */
+body.no-header-offset {
+  padding-top: 0;
+}
+
 @media (max-width: 480px) {
   body {
     padding-top: 51px;

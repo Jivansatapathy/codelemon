@@ -2,11 +2,13 @@
 import React, { useState } from 'react';
 import { useNavigate, Navigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useNoHeaderOffset } from '../../hooks/useNoHeaderOffset';
 import './Admin.css';
 
 const AdminLogin = () => {
   const { login, resetPassword, currentUser, isAdmin, loading } = useAuth();
   const navigate = useNavigate();
+  useNoHeaderOffset();
   const [mode, setMode] = useState('login'); // 'login' | 'forgot'
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

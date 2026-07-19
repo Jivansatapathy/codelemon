@@ -2,12 +2,14 @@
 import React, { useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useNoHeaderOffset } from '../../hooks/useNoHeaderOffset';
 import './Admin.css';
 
 const AdminLayout = () => {
   const { currentUser, logout } = useAuth();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  useNoHeaderOffset();
 
   const handleLogout = async () => {
     await logout();
