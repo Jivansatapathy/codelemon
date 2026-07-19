@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { submitContact } from '../utils/api';
 import { createInquiry } from '../firebase/inquiriesService';
+import { sendInquiryNotification } from '../utils/emailNotify';
 import DotGrid from '../components/DotGrid';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import './Contact.css';
@@ -33,26 +34,42 @@ const Contact = () => {
     setError(null);
     setSuccess(false);
 
+    // Each channel below is independent - one failing must never block the others
+    // or stop the user from seeing a successful submission.
+    try {
+      await createInquiry({ ...formData, type: 'contact' });
+    } catch {
+      // Firebase may not be configured yet
+    }
+
+    try {
+      await sendInquiryNotification({
+        formType: 'Contact Form',
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        subject: formData.subject,
+        message: formData.message,
+      });
+    } catch {
+      // EmailJS may not be configured yet
+    }
+
     try {
       await submitContact(formData);
-      try {
-        await createInquiry({ ...formData, type: 'contact' });
-      } catch {
-        // Firebase may not be configured yet - the email above already went out
-      }
-      setSuccess(true);
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        subject: '',
-        message: '',
-      });
-    } catch (err) {
-      setError(err.response?.data?.error || 'Failed to submit form');
-    } finally {
-      setLoading(false);
+    } catch {
+      // Legacy backend SMTP may not be configured
     }
+
+    setSuccess(true);
+    setFormData({
+      name: '',
+      email: '',
+      phone: '',
+      subject: '',
+      message: '',
+    });
+    setLoading(false);
   };
 
   return (

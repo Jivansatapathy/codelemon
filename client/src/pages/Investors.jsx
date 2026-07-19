@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { submitContact } from '../utils/api';
 import { createInquiry } from '../firebase/inquiriesService';
+import { sendInquiryNotification } from '../utils/emailNotify';
 import DotGrid from '../components/DotGrid';
 import CTASection from '../components/CTASection';
 import './Investors.css';
@@ -37,31 +38,45 @@ const Investors = () => {
     setError(null);
     setSuccess(false);
 
+    const combinedMessage = `Investment Amount: ${formData.investmentAmount}\nCompany: ${formData.company}\n\n${formData.message}`;
+
+    // Each channel below is independent - one failing must never block the others
+    // or stop the user from seeing a successful submission.
     try {
-      await submitContact({
-        ...formData,
-        subject: 'Investment Inquiry',
-        message: `Investment Amount: ${formData.investmentAmount}\nCompany: ${formData.company}\n\n${formData.message}`,
-      });
-      try {
-        await createInquiry({ ...formData, subject: 'Investment Inquiry', type: 'investor' });
-      } catch {
-        // Firebase may not be configured yet - the email above already went out
-      }
-      setSuccess(true);
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        company: '',
-        investmentAmount: '',
-        message: '',
-      });
-    } catch (err) {
-      setError(err.response?.data?.error || 'Failed to submit form');
-    } finally {
-      setLoading(false);
+      await createInquiry({ ...formData, subject: 'Investment Inquiry', type: 'investor' });
+    } catch {
+      // Firebase may not be configured yet
     }
+
+    try {
+      await sendInquiryNotification({
+        formType: 'Investor Inquiry',
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        subject: 'Investment Inquiry',
+        message: combinedMessage,
+      });
+    } catch {
+      // EmailJS may not be configured yet
+    }
+
+    try {
+      await submitContact({ ...formData, subject: 'Investment Inquiry', message: combinedMessage });
+    } catch {
+      // Legacy backend SMTP may not be configured
+    }
+
+    setSuccess(true);
+    setFormData({
+      name: '',
+      email: '',
+      phone: '',
+      company: '',
+      investmentAmount: '',
+      message: '',
+    });
+    setLoading(false);
   };
 
   const scrollToForm = () => {

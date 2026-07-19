@@ -5,6 +5,7 @@ import { submitContact } from '../utils/api';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { getActiveJobs } from '../firebase/jobsService';
 import { uploadResume, createJobApplication } from '../firebase/inquiriesService';
+import { sendInquiryNotification } from '../utils/emailNotify';
 import { positions as fallbackPositions, benefits, cultureValues } from '../data/jobsData';
 import './Careers.css';
 
@@ -78,48 +79,62 @@ const Careers = () => {
     setError(null);
     setSuccess(false);
 
-    try {
-      let resumeUrl = '';
-      if (resumeFile) {
-        try {
-          resumeUrl = await uploadResume(resumeFile);
-        } catch (uploadErr) {
-          // Firebase may not be configured yet - continue without blocking the application
-          resumeUrl = '';
-        }
-      }
-
-      // Visible in the admin panel (with resume link, if uploaded)
+    let resumeUrl = '';
+    if (resumeFile) {
       try {
-        await createJobApplication({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          position: formData.position,
-          coverLetter: formData.coverLetter,
-          resumeUrl,
-        });
-      } catch (firestoreErr) {
-        // Firebase may not be configured yet - the email below still goes out
+        resumeUrl = await uploadResume(resumeFile);
+      } catch {
+        // Cloudinary may not be configured yet - continue without blocking the application
       }
+    }
 
-      // Emails the admin (existing, already-working backend)
+    const applicationMessage = `Position Applied: ${formData.position}\n\nCover Letter:\n${formData.coverLetter}\n\n${resumeUrl ? `Resume: ${resumeUrl}` : 'No resume attached.'}`;
+
+    // Each channel below is independent - one failing must never block the others
+    // or stop the user from seeing a successful submission.
+    try {
+      await createJobApplication({
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        position: formData.position,
+        coverLetter: formData.coverLetter,
+        resumeUrl,
+      });
+    } catch {
+      // Firebase may not be configured yet
+    }
+
+    try {
+      await sendInquiryNotification({
+        formType: 'Job Application',
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        subject: `Job Application: ${formData.position}`,
+        message: applicationMessage,
+      });
+    } catch {
+      // EmailJS may not be configured yet
+    }
+
+    try {
       await submitContact({
         name: formData.name,
         email: formData.email,
         phone: formData.phone,
         subject: `Job Application: ${formData.position}`,
-        message: `Position Applied: ${formData.position}\n\nCover Letter:\n${formData.coverLetter}\n\n${resumeUrl ? `Resume: ${resumeUrl}` : 'No resume attached.'}`
+        message: applicationMessage,
       });
-      setSuccess(true);
-      setFormData({ name: '', email: '', phone: '', position: '', coverLetter: '' });
-      setResumeFile(null);
-      setSelectedPosition(null);
-    } catch (err) {
-      setError(err.response?.data?.error || 'Failed to submit application. Please try again.');
-    } finally {
-      setLoading(false);
+    } catch {
+      // Legacy backend SMTP may not be configured
     }
+
+    setSuccess(true);
+    setFormData({ name: '', email: '', phone: '', position: '', coverLetter: '' });
+    setResumeFile(null);
+    setSelectedPosition(null);
+    setLoading(false);
   };
 
   return (
