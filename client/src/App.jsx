@@ -6,6 +6,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import ScrollToTop from './components/ScrollToTop';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import WhatsAppButton from './components/WhatsAppButton';
 import Home from './pages/Home';
 import Products from './pages/Products';
 import ProductDetail from './pages/ProductDetail';
@@ -53,6 +54,7 @@ const PublicLayout = ({ children }) => (
     <Header />
     <main>{children}</main>
     <Footer />
+    <WhatsAppButton />
   </div>
 );
 
