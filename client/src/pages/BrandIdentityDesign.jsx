@@ -4,70 +4,65 @@ import { Link } from 'react-router-dom';
 import CTASection from '../components/CTASection';
 import DotGrid from '../components/DotGrid';
 import './WebDevelopment.css';
+import { getProjectsByService } from '../firebase/projectsService';
+import { useLottiePlayerScript } from '../hooks/useLottiePlayerScript';
 
 const BrandIdentityDesign = () => {
   const lottieContainerRef = useRef(null);
-  const projectsCarouselRef = useRef(null);
-  const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
 
-  useEffect(() => {
-    const script = document.createElement('script');
-    script.src = 'https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js';
-    script.async = true;
-    document.body.appendChild(script);
+  useLottiePlayerScript();
 
-    return () => {
-      if (document.body.contains(script)) {
-        document.body.removeChild(script);
-      }
-    };
-  }, []);
-
-  const projects = [
+  const fallbackProjects = [
     {
       name: 'Tech Startup Brand Identity',
       description: 'A complete brand identity transformation for a tech startup, including logo design, color palette, typography system, and comprehensive brand guidelines. The new identity helped establish strong brand recognition and increased brand awareness by 300%.',
-      deliverables: ['Logo Design', 'Brand Guidelines', 'Color Palette', 'Typography', 'Icon System'],
+      tags: ['Logo Design', 'Brand Guidelines', 'Color Palette', 'Typography', 'Icon System'],
       image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=600&fit=crop'
     },
     {
       name: 'E-Commerce Brand Identity System',
       description: 'A comprehensive brand identity system for an online marketplace with cohesive visual language across all touchpoints, emphasizing trust, quality, and customer-centric values.',
-      deliverables: ['Logo Suite', 'Brand System', 'Packaging Design', 'Marketing Materials', 'Brand Voice'],
+      tags: ['Logo Suite', 'Brand System', 'Packaging Design', 'Marketing Materials', 'Brand Voice'],
       image: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=600&fit=crop'
     },
     {
       name: 'Healthcare Brand Refresh',
       description: 'A modern brand identity refresh for a healthcare organization that builds trust and communicates professionalism. The refresh improved brand perception and increased patient trust scores by 40%.',
-      deliverables: ['Logo Redesign', 'Brand Guidelines', 'Stationery Design', 'Digital Assets', 'Brand Refresh'],
+      tags: ['Logo Redesign', 'Brand Guidelines', 'Stationery Design', 'Digital Assets', 'Brand Refresh'],
       image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&h=600&fit=crop'
     },
     {
       name: 'Fashion Brand Identity',
       description: 'A luxury fashion brand identity with sophisticated typography and elegant color schemes, successfully positioning the brand in the premium market segment and increasing brand value by 250%.',
-      deliverables: ['Logo Design', 'Brand Book', 'Pattern Design', 'Merchandise Design', 'Luxury Branding'],
+      tags: ['Logo Design', 'Brand Book', 'Pattern Design', 'Merchandise Design', 'Luxury Branding'],
       image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=600&fit=crop'
     },
     {
       name: 'Food & Beverage Branding',
       description: 'A vibrant brand identity for a food company with appetizing visuals and memorable packaging design. The new identity increased product recognition and boosted sales by 35%.',
-      deliverables: ['Logo Design', 'Packaging', 'Label Design', 'Brand Guidelines', 'Food Branding'],
+      tags: ['Logo Design', 'Packaging', 'Label Design', 'Brand Guidelines', 'Food Branding'],
       image: 'https://images.unsplash.com/photo-1556910103-2c027eb7efbe?w=800&h=600&fit=crop'
     },
     {
       name: 'SaaS Company Brand Identity',
       description: 'A tech-forward brand identity for a SaaS platform with modern aesthetics and a scalable design system, establishing a strong brand presence in the competitive SaaS market.',
-      deliverables: ['Logo Suite', 'Brand System', 'Icon Library', 'Marketing Templates', 'SaaS Branding'],
+      tags: ['Logo Suite', 'Brand System', 'Icon Library', 'Marketing Templates', 'SaaS Branding'],
       image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=600&fit=crop'
     }
   ];
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentProjectIndex((prevIndex) => (prevIndex + 1) % projects.length);
-    }, 5000);
+  const SERVICE_SLUG = 'brand-identity-design';
+  const [projects, setProjects] = useState(fallbackProjects);
 
-    return () => clearInterval(interval);
+  useEffect(() => {
+    let cancelled = false;
+    getProjectsByService(SERVICE_SLUG)
+      .then((data) => {
+        if (cancelled || !data.length) return;
+        setProjects(data);
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
   }, []);
 
   const features = [
@@ -151,7 +146,7 @@ const BrandIdentityDesign = () => {
             </div>
             <div className="web-dev-hero-animation" ref={lottieContainerRef}>
               <lottie-player
-                src="https://assets5.lottiefiles.com/packages/lf20_jcikwtux.json"
+                src="/Lottie/Brand%20Animation.json"
                 background="transparent"
                 speed="1"
                 style={{ width: '100%', height: '100%' }}
@@ -250,66 +245,41 @@ const BrandIdentityDesign = () => {
               Explore some of our successful brand identity projects that have transformed businesses.
             </p>
           </div>
-          <div className="web-dev-projects-carousel" ref={projectsCarouselRef}>
-            <div
-              className="web-dev-projects-track"
-              style={{ transform: `translateX(-${currentProjectIndex * 100}%)` }}
-            >
-              {projects.map((project, index) => (
-                <div key={index} className="web-dev-project-slide">
-                  <div className="web-dev-project-content">
-                    <div className="web-dev-project-image-wrapper">
-                      <img
-                        src={project.image}
-                        alt={project.name}
-                        className="web-dev-project-image"
-                      />
-                      <div className="web-dev-project-overlay"></div>
+          <div className="web-dev-projects-grid">
+            {projects.map((project, index) => (
+              <div key={index} className="web-dev-project-card" tabIndex={0}>
+                <div className="web-dev-project-card-image-wrap">
+                  <img
+                    src={project.image}
+                    alt={project.name}
+                    className="web-dev-project-card-image"
+                    loading="lazy"
+                  />
+                  <div className="web-dev-project-card-overlay">
+                    <p className="web-dev-project-card-description">{project.description}</p>
+                    <div className="web-dev-project-tech-tags">
+                      {project.tags.map((tag, tagIndex) => (
+                        <span key={tagIndex} className="web-dev-project-tech-tag">
+                          {tag}
+                        </span>
+                      ))}
                     </div>
-                    <div className="web-dev-project-info">
-                      <h3 className="web-dev-project-name">{project.name}</h3>
-                      <p className="web-dev-project-description">{project.description}</p>
-                      <div className="web-dev-project-technologies">
-                        <span className="web-dev-project-tech-label">Deliverables:</span>
-                        <div className="web-dev-project-tech-tags">
-                          {project.deliverables.map((deliverable, dIndex) => (
-                            <span key={dIndex} className="web-dev-project-tech-tag">
-                              {deliverable}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
+                    {project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="web-dev-project-card-link"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        View Project <i className="fas fa-arrow-up-right-from-square"></i>
+                      </a>
+                    )}
                   </div>
                 </div>
-              ))}
-            </div>
-            <div className="web-dev-projects-indicators">
-              {projects.map((_, index) => (
-                <button
-                  key={index}
-                  className={`web-dev-projects-indicator ${index === currentProjectIndex ? 'active' : ''}`}
-                  onClick={() => setCurrentProjectIndex(index)}
-                  aria-label={`Go to project ${index + 1}`}
-                ></button>
-              ))}
-            </div>
-            <div className="web-dev-projects-nav">
-              <button
-                className="web-dev-projects-nav-btn web-dev-projects-nav-prev"
-                onClick={() => setCurrentProjectIndex((prev) => (prev - 1 + projects.length) % projects.length)}
-                aria-label="Previous project"
-              >
-                <i className="fas fa-chevron-left"></i>
-              </button>
-              <button
-                className="web-dev-projects-nav-btn web-dev-projects-nav-next"
-                onClick={() => setCurrentProjectIndex((prev) => (prev + 1) % projects.length)}
-                aria-label="Next project"
-              >
-                <i className="fas fa-chevron-right"></i>
-              </button>
-            </div>
+                <h3 className="web-dev-project-card-name">{project.name}</h3>
+              </div>
+            ))}
           </div>
         </div>
       </section>

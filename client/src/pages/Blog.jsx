@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import DotGrid from '../components/DotGrid';
 import { getPublishedPosts } from '../firebase/blogService';
 import { featuredBlog as fallbackFeatured, otherBlogs as fallbackOthers } from '../data/blogPosts';
+import { stripHtml } from '../utils/blogBlocks';
 import './Blog.css';
 
 const formatDate = (post) => {
@@ -99,19 +100,19 @@ const Blog = () => {
                 <div className="blog-featured-image-wrapper">
                   <img
                     src={featured.image}
-                    alt={featured.title}
+                    alt={stripHtml(featured.title)}
                     className="blog-featured-image"
                   />
                   <div className="blog-featured-title-overlay">
-                    <h2 className="blog-featured-title-overlay-text">{featured.title}</h2>
+                    <h2 className="blog-featured-title-overlay-text">{stripHtml(featured.title)}</h2>
                   </div>
                 </div>
                 <div className="blog-featured-details">
-                  <h2 className="blog-featured-title">{featured.title}</h2>
+                  <h2 className="blog-featured-title">{stripHtml(featured.title)}</h2>
                   <div className="blog-featured-meta">
                     <div className="blog-featured-author">
                       <i className="fas fa-user"></i>
-                      <span>{featured.author}</span>
+                      <span>{stripHtml(featured.author)}</span>
                     </div>
                     <div className="blog-featured-date">
                       <i className="fas fa-calendar"></i>
@@ -125,7 +126,7 @@ const Blog = () => {
                       <span>{featured.readTime}</span>
                     </div>
                   </div>
-                  <p className="blog-featured-excerpt">{featured.excerpt}</p>
+                  <p className="blog-featured-excerpt">{stripHtml(featured.excerpt)}</p>
                   <div className="blog-featured-link">
                     Read More <i className="fas fa-arrow-right"></i>
                   </div>
@@ -151,16 +152,16 @@ const Blog = () => {
                   <div className="blog-card-image-wrapper">
                     <img
                       src={blog.image}
-                      alt={blog.title}
+                      alt={stripHtml(blog.title)}
                       className="blog-card-image"
                     />
                   </div>
                   <div className="blog-card-content">
-                    <h3 className="blog-card-title">{blog.title}</h3>
+                    <h3 className="blog-card-title">{stripHtml(blog.title)}</h3>
                     <div className="blog-card-meta">
                       <div className="blog-card-author">
                         <i className="fas fa-user"></i>
-                        <span>{blog.author}</span>
+                        <span>{stripHtml(blog.author)}</span>
                       </div>
                       <div className="blog-card-date">
                         <i className="fas fa-calendar"></i>

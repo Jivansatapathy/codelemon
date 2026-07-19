@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getAllPosts, deletePost, updatePost } from '../../firebase/blogService';
+import { stripHtml } from '../../utils/blogBlocks';
 import './Admin.css';
 
 const BlogAdmin = () => {
@@ -25,7 +26,7 @@ const BlogAdmin = () => {
   };
 
   const handleDelete = async (post) => {
-    if (!window.confirm(`Delete "${post.title}"? This cannot be undone.`)) return;
+    if (!window.confirm(`Delete "${stripHtml(post.title)}"? This cannot be undone.`)) return;
     await deletePost(post.id);
     loadPosts();
   };
@@ -66,8 +67,8 @@ const BlogAdmin = () => {
             <tbody>
               {posts.map((post) => (
                 <tr key={post.id}>
-                  <td>{post.title}</td>
-                  <td>{post.author}</td>
+                  <td>{stripHtml(post.title)}</td>
+                  <td>{stripHtml(post.author)}</td>
                   <td>{post.category}</td>
                   <td>
                     <button

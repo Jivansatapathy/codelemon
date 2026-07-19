@@ -3,6 +3,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
+import ScrollToTop from './components/ScrollToTop';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -42,6 +43,8 @@ import BlogAdmin from './pages/admin/BlogAdmin';
 import BlogEditor from './pages/admin/BlogEditor';
 import JobsAdmin from './pages/admin/JobsAdmin';
 import JobEditor from './pages/admin/JobEditor';
+import ServiceProjectsAdmin from './pages/admin/ServiceProjectsAdmin';
+import ServiceProjectEditor from './pages/admin/ServiceProjectEditor';
 import InquiriesAdmin from './pages/admin/InquiriesAdmin';
 import ApplicationsAdmin from './pages/admin/ApplicationsAdmin';
 
@@ -57,6 +60,7 @@ function App() {
   return (
     <Router>
       <AuthProvider>
+        <ScrollToTop />
         <Routes>
           {/* Admin routes - own layout, no public Header/Footer */}
           <Route path="/admin/login" element={<AdminLogin />} />
@@ -75,6 +79,9 @@ function App() {
             <Route path="jobs" element={<JobsAdmin />} />
             <Route path="jobs/new" element={<JobEditor />} />
             <Route path="jobs/:id/edit" element={<JobEditor />} />
+            <Route path="projects" element={<ServiceProjectsAdmin />} />
+            <Route path="projects/new" element={<ServiceProjectEditor />} />
+            <Route path="projects/:id/edit" element={<ServiceProjectEditor />} />
             <Route path="inquiries" element={<InquiriesAdmin />} />
             <Route path="applications" element={<ApplicationsAdmin />} />
           </Route>

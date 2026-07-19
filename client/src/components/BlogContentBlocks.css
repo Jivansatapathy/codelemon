@@ -1,0 +1,124 @@
+/* Styles for content-block types that don't map to typography already covered
+   by .blog-detail-rich-content (headings/paragraphs/lists/links/plain images). */
+
+.BlogBlock-figure {
+  margin: 1.5rem 0;
+}
+
+.BlogBlock-figure img {
+  width: 100%;
+  border-radius: var(--radius-md);
+  display: block;
+}
+
+.BlogBlock-figure figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--neutral-700);
+  text-align: center;
+  font-style: italic;
+}
+
+.BlogBlock-video {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  margin: 1.5rem 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #000000;
+}
+
+.BlogBlock-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.BlogBlock-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  background: rgba(0, 166, 251, 0.08);
+  border: 1px solid rgba(0, 166, 251, 0.25);
+  border-radius: var(--radius-md);
+  color: var(--brand-secondary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.BlogBlock-link:hover {
+  background: rgba(0, 166, 251, 0.14);
+}
+
+.BlogBlock-slideshow {
+  position: relative;
+  margin: 1.5rem 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #f0f0f0;
+}
+
+.BlogBlock-slideshow-viewport {
+  aspect-ratio: 16 / 9;
+}
+
+.BlogBlock-slideshow-viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.BlogBlock-slideshow-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: #000000;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.BlogBlock-slideshow-nav--prev {
+  left: 0.75rem;
+}
+
+.BlogBlock-slideshow-nav--next {
+  right: 0.75rem;
+}
+
+.BlogBlock-slideshow-dots {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.4rem;
+}
+
+.BlogBlock-slideshow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  padding: 0;
+}
+
+.BlogBlock-slideshow-dot.is-active {
+  background: #ffffff;
+  width: 20px;
+  border-radius: 4px;
+}

@@ -8,7 +8,7 @@ const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function useScrollReveal({ stagger = 0.12, y = 30, start = 'top 85%' } = {}) {
+export function useScrollReveal({ stagger = 0.12, y = 30, start = 'top 85%' } = {}, deps = []) {
   const containerRef = useRef(null);
 
   useEffect(() => {
@@ -36,7 +36,8 @@ export function useScrollReveal({ stagger = 0.12, y = 30, start = 'top 85%' } = 
     }, el);
 
     return () => ctx.revert();
-  }, [stagger, y, start]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stagger, y, start, ...deps]);
 
   return containerRef;
 }

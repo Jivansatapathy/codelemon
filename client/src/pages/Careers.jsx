@@ -9,12 +9,15 @@ import { positions as fallbackPositions, benefits, cultureValues } from '../data
 import './Careers.css';
 
 const Careers = () => {
+  const [positions, setPositions] = useState(null);
+
   const heroRef = useScrollReveal({ stagger: 0.1 });
-  const positionsRef = useScrollReveal({ stagger: 0.06 });
+  // Cards render only after the async job fetch resolves, so this must re-scan
+  // for [data-reveal] targets once `positions` populates - otherwise the cards
+  // stay permanently opacity:0 (the scan on mount finds zero targets and bails).
+  const positionsRef = useScrollReveal({ stagger: 0.06 }, [positions]);
   const benefitsRef = useScrollReveal({ stagger: 0.06 });
   const cultureRef = useScrollReveal({ stagger: 0.06 });
-
-  const [positions, setPositions] = useState(null);
 
   useEffect(() => {
     let cancelled = false;

@@ -4,8 +4,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import DotGrid from '../components/DotGrid';
 import CTASection from '../components/CTASection';
+import BlogContentBlocks from '../components/BlogContentBlocks';
 import { getPostById, getPublishedPosts } from '../firebase/blogService';
 import { featuredBlog, otherBlogs } from '../data/blogPosts';
+import { slugify as slugifyText, stripHtml } from '../utils/blogBlocks';
 import './Blog.css';
 import './BlogDetail.css';
 
@@ -17,13 +19,6 @@ const formatDate = (post) => {
   if (!seconds) return '';
   return new Date(seconds * 1000).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 };
-
-const slugify = (text) =>
-  text
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-');
 
 const BlogDetail = () => {
   const { id } = useParams();
@@ -68,6 +63,16 @@ const BlogDetail = () => {
     };
   }, [id]);
 
+  // SEO: meta title/description fall back to the post's title/excerpt when left blank.
+  // Title/excerpt may contain inline HTML (edited via CKEditor) - strip it for these plain-text contexts.
+  useEffect(() => {
+    if (!blog) return;
+    const title = stripHtml(blog.metaTitle) || stripHtml(blog.title);
+    if (title) document.title = `${title} | Code Lemon Technologies`;
+    const descTag = document.querySelector('meta[name="description"]');
+    if (descTag) descTag.setAttribute('content', stripHtml(blog.metaDescription) || stripHtml(blog.excerpt) || '');
+  }, [blog]);
+
   // Build the Table of Contents from headings in the rendered article body
   useEffect(() => {
     if (!blog || !articleRef.current) return;
@@ -82,7 +87,7 @@ const BlogDetail = () => {
     const usedIds = new Set();
 
     headingEls.forEach((el) => {
-      let slug = slugify(el.textContent);
+      let slug = slugifyText(el.textContent);
       let unique = slug;
       let i = 2;
       while (usedIds.has(unique)) {
@@ -144,7 +149,9 @@ const BlogDetail = () => {
     );
   }
 
-  const isLegacyContent = Array.isArray(blog.content);
+  const hasBlocks = Array.isArray(blog.contentBlocks) && blog.contentBlocks.length > 0;
+  const isLegacyContent = !hasBlocks && Array.isArray(blog.content);
+  const faqs = (blog.faqs || []).filter((f) => f.question || f.answer);
 
   return (
     <div className="blog-detail">
@@ -170,11 +177,16 @@ const BlogDetail = () => {
               <span className="blog-detail-badge-icon">◆</span>
               <span>{blog.category}</span>
             </div>
-            <h1 className="blog-detail-title">{blog.title}</h1>
+            <h1 className="blog-detail-title" dangerouslySetInnerHTML={{ __html: blog.title }} />
+            {blog.subtitle && <p className="blog-detail-subtitle" dangerouslySetInnerHTML={{ __html: blog.subtitle }} />}
             <div className="blog-detail-meta">
               <div className="blog-detail-meta-item">
-                <i className="fas fa-user"></i>
-                <span>{blog.author}</span>
+                {blog.authorImage ? (
+                  <img src={blog.authorImage} alt={stripHtml(blog.author)} className="blog-detail-author-avatar" />
+                ) : (
+                  <i className="fas fa-user"></i>
+                )}
+                <span dangerouslySetInnerHTML={{ __html: blog.author }} />
               </div>
               <div className="blog-detail-meta-item">
                 <i className="fas fa-calendar"></i>
@@ -192,8 +204,8 @@ const BlogDetail = () => {
       {/* Featured Image */}
       <section className="blog-detail-image-section">
         <div className="container">
-          <div className="blog-detail-image-wrapper">
-            <img src={blog.image} alt={blog.title} className="blog-detail-image" />
+          <div className={`blog-detail-image-wrapper blog-detail-image-wrapper--${blog.imageFit === 'fit' ? 'fit' : 'fill'}`}>
+            <img src={blog.image} alt={stripHtml(blog.title)} className="blog-detail-image" />
           </div>
         </div>
       </section>
@@ -203,8 +215,10 @@ const BlogDetail = () => {
         <div className="container">
           <div className={`blog-detail-layout ${toc.length > 0 ? 'blog-detail-layout--with-toc' : ''}`}>
             <article className="blog-detail-article" ref={articleRef}>
-              <p className="blog-detail-excerpt">{blog.excerpt}</p>
-              {isLegacyContent ? (
+              <p className="blog-detail-excerpt" dangerouslySetInnerHTML={{ __html: blog.excerpt }} />
+              {hasBlocks ? (
+                <BlogContentBlocks blocks={blog.contentBlocks} />
+              ) : isLegacyContent ? (
                 blog.content?.map((paragraph, index) => (
                   <p key={index} className="blog-detail-paragraph">{paragraph}</p>
                 ))
@@ -213,6 +227,18 @@ const BlogDetail = () => {
                   className="blog-detail-rich-content"
                   dangerouslySetInnerHTML={{ __html: blog.content || '' }}
                 />
+              )}
+
+              {faqs.length > 0 && (
+                <div className="blog-detail-faq">
+                  <h2>Frequently Asked Questions</h2>
+                  {faqs.map((faq, index) => (
+                    <details key={index} className="blog-detail-faq-item">
+                      <summary>{faq.question}</summary>
+                      <p>{faq.answer}</p>
+                    </details>
+                  ))}
+                </div>
               )}
             </article>
 
@@ -246,14 +272,14 @@ const BlogDetail = () => {
               {relatedBlogs.map((post) => (
                 <Link key={post.id} to={`/blog/${post.id}`} className="blog-card">
                   <div className="blog-card-image-wrapper">
-                    <img src={post.image} alt={post.title} className="blog-card-image" />
+                    <img src={post.image} alt={stripHtml(post.title)} className="blog-card-image" />
                   </div>
                   <div className="blog-card-content">
-                    <h3 className="blog-card-title">{post.title}</h3>
+                    <h3 className="blog-card-title">{stripHtml(post.title)}</h3>
                     <div className="blog-card-meta">
                       <div className="blog-card-author">
                         <i className="fas fa-user"></i>
-                        <span>{post.author}</span>
+                        <span>{stripHtml(post.author)}</span>
                       </div>
                       <div className="blog-card-date">
                         <i className="fas fa-calendar"></i>

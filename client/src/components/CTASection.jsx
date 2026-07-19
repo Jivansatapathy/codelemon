@@ -66,12 +66,12 @@ const CTASection = () => {
           </div>
           <div className="cta-trust-indicators" data-reveal>
             <div className="cta-trust-item">
-              <span className="cta-trust-number">500+</span>
+              <span className="cta-trust-number">150+</span>
               <span className="cta-trust-label">Happy Clients</span>
             </div>
             <div className="cta-trust-divider"></div>
             <div className="cta-trust-item">
-              <span className="cta-trust-number">1000+</span>
+              <span className="cta-trust-number">500+</span>
               <span className="cta-trust-label">Projects Delivered</span>
             </div>
             <div className="cta-trust-divider"></div>

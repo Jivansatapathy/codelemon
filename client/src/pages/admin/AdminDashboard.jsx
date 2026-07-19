@@ -4,20 +4,21 @@ import { Link } from 'react-router-dom';
 import { getAllPosts } from '../../firebase/blogService';
 import { getAllJobs } from '../../firebase/jobsService';
 import { getInquiries, getJobApplications } from '../../firebase/inquiriesService';
+import { getAllProjects } from '../../firebase/projectsService';
 import './Admin.css';
 
 const AdminDashboard = () => {
   const [stats, setStats] = useState({
     posts: 0, published: 0, jobs: 0, activeJobs: 0,
-    unreadInquiries: 0, unreadApplications: 0,
+    unreadInquiries: 0, unreadApplications: 0, serviceProjects: 0,
   });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const loadStats = async () => {
       try {
-        const [posts, jobs, inquiries, applications] = await Promise.all([
-          getAllPosts(), getAllJobs(), getInquiries(), getJobApplications(),
+        const [posts, jobs, inquiries, applications, projects] = await Promise.all([
+          getAllPosts(), getAllJobs(), getInquiries(), getJobApplications(), getAllProjects(),
         ]);
         setStats({
           posts: posts.length,
@@ -26,6 +27,7 @@ const AdminDashboard = () => {
           activeJobs: jobs.filter((j) => j.active).length,
           unreadInquiries: inquiries.filter((i) => !i.read).length,
           unreadApplications: applications.filter((a) => !a.read).length,
+          serviceProjects: projects.length,
         });
       } catch (err) {
         console.error('Failed to load dashboard stats', err);
@@ -89,6 +91,13 @@ const AdminDashboard = () => {
               <div className="admin-stat-label">Active Job Postings</div>
             </div>
           </Link>
+          <Link to="/admin/projects" className="admin-stat-card">
+            <div className="admin-stat-icon admin-stat-icon--blue"><i className="fas fa-diagram-project"></i></div>
+            <div>
+              <div className="admin-stat-number">{stats.serviceProjects}</div>
+              <div className="admin-stat-label">Service Page Projects</div>
+            </div>
+          </Link>
         </div>
       )}
 
@@ -98,6 +107,9 @@ const AdminDashboard = () => {
         </Link>
         <Link to="/admin/jobs/new" className="admin-quick-action-btn admin-quick-action-btn--secondary">
           <i className="fas fa-plus"></i> New Job Posting
+        </Link>
+        <Link to="/admin/projects/new" className="admin-quick-action-btn admin-quick-action-btn--secondary">
+          <i className="fas fa-plus"></i> New Service Project
         </Link>
       </div>
     </div>

@@ -4,6 +4,7 @@ import Hero from '../components/Hero';
 import ClientLogos from '../components/ClientLogos';
 import StatsSection from '../components/StatsSection';
 import ServicesSection from '../components/ServicesSection';
+import ProjectsShowcase from '../components/ProjectsShowcase';
 import WorkingProcessSection from '../components/WorkingProcessSection';
 import AISection from '../components/AISection';
 import TechCapabilities from '../components/TechCapabilities';
@@ -18,6 +19,7 @@ const Home = () => {
       <ClientLogos />
       <StatsSection />
       <ServicesSection />
+      <ProjectsShowcase />
       <WorkingProcessSection />
       <AISection />
       <TechCapabilities />

@@ -4,70 +4,65 @@ import { Link } from 'react-router-dom';
 import CTASection from '../components/CTASection';
 import DotGrid from '../components/DotGrid';
 import './WebDevelopment.css';
+import { getProjectsByService } from '../firebase/projectsService';
+import { useLottiePlayerScript } from '../hooks/useLottiePlayerScript';
 
 const CloudServices = () => {
   const lottieContainerRef = useRef(null);
-  const projectsCarouselRef = useRef(null);
-  const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
 
-  useEffect(() => {
-    const script = document.createElement('script');
-    script.src = 'https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js';
-    script.async = true;
-    document.body.appendChild(script);
+  useLottiePlayerScript();
 
-    return () => {
-      if (document.body.contains(script)) {
-        document.body.removeChild(script);
-      }
-    };
-  }, []);
-
-  const projects = [
+  const fallbackProjects = [
     {
       name: 'Enterprise AWS Cloud Migration',
       description: 'A comprehensive cloud migration project that seamlessly moved enterprise infrastructure to AWS with zero downtime, featuring auto-scaling, load balancing, and disaster recovery. Achieved 40% cost reduction with 99.9% uptime.',
-      technologies: ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'Cloud Migration'],
+      tags: ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'Cloud Migration'],
       image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=600&fit=crop'
     },
     {
       name: 'Multi-Cloud Hybrid Architecture',
       description: 'A sophisticated hybrid cloud solution leveraging AWS, Azure, and GCP for optimal performance and cost efficiency, with seamless data synchronization and automated failover.',
-      technologies: ['AWS', 'Azure', 'GCP', 'Kubernetes', 'Multi-Cloud'],
+      tags: ['AWS', 'Azure', 'GCP', 'Kubernetes', 'Multi-Cloud'],
       image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=600&fit=crop'
     },
     {
       name: 'Cloud-Native Microservices Platform',
       description: 'A modern microservices architecture deployed on cloud infrastructure with auto-scaling, handling millions of requests daily. Achieved 10x performance improvement and 60% cost reduction.',
-      technologies: ['Docker', 'Kubernetes', 'AWS', 'Node.js', 'Microservices'],
+      tags: ['Docker', 'Kubernetes', 'AWS', 'Node.js', 'Microservices'],
       image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop'
     },
     {
       name: 'DevOps CI/CD Pipeline Implementation',
       description: 'A complete CI/CD pipeline with automated testing, deployment, and monitoring, including blue-green deployments and rollback capabilities. Reduced deployment time from days to minutes.',
-      technologies: ['Jenkins', 'Docker', 'Kubernetes', 'AWS', 'CI/CD'],
+      tags: ['Jenkins', 'Docker', 'Kubernetes', 'AWS', 'CI/CD'],
       image: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=600&fit=crop'
     },
     {
       name: 'Cloud Security & Compliance Framework',
       description: 'A comprehensive cloud security framework with zero-trust architecture, multi-factor authentication, and automated compliance reporting for GDPR, HIPAA, and SOC 2.',
-      technologies: ['AWS', 'Security', 'Compliance', 'Monitoring', 'Encryption'],
+      tags: ['AWS', 'Security', 'Compliance', 'Monitoring', 'Encryption'],
       image: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&h=600&fit=crop'
     },
     {
       name: 'Serverless Application Architecture',
       description: 'A cost-effective serverless solution using AWS Lambda and API Gateway for scalable applications, achieving 70% cost reduction versus traditional server-based architecture.',
-      technologies: ['AWS Lambda', 'API Gateway', 'DynamoDB', 'CloudFront', 'Serverless'],
+      tags: ['AWS Lambda', 'API Gateway', 'DynamoDB', 'CloudFront', 'Serverless'],
       image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=600&fit=crop'
     }
   ];
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentProjectIndex((prevIndex) => (prevIndex + 1) % projects.length);
-    }, 5000);
+  const SERVICE_SLUG = 'cloud-services';
+  const [projects, setProjects] = useState(fallbackProjects);
 
-    return () => clearInterval(interval);
+  useEffect(() => {
+    let cancelled = false;
+    getProjectsByService(SERVICE_SLUG)
+      .then((data) => {
+        if (cancelled || !data.length) return;
+        setProjects(data);
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
   }, []);
 
   const features = [
@@ -151,7 +146,7 @@ const CloudServices = () => {
             </div>
             <div className="web-dev-hero-animation" ref={lottieContainerRef}>
               <lottie-player
-                src="https://assets5.lottiefiles.com/packages/lf20_jcikwtux.json"
+                src="/Lottie/Sync%20Data.json"
                 background="transparent"
                 speed="1"
                 style={{ width: '100%', height: '100%' }}
@@ -257,66 +252,41 @@ const CloudServices = () => {
               Explore some of our successful cloud implementations that have transformed businesses.
             </p>
           </div>
-          <div className="web-dev-projects-carousel" ref={projectsCarouselRef}>
-            <div
-              className="web-dev-projects-track"
-              style={{ transform: `translateX(-${currentProjectIndex * 100}%)` }}
-            >
-              {projects.map((project, index) => (
-                <div key={index} className="web-dev-project-slide">
-                  <div className="web-dev-project-content">
-                    <div className="web-dev-project-image-wrapper">
-                      <img
-                        src={project.image}
-                        alt={project.name}
-                        className="web-dev-project-image"
-                      />
-                      <div className="web-dev-project-overlay"></div>
+          <div className="web-dev-projects-grid">
+            {projects.map((project, index) => (
+              <div key={index} className="web-dev-project-card" tabIndex={0}>
+                <div className="web-dev-project-card-image-wrap">
+                  <img
+                    src={project.image}
+                    alt={project.name}
+                    className="web-dev-project-card-image"
+                    loading="lazy"
+                  />
+                  <div className="web-dev-project-card-overlay">
+                    <p className="web-dev-project-card-description">{project.description}</p>
+                    <div className="web-dev-project-tech-tags">
+                      {project.tags.map((tag, tagIndex) => (
+                        <span key={tagIndex} className="web-dev-project-tech-tag">
+                          {tag}
+                        </span>
+                      ))}
                     </div>
-                    <div className="web-dev-project-info">
-                      <h3 className="web-dev-project-name">{project.name}</h3>
-                      <p className="web-dev-project-description">{project.description}</p>
-                      <div className="web-dev-project-technologies">
-                        <span className="web-dev-project-tech-label">Technologies:</span>
-                        <div className="web-dev-project-tech-tags">
-                          {project.technologies.map((tech, techIndex) => (
-                            <span key={techIndex} className="web-dev-project-tech-tag">
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
+                    {project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="web-dev-project-card-link"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        View Project <i className="fas fa-arrow-up-right-from-square"></i>
+                      </a>
+                    )}
                   </div>
                 </div>
-              ))}
-            </div>
-            <div className="web-dev-projects-indicators">
-              {projects.map((_, index) => (
-                <button
-                  key={index}
-                  className={`web-dev-projects-indicator ${index === currentProjectIndex ? 'active' : ''}`}
-                  onClick={() => setCurrentProjectIndex(index)}
-                  aria-label={`Go to project ${index + 1}`}
-                ></button>
-              ))}
-            </div>
-            <div className="web-dev-projects-nav">
-              <button
-                className="web-dev-projects-nav-btn web-dev-projects-nav-prev"
-                onClick={() => setCurrentProjectIndex((prev) => (prev - 1 + projects.length) % projects.length)}
-                aria-label="Previous project"
-              >
-                <i className="fas fa-chevron-left"></i>
-              </button>
-              <button
-                className="web-dev-projects-nav-btn web-dev-projects-nav-next"
-                onClick={() => setCurrentProjectIndex((prev) => (prev + 1) % projects.length)}
-                aria-label="Next project"
-              >
-                <i className="fas fa-chevron-right"></i>
-              </button>
-            </div>
+                <h3 className="web-dev-project-card-name">{project.name}</h3>
+              </div>
+            ))}
           </div>
         </div>
       </section>

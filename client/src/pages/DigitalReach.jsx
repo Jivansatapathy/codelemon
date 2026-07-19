@@ -4,70 +4,65 @@ import { Link } from 'react-router-dom';
 import CTASection from '../components/CTASection';
 import DotGrid from '../components/DotGrid';
 import './WebDevelopment.css';
+import { getProjectsByService } from '../firebase/projectsService';
+import { useLottiePlayerScript } from '../hooks/useLottiePlayerScript';
 
 const DigitalReach = () => {
   const lottieContainerRef = useRef(null);
-  const projectsCarouselRef = useRef(null);
-  const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
 
-  useEffect(() => {
-    const script = document.createElement('script');
-    script.src = 'https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js';
-    script.async = true;
-    document.body.appendChild(script);
+  useLottiePlayerScript();
 
-    return () => {
-      if (document.body.contains(script)) {
-        document.body.removeChild(script);
-      }
-    };
-  }, []);
-
-  const projects = [
+  const fallbackProjects = [
     {
       name: 'SEO Campaign Success',
       description: 'Increased organic traffic by 300% and improved search rankings for competitive keywords.',
-      technologies: ['SEO', 'Content Marketing', 'Link Building', 'Analytics'],
+      tags: ['SEO', 'Content Marketing', 'Link Building', 'Analytics'],
       image: 'https://images.unsplash.com/photo-1432882742826-0ad1c9e8e4d4?w=800&h=600&fit=crop'
     },
     {
       name: 'Social Media Growth',
       description: 'Grew social media following by 500% and increased engagement rates across all platforms.',
-      technologies: ['Social Media', 'Content Strategy', 'Community Management', 'Influencer Marketing'],
+      tags: ['Social Media', 'Content Strategy', 'Community Management', 'Influencer Marketing'],
       image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&h=600&fit=crop'
     },
     {
       name: 'PPC Campaign Optimization',
       description: 'Reduced cost-per-acquisition by 40% while increasing conversion rates and ROI.',
-      technologies: ['Google Ads', 'Facebook Ads', 'Analytics', 'Conversion Optimization'],
+      tags: ['Google Ads', 'Facebook Ads', 'Analytics', 'Conversion Optimization'],
       image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop'
     },
     {
       name: 'Content Marketing Strategy',
       description: 'Developed content strategy that generated 10,000+ monthly visitors and 200+ leads.',
-      technologies: ['Content Strategy', 'Blog Writing', 'Email Marketing', 'Marketing Automation'],
+      tags: ['Content Strategy', 'Blog Writing', 'Email Marketing', 'Marketing Automation'],
       image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=600&fit=crop'
     },
     {
       name: 'Brand Awareness Campaign',
       description: 'Increased brand recognition by 250% through multi-channel marketing campaigns.',
-      technologies: ['Brand Strategy', 'PR', 'Influencer Marketing', 'Event Marketing'],
+      tags: ['Brand Strategy', 'PR', 'Influencer Marketing', 'Event Marketing'],
       image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop'
     },
     {
       name: 'Email Marketing Success',
       description: 'Achieved 25% open rates and 5% click-through rates with personalized email campaigns.',
-      technologies: ['Email Marketing', 'Marketing Automation', 'A/B Testing', 'CRM Integration'],
+      tags: ['Email Marketing', 'Marketing Automation', 'A/B Testing', 'CRM Integration'],
       image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=600&fit=crop'
     }
   ];
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentProjectIndex((prevIndex) => (prevIndex + 1) % projects.length);
-    }, 5000);
+  const SERVICE_SLUG = 'digital-reach';
+  const [projects, setProjects] = useState(fallbackProjects);
 
-    return () => clearInterval(interval);
+  useEffect(() => {
+    let cancelled = false;
+    getProjectsByService(SERVICE_SLUG)
+      .then((data) => {
+        if (cancelled || !data.length) return;
+        setProjects(data);
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
   }, []);
 
   const features = [
@@ -189,7 +184,7 @@ const DigitalReach = () => {
             </div>
             <div className="web-dev-hero-animation" ref={lottieContainerRef}>
               <lottie-player
-                src="https://assets5.lottiefiles.com/packages/lf20_M9p23l.json"
+                src="/Lottie/PFDIGITAL.json"
                 background="transparent"
                 speed="1"
                 style={{ width: '100%', height: '100%' }}
@@ -290,66 +285,41 @@ const DigitalReach = () => {
               Explore some of our successful digital marketing campaigns that have transformed businesses.
             </p>
           </div>
-          <div className="web-dev-projects-carousel" ref={projectsCarouselRef}>
-            <div 
-              className="web-dev-projects-track"
-              style={{ transform: `translateX(-${currentProjectIndex * 100}%)` }}
-            >
-              {projects.map((project, index) => (
-                <div key={index} className="web-dev-project-slide">
-                  <div className="web-dev-project-content">
-                    <div className="web-dev-project-image-wrapper">
-                      <img 
-                        src={project.image} 
-                        alt={project.name}
-                        className="web-dev-project-image"
-                      />
-                      <div className="web-dev-project-overlay"></div>
+          <div className="web-dev-projects-grid">
+            {projects.map((project, index) => (
+              <div key={index} className="web-dev-project-card" tabIndex={0}>
+                <div className="web-dev-project-card-image-wrap">
+                  <img
+                    src={project.image}
+                    alt={project.name}
+                    className="web-dev-project-card-image"
+                    loading="lazy"
+                  />
+                  <div className="web-dev-project-card-overlay">
+                    <p className="web-dev-project-card-description">{project.description}</p>
+                    <div className="web-dev-project-tech-tags">
+                      {project.tags.map((tag, tagIndex) => (
+                        <span key={tagIndex} className="web-dev-project-tech-tag">
+                          {tag}
+                        </span>
+                      ))}
                     </div>
-                    <div className="web-dev-project-info">
-                      <h3 className="web-dev-project-name">{project.name}</h3>
-                      <p className="web-dev-project-description">{project.description}</p>
-                      <div className="web-dev-project-technologies">
-                        <span className="web-dev-project-tech-label">Services:</span>
-                        <div className="web-dev-project-tech-tags">
-                          {project.technologies.map((tech, techIndex) => (
-                            <span key={techIndex} className="web-dev-project-tech-tag">
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
+                    {project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="web-dev-project-card-link"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        View Project <i className="fas fa-arrow-up-right-from-square"></i>
+                      </a>
+                    )}
                   </div>
                 </div>
-              ))}
-            </div>
-            <div className="web-dev-projects-indicators">
-              {projects.map((_, index) => (
-                <button
-                  key={index}
-                  className={`web-dev-projects-indicator ${index === currentProjectIndex ? 'active' : ''}`}
-                  onClick={() => setCurrentProjectIndex(index)}
-                  aria-label={`Go to project ${index + 1}`}
-                ></button>
-              ))}
-            </div>
-            <div className="web-dev-projects-nav">
-              <button
-                className="web-dev-projects-nav-btn web-dev-projects-nav-prev"
-                onClick={() => setCurrentProjectIndex((prev) => (prev - 1 + projects.length) % projects.length)}
-                aria-label="Previous project"
-              >
-                <i className="fas fa-chevron-left"></i>
-              </button>
-              <button
-                className="web-dev-projects-nav-btn web-dev-projects-nav-next"
-                onClick={() => setCurrentProjectIndex((prev) => (prev + 1) % projects.length)}
-                aria-label="Next project"
-              >
-                <i className="fas fa-chevron-right"></i>
-              </button>
-            </div>
+                <h3 className="web-dev-project-card-name">{project.name}</h3>
+              </div>
+            ))}
           </div>
         </div>
       </section>

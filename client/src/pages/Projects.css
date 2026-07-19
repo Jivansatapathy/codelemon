@@ -229,7 +229,6 @@
   opacity: 1;
 }
 
-.projects-card-year,
 .projects-card-category {
   color: #ffffff;
   font-size: 0.75rem;
@@ -244,15 +243,6 @@
 
 .projects-card-content {
   padding: 2rem;
-}
-
-.projects-card-client {
-  font-size: 0.8125rem;
-  color: #0088d4;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 0.75rem;
 }
 
 .projects-card-title {
@@ -285,33 +275,6 @@
   font-size: 0.8125rem;
   color: rgba(0, 0, 0, 0.7);
   font-weight: 500;
-}
-
-.projects-card-results {
-  display: flex;
-  gap: 1.5rem;
-  padding: 1.25rem;
-  background: #f8f9fa;
-  border-radius: 12px;
-  margin-bottom: 1.5rem;
-}
-
-.projects-result-item {
-  flex: 1;
-  text-align: center;
-}
-
-.projects-result-value {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #0088d4;
-  margin-bottom: 0.25rem;
-}
-
-.projects-result-label {
-  font-size: 0.75rem;
-  color: rgba(0, 0, 0, 0.6);
-  text-transform: capitalize;
 }
 
 .projects-card-link {
@@ -425,11 +388,6 @@
   .projects-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
-  }
-
-  .projects-card-results {
-    flex-direction: column;
-    gap: 1rem;
   }
 }
 

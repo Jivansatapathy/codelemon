@@ -4,72 +4,65 @@ import { Link } from 'react-router-dom';
 import CTASection from '../components/CTASection';
 import DotGrid from '../components/DotGrid';
 import './WebDevelopment.css';
+import { getProjectsByService } from '../firebase/projectsService';
+import { useLottiePlayerScript } from '../hooks/useLottiePlayerScript';
 
 const WebDevelopment = () => {
   const lottieContainerRef = useRef(null);
-  const projectsCarouselRef = useRef(null);
-  const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
 
-  useEffect(() => {
-    // Load Lottie player script
-    const script = document.createElement('script');
-    script.src = 'https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js';
-    script.async = true;
-    document.body.appendChild(script);
+  useLottiePlayerScript();
 
-    return () => {
-      if (document.body.contains(script)) {
-        document.body.removeChild(script);
-      }
-    };
-  }, []);
-
-  const projects = [
+  const fallbackProjects = [
     {
       name: 'E-Commerce Platform',
       description: 'A full-featured online marketplace with advanced payment integration and inventory management.',
-      technologies: ['React', 'Node.js', 'MongoDB', 'Stripe'],
+      tags: ['React', 'Node.js', 'MongoDB', 'Stripe'],
       image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop'
     },
     {
       name: 'SaaS Dashboard',
       description: 'Enterprise-grade analytics dashboard with real-time data visualization and reporting.',
-      technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Chart.js'],
+      tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Chart.js'],
       image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop'
     },
     {
       name: 'Healthcare Portal',
       description: 'Secure patient management system with HIPAA compliance and telemedicine capabilities.',
-      technologies: ['Vue.js', 'Python', 'Django', 'AWS'],
+      tags: ['Vue.js', 'Python', 'Django', 'AWS'],
       image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&h=600&fit=crop'
     },
     {
       name: 'FinTech Application',
       description: 'Modern banking solution with multi-currency support and advanced security features.',
-      technologies: ['Angular', 'Java', 'Spring Boot', 'Redis'],
+      tags: ['Angular', 'Java', 'Spring Boot', 'Redis'],
       image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop'
     },
     {
       name: 'Real Estate Platform',
       description: 'Comprehensive property listing and management system with virtual tour integration.',
-      technologies: ['React', 'Node.js', 'Express', 'MongoDB'],
+      tags: ['React', 'Node.js', 'Express', 'MongoDB'],
       image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&h=600&fit=crop'
     },
     {
       name: 'Education LMS',
       description: 'Learning management system with course creation, student tracking, and assessment tools.',
-      technologies: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL'],
+      tags: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL'],
       image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=600&fit=crop'
     }
   ];
 
-  useEffect(() => {
-    // Auto-slide projects carousel
-    const interval = setInterval(() => {
-      setCurrentProjectIndex((prevIndex) => (prevIndex + 1) % projects.length);
-    }, 5000); // Change project every 5 seconds
+  const SERVICE_SLUG = 'web-development';
+  const [projects, setProjects] = useState(fallbackProjects);
 
-    return () => clearInterval(interval);
+  useEffect(() => {
+    let cancelled = false;
+    getProjectsByService(SERVICE_SLUG)
+      .then((data) => {
+        if (cancelled || !data.length) return;
+        setProjects(data);
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
   }, []);
 
   const features = [
@@ -193,7 +186,7 @@ const WebDevelopment = () => {
             </div>
             <div className="web-dev-hero-animation" ref={lottieContainerRef}>
               <lottie-player
-                src="https://assets5.lottiefiles.com/packages/lf20_jcikwtux.json"
+                src="/Lottie/web%20design%20Lottie%20animation.json"
                 background="transparent"
                 speed="1"
                 style={{ width: '100%', height: '100%' }}
@@ -299,66 +292,41 @@ const WebDevelopment = () => {
               Explore some of our successful web development projects that have transformed businesses.
             </p>
           </div>
-          <div className="web-dev-projects-carousel" ref={projectsCarouselRef}>
-            <div 
-              className="web-dev-projects-track"
-              style={{ transform: `translateX(-${currentProjectIndex * 100}%)` }}
-            >
-              {projects.map((project, index) => (
-                <div key={index} className="web-dev-project-slide">
-                  <div className="web-dev-project-content">
-                    <div className="web-dev-project-image-wrapper">
-                      <img 
-                        src={project.image} 
-                        alt={project.name}
-                        className="web-dev-project-image"
-                      />
-                      <div className="web-dev-project-overlay"></div>
+          <div className="web-dev-projects-grid">
+            {projects.map((project, index) => (
+              <div key={index} className="web-dev-project-card" tabIndex={0}>
+                <div className="web-dev-project-card-image-wrap">
+                  <img
+                    src={project.image}
+                    alt={project.name}
+                    className="web-dev-project-card-image"
+                    loading="lazy"
+                  />
+                  <div className="web-dev-project-card-overlay">
+                    <p className="web-dev-project-card-description">{project.description}</p>
+                    <div className="web-dev-project-tech-tags">
+                      {project.tags.map((tag, tagIndex) => (
+                        <span key={tagIndex} className="web-dev-project-tech-tag">
+                          {tag}
+                        </span>
+                      ))}
                     </div>
-                    <div className="web-dev-project-info">
-                      <h3 className="web-dev-project-name">{project.name}</h3>
-                      <p className="web-dev-project-description">{project.description}</p>
-                      <div className="web-dev-project-technologies">
-                        <span className="web-dev-project-tech-label">Technologies:</span>
-                        <div className="web-dev-project-tech-tags">
-                          {project.technologies.map((tech, techIndex) => (
-                            <span key={techIndex} className="web-dev-project-tech-tag">
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
+                    {project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="web-dev-project-card-link"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        View Project <i className="fas fa-arrow-up-right-from-square"></i>
+                      </a>
+                    )}
                   </div>
                 </div>
-              ))}
-            </div>
-            <div className="web-dev-projects-indicators">
-              {projects.map((_, index) => (
-                <button
-                  key={index}
-                  className={`web-dev-projects-indicator ${index === currentProjectIndex ? 'active' : ''}`}
-                  onClick={() => setCurrentProjectIndex(index)}
-                  aria-label={`Go to project ${index + 1}`}
-                ></button>
-              ))}
-            </div>
-            <div className="web-dev-projects-nav">
-              <button
-                className="web-dev-projects-nav-btn web-dev-projects-nav-prev"
-                onClick={() => setCurrentProjectIndex((prev) => (prev - 1 + projects.length) % projects.length)}
-                aria-label="Previous project"
-              >
-                <i className="fas fa-chevron-left"></i>
-              </button>
-              <button
-                className="web-dev-projects-nav-btn web-dev-projects-nav-next"
-                onClick={() => setCurrentProjectIndex((prev) => (prev + 1) % projects.length)}
-                aria-label="Next project"
-              >
-                <i className="fas fa-chevron-right"></i>
-              </button>
-            </div>
+                <h3 className="web-dev-project-card-name">{project.name}</h3>
+              </div>
+            ))}
           </div>
         </div>
       </section>

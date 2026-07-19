@@ -1,7 +1,7 @@
 /* Auth context - tracks Firebase Auth state and verifies admin status via Firestore.
    Degrades gracefully (no user, not loading) when Firebase hasn't been configured yet. */
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth';
+import { onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import { auth, db, isFirebaseConfigured } from '../firebase/config';
 
@@ -57,7 +57,14 @@ export const AuthProvider = ({ children }) => {
 
   const logout = () => (isFirebaseConfigured ? signOut(auth) : Promise.resolve());
 
-  const value = { currentUser, isAdmin, loading, login, logout };
+  const resetPassword = (email) => {
+    if (!isFirebaseConfigured) {
+      throw new Error('Firebase is not configured yet. Set VITE_FIREBASE_* values in client/.env.');
+    }
+    return sendPasswordResetEmail(auth, email);
+  };
+
+  const value = { currentUser, isAdmin, loading, login, logout, resetPassword };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

@@ -102,6 +102,91 @@ export const positions = [
       'Experience with bug tracking systems'
     ],
     skills: ['Manual Testing', 'Automation', 'Selenium', 'Jest', 'Test Planning']
+  },
+  {
+    id: 7,
+    title: 'Product Manager',
+    department: 'Product',
+    type: 'Full-time',
+    location: 'Remote / Kolkata',
+    experience: '4+ years',
+    description: 'Own the product roadmap end-to-end, working closely with engineering, design, and clients to ship features that matter.',
+    requirements: [
+      '4+ years of product management experience',
+      'Experience translating client requirements into technical specs',
+      'Strong stakeholder management and prioritization skills',
+      'Familiarity with Agile/Scrum delivery',
+      'Data-driven approach to product decisions'
+    ],
+    skills: ['Product Strategy', 'Roadmapping', 'Agile', 'Jira', 'Stakeholder Management']
+  },
+  {
+    id: 8,
+    title: 'Data Analyst',
+    department: 'Data & Analytics',
+    type: 'Full-time',
+    location: 'Remote / Kolkata',
+    experience: '2+ years',
+    description: 'Turn raw data into actionable insight for our clients, building dashboards and reports that drive real business decisions.',
+    requirements: [
+      '2+ years of data analysis experience',
+      'Strong SQL and spreadsheet skills',
+      'Experience with BI tools like Power BI or Tableau',
+      'Comfortable working with large, messy datasets',
+      'Clear written and verbal communication of findings'
+    ],
+    skills: ['SQL', 'Power BI', 'Tableau', 'Python', 'Excel']
+  },
+  {
+    id: 9,
+    title: 'Digital Marketing Specialist',
+    department: 'Marketing',
+    type: 'Full-time',
+    location: 'Kolkata',
+    experience: '2+ years',
+    description: 'Plan and run performance marketing campaigns across SEO, paid, and social channels to grow our client pipeline.',
+    requirements: [
+      '2+ years in digital marketing or growth roles',
+      'Hands-on experience with Google Ads and Meta Ads',
+      'Working knowledge of SEO and content strategy',
+      'Comfortable reading campaign analytics and optimizing spend',
+      'Excellent written communication'
+    ],
+    skills: ['SEO', 'Google Ads', 'Meta Ads', 'Analytics', 'Content Strategy']
+  },
+  {
+    id: 10,
+    title: 'Cloud Solutions Architect',
+    department: 'Engineering',
+    type: 'Full-time',
+    location: 'Remote / Kolkata',
+    experience: '5+ years',
+    description: 'Design and oversee cloud infrastructure for client projects, balancing cost, scalability, and security.',
+    requirements: [
+      '5+ years of experience architecting cloud solutions',
+      'Deep knowledge of AWS or Azure services',
+      'Experience with infrastructure as code (Terraform/CloudFormation)',
+      'Strong understanding of security and compliance best practices',
+      'Ability to communicate architecture decisions to non-technical stakeholders'
+    ],
+    skills: ['AWS', 'Azure', 'Terraform', 'Security', 'System Design']
+  },
+  {
+    id: 11,
+    title: 'HR Executive - Talent Acquisition',
+    department: 'Human Resources',
+    type: 'Full-time',
+    location: 'Kolkata',
+    experience: '2+ years',
+    description: 'Own the full recruitment cycle for technical and non-technical roles, from sourcing to offer negotiation.',
+    requirements: [
+      '2+ years of recruitment/talent acquisition experience',
+      'Experience hiring for technical roles a plus',
+      'Strong interpersonal and negotiation skills',
+      'Familiarity with ATS and sourcing platforms (LinkedIn, Naukri)',
+      'Organized, detail-oriented, and deadline-driven'
+    ],
+    skills: ['Recruitment', 'Sourcing', 'LinkedIn Recruiter', 'Interviewing', 'Onboarding']
   }
 ];
 

@@ -1,12 +1,14 @@
 /* Admin - Job Postings list, with activate/deactivate and delete */
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getAllJobs, deleteJob, updateJob } from '../../firebase/jobsService';
+import { getAllJobs, deleteJob, updateJob, createJob } from '../../firebase/jobsService';
+import { positions as sampleJobs } from '../../data/jobsData';
 import './Admin.css';
 
 const JobsAdmin = () => {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [seeding, setSeeding] = useState(false);
 
   const loadJobs = async () => {
     setLoading(true);
@@ -30,6 +32,21 @@ const JobsAdmin = () => {
     loadJobs();
   };
 
+  const handleSeed = async () => {
+    if (!window.confirm(`Add ${sampleJobs.length} sample job postings? You can edit or delete them anytime.`)) return;
+    setSeeding(true);
+    try {
+      for (const { id, ...job } of sampleJobs) {
+        await createJob({ ...job, active: true });
+      }
+      await loadJobs();
+    } catch (err) {
+      window.alert(err.message || 'Failed to seed job postings.');
+    } finally {
+      setSeeding(false);
+    }
+  };
+
   return (
     <div className="admin-page">
       <div className="admin-page-header">
@@ -38,6 +55,11 @@ const JobsAdmin = () => {
           <p>Manage open positions shown on the Careers page.</p>
         </div>
         <div className="admin-page-header-actions">
+          {jobs.length === 0 && (
+            <button className="admin-btn admin-btn--secondary" onClick={handleSeed} disabled={seeding}>
+              {seeding ? <><i className="fas fa-spinner fa-spin"></i> Seeding...</> : <><i className="fas fa-magic"></i> Seed Sample Jobs</>}
+            </button>
+          )}
           <Link to="/admin/jobs/new" className="admin-btn">
             <i className="fas fa-plus"></i> New Job Posting
           </Link>
@@ -49,7 +71,10 @@ const JobsAdmin = () => {
       ) : jobs.length === 0 ? (
         <div className="admin-empty-state">
           <i className="fas fa-briefcase"></i>
-          <p>No job postings yet. Create your first one.</p>
+          <p>No job postings yet. Create your first one, or seed {sampleJobs.length} sample openings to get started.</p>
+          <button className="admin-btn" onClick={handleSeed} disabled={seeding} style={{ marginTop: '1rem' }}>
+            {seeding ? <><i className="fas fa-spinner fa-spin"></i> Seeding...</> : <><i className="fas fa-magic"></i> Seed {sampleJobs.length} Sample Jobs</>}
+          </button>
         </div>
       ) : (
         <div className="admin-table-wrapper">

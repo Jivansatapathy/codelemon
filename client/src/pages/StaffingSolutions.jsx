@@ -4,70 +4,65 @@ import { Link } from 'react-router-dom';
 import CTASection from '../components/CTASection';
 import DotGrid from '../components/DotGrid';
 import './WebDevelopment.css';
+import { getProjectsByService } from '../firebase/projectsService';
+import { useLottiePlayerScript } from '../hooks/useLottiePlayerScript';
 
 const StaffingSolutions = () => {
   const lottieContainerRef = useRef(null);
-  const projectsCarouselRef = useRef(null);
-  const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
 
-  useEffect(() => {
-    const script = document.createElement('script');
-    script.src = 'https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js';
-    script.async = true;
-    document.body.appendChild(script);
+  useLottiePlayerScript();
 
-    return () => {
-      if (document.body.contains(script)) {
-        document.body.removeChild(script);
-      }
-    };
-  }, []);
-
-  const projects = [
+  const fallbackProjects = [
     {
       name: 'Tech Talent Acquisition Program',
       description: 'A comprehensive tech talent acquisition program that successfully placed 50+ senior developers and engineers across leading tech companies with 95% retention rate, through targeted sourcing and rigorous screening.',
-      metrics: ['50+ Placements', '95% Retention', '30 Days Avg. Time', 'Tech Talent'],
+      tags: ['50+ Placements', '95% Retention', '30 Days Avg. Time', 'Tech Talent'],
       image: 'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&h=600&fit=crop'
     },
     {
       name: 'Executive Search Program',
       description: 'An elite executive search program for C-level placements in Fortune 500 companies with comprehensive background verification. Successfully placed 25+ executives with 100% verification.',
-      metrics: ['25+ Executives', '100% Verified', '60 Days Avg. Time', 'Executive Search'],
+      tags: ['25+ Executives', '100% Verified', '60 Days Avg. Time', 'Executive Search'],
       image: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=600&fit=crop'
     },
     {
       name: 'Contract Staffing Solution',
       description: 'A flexible contract staffing solution for project-based work with seamless onboarding. Successfully deployed 200+ contractors with quick onboarding and high client satisfaction.',
-      metrics: ['200+ Contractors', '24/7 Support', 'Quick Onboarding', 'Contract Staffing'],
+      tags: ['200+ Contractors', '24/7 Support', 'Quick Onboarding', 'Contract Staffing'],
       image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop'
     },
     {
       name: 'Remote Team Building',
       description: 'A complete remote team setup service with talent sourcing, onboarding, and ongoing management. Successfully built 100+ remote teams with seamless integration and high productivity.',
-      metrics: ['100+ Remote Teams', 'Global Talent Pool', 'Seamless Integration', 'Remote Work'],
+      tags: ['100+ Remote Teams', 'Global Talent Pool', 'Seamless Integration', 'Remote Work'],
       image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=600&fit=crop'
     },
     {
       name: 'IT Staff Augmentation',
       description: 'An on-demand IT professionals service for short-term projects with rapid deployment. Successfully deployed 150+ IT professionals with rapid turnaround and high satisfaction.',
-      metrics: ['150+ IT Professionals', '48hr Deployment', 'Expert Matching', 'IT Staffing'],
+      tags: ['150+ IT Professionals', '48hr Deployment', 'Expert Matching', 'IT Staffing'],
       image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=600&fit=crop'
     },
     {
       name: 'Talent Pipeline Development',
       description: 'A long-term talent pipeline strategy with proactive sourcing and relationship building. Successfully built a pipeline of 500+ qualified candidates across industries and skill levels.',
-      metrics: ['500+ Candidates', 'Active Pipeline', 'Strategic Sourcing', 'Talent Pipeline'],
+      tags: ['500+ Candidates', 'Active Pipeline', 'Strategic Sourcing', 'Talent Pipeline'],
       image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=600&fit=crop'
     }
   ];
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentProjectIndex((prevIndex) => (prevIndex + 1) % projects.length);
-    }, 5000);
+  const SERVICE_SLUG = 'staffing-solutions';
+  const [projects, setProjects] = useState(fallbackProjects);
 
-    return () => clearInterval(interval);
+  useEffect(() => {
+    let cancelled = false;
+    getProjectsByService(SERVICE_SLUG)
+      .then((data) => {
+        if (cancelled || !data.length) return;
+        setProjects(data);
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
   }, []);
 
   const features = [
@@ -151,7 +146,7 @@ const StaffingSolutions = () => {
             </div>
             <div className="web-dev-hero-animation" ref={lottieContainerRef}>
               <lottie-player
-                src="https://assets5.lottiefiles.com/packages/lf20_jcikwtux.json"
+                src="/Lottie/Test.json"
                 background="transparent"
                 speed="1"
                 style={{ width: '100%', height: '100%' }}
@@ -250,66 +245,41 @@ const StaffingSolutions = () => {
               Explore some of our successful staffing placements that have transformed businesses.
             </p>
           </div>
-          <div className="web-dev-projects-carousel" ref={projectsCarouselRef}>
-            <div
-              className="web-dev-projects-track"
-              style={{ transform: `translateX(-${currentProjectIndex * 100}%)` }}
-            >
-              {projects.map((project, index) => (
-                <div key={index} className="web-dev-project-slide">
-                  <div className="web-dev-project-content">
-                    <div className="web-dev-project-image-wrapper">
-                      <img
-                        src={project.image}
-                        alt={project.name}
-                        className="web-dev-project-image"
-                      />
-                      <div className="web-dev-project-overlay"></div>
+          <div className="web-dev-projects-grid">
+            {projects.map((project, index) => (
+              <div key={index} className="web-dev-project-card" tabIndex={0}>
+                <div className="web-dev-project-card-image-wrap">
+                  <img
+                    src={project.image}
+                    alt={project.name}
+                    className="web-dev-project-card-image"
+                    loading="lazy"
+                  />
+                  <div className="web-dev-project-card-overlay">
+                    <p className="web-dev-project-card-description">{project.description}</p>
+                    <div className="web-dev-project-tech-tags">
+                      {project.tags.map((tag, tagIndex) => (
+                        <span key={tagIndex} className="web-dev-project-tech-tag">
+                          {tag}
+                        </span>
+                      ))}
                     </div>
-                    <div className="web-dev-project-info">
-                      <h3 className="web-dev-project-name">{project.name}</h3>
-                      <p className="web-dev-project-description">{project.description}</p>
-                      <div className="web-dev-project-technologies">
-                        <span className="web-dev-project-tech-label">Key Metrics:</span>
-                        <div className="web-dev-project-tech-tags">
-                          {project.metrics.map((metric, mIndex) => (
-                            <span key={mIndex} className="web-dev-project-tech-tag">
-                              {metric}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
+                    {project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="web-dev-project-card-link"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        View Project <i className="fas fa-arrow-up-right-from-square"></i>
+                      </a>
+                    )}
                   </div>
                 </div>
-              ))}
-            </div>
-            <div className="web-dev-projects-indicators">
-              {projects.map((_, index) => (
-                <button
-                  key={index}
-                  className={`web-dev-projects-indicator ${index === currentProjectIndex ? 'active' : ''}`}
-                  onClick={() => setCurrentProjectIndex(index)}
-                  aria-label={`Go to project ${index + 1}`}
-                ></button>
-              ))}
-            </div>
-            <div className="web-dev-projects-nav">
-              <button
-                className="web-dev-projects-nav-btn web-dev-projects-nav-prev"
-                onClick={() => setCurrentProjectIndex((prev) => (prev - 1 + projects.length) % projects.length)}
-                aria-label="Previous project"
-              >
-                <i className="fas fa-chevron-left"></i>
-              </button>
-              <button
-                className="web-dev-projects-nav-btn web-dev-projects-nav-next"
-                onClick={() => setCurrentProjectIndex((prev) => (prev + 1) % projects.length)}
-                aria-label="Next project"
-              >
-                <i className="fas fa-chevron-right"></i>
-              </button>
-            </div>
+                <h3 className="web-dev-project-card-name">{project.name}</h3>
+              </div>
+            ))}
           </div>
         </div>
       </section>

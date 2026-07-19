@@ -38,6 +38,10 @@ const AdminLayout = () => {
             <i className="fas fa-briefcase"></i>
             <span>Job Postings</span>
           </NavLink>
+          <NavLink to="/admin/projects" className="admin-nav-link" onClick={() => setSidebarOpen(false)}>
+            <i className="fas fa-diagram-project"></i>
+            <span>Service Projects</span>
+          </NavLink>
           <NavLink to="/admin/inquiries" className="admin-nav-link" onClick={() => setSidebarOpen(false)}>
             <i className="fas fa-inbox"></i>
             <span>Inquiries</span>

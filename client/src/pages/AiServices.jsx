@@ -4,70 +4,65 @@ import { Link } from 'react-router-dom';
 import CTASection from '../components/CTASection';
 import DotGrid from '../components/DotGrid';
 import './WebDevelopment.css';
+import { getProjectsByService } from '../firebase/projectsService';
+import { useLottiePlayerScript } from '../hooks/useLottiePlayerScript';
 
 const AiServices = () => {
   const lottieContainerRef = useRef(null);
-  const projectsCarouselRef = useRef(null);
-  const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
 
-  useEffect(() => {
-    const script = document.createElement('script');
-    script.src = 'https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js';
-    script.async = true;
-    document.body.appendChild(script);
+  useLottiePlayerScript();
 
-    return () => {
-      if (document.body.contains(script)) {
-        document.body.removeChild(script);
-      }
-    };
-  }, []);
-
-  const projects = [
+  const fallbackProjects = [
     {
       name: 'AI Sales Assistant Platform',
       description: 'An intelligent sales automation platform that predicts customer behavior, optimizes sales pipelines, and automates lead qualification. Features include automated email campaigns, lead scoring, sales forecasting, and real-time performance analytics.',
-      technologies: ['Machine Learning', 'NLP', 'Python', 'TensorFlow', 'Sales Automation'],
+      tags: ['Machine Learning', 'NLP', 'Python', 'TensorFlow', 'Sales Automation'],
       image: 'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&h=600&fit=crop'
     },
     {
       name: 'Healthcare AI Diagnostic System',
       description: 'An advanced AI-powered diagnostic tool that assists medical professionals with accurate patient analysis and treatment recommendations, integrated with electronic health records.',
-      technologies: ['Deep Learning', 'Computer Vision', 'Python', 'PyTorch', 'Medical AI'],
+      tags: ['Deep Learning', 'Computer Vision', 'Python', 'PyTorch', 'Medical AI'],
       image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&h=600&fit=crop'
     },
     {
       name: 'Retail AI Analytics Platform',
       description: 'A comprehensive AI analytics system for retail businesses providing smart inventory management, demand forecasting, and customer behavior prediction to optimize stock and profitability.',
-      technologies: ['Predictive Analytics', 'ML', 'Python', 'Scikit-learn', 'Retail Intelligence'],
+      tags: ['Predictive Analytics', 'ML', 'Python', 'Scikit-learn', 'Retail Intelligence'],
       image: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=600&fit=crop'
     },
     {
       name: 'Financial AI Fraud Detection',
       description: 'An advanced fraud detection and risk assessment system using machine learning to identify suspicious transactions in real-time, with adaptive learning to stay ahead of evolving fraud tactics.',
-      technologies: ['Anomaly Detection', 'ML', 'Python', 'XGBoost', 'Financial Security'],
+      tags: ['Anomaly Detection', 'ML', 'Python', 'XGBoost', 'Financial Security'],
       image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=600&fit=crop'
     },
     {
       name: 'Manufacturing AI Quality Control',
       description: 'An AI-driven quality control and predictive maintenance system that uses computer vision to detect defects in real-time and predicts equipment failures before they occur.',
-      technologies: ['IoT Integration', 'ML', 'Python', 'TensorFlow', 'Computer Vision'],
+      tags: ['IoT Integration', 'ML', 'Python', 'TensorFlow', 'Computer Vision'],
       image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=600&fit=crop'
     },
     {
       name: 'Education AI Personalized Learning',
       description: 'A personalized learning assistant that adapts to individual student needs, using NLP and recommendation algorithms to create customized learning paths and real-time feedback.',
-      technologies: ['NLP', 'Recommendation Systems', 'Python', 'BERT', 'EdTech'],
+      tags: ['NLP', 'Recommendation Systems', 'Python', 'BERT', 'EdTech'],
       image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=600&fit=crop'
     }
   ];
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentProjectIndex((prevIndex) => (prevIndex + 1) % projects.length);
-    }, 5000);
+  const SERVICE_SLUG = 'ai-services';
+  const [projects, setProjects] = useState(fallbackProjects);
 
-    return () => clearInterval(interval);
+  useEffect(() => {
+    let cancelled = false;
+    getProjectsByService(SERVICE_SLUG)
+      .then((data) => {
+        if (cancelled || !data.length) return;
+        setProjects(data);
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
   }, []);
 
   const features = [
@@ -157,7 +152,7 @@ const AiServices = () => {
             </div>
             <div className="web-dev-hero-animation" ref={lottieContainerRef}>
               <lottie-player
-                src="https://assets5.lottiefiles.com/packages/lf20_jcikwtux.json"
+                src="/Lottie/Assistant-Bot.json"
                 background="transparent"
                 speed="1"
                 style={{ width: '100%', height: '100%' }}
@@ -264,66 +259,41 @@ const AiServices = () => {
               Explore some of our successful AI implementations across different industries.
             </p>
           </div>
-          <div className="web-dev-projects-carousel" ref={projectsCarouselRef}>
-            <div
-              className="web-dev-projects-track"
-              style={{ transform: `translateX(-${currentProjectIndex * 100}%)` }}
-            >
-              {projects.map((project, index) => (
-                <div key={index} className="web-dev-project-slide">
-                  <div className="web-dev-project-content">
-                    <div className="web-dev-project-image-wrapper">
-                      <img
-                        src={project.image}
-                        alt={project.name}
-                        className="web-dev-project-image"
-                      />
-                      <div className="web-dev-project-overlay"></div>
+          <div className="web-dev-projects-grid">
+            {projects.map((project, index) => (
+              <div key={index} className="web-dev-project-card" tabIndex={0}>
+                <div className="web-dev-project-card-image-wrap">
+                  <img
+                    src={project.image}
+                    alt={project.name}
+                    className="web-dev-project-card-image"
+                    loading="lazy"
+                  />
+                  <div className="web-dev-project-card-overlay">
+                    <p className="web-dev-project-card-description">{project.description}</p>
+                    <div className="web-dev-project-tech-tags">
+                      {project.tags.map((tag, tagIndex) => (
+                        <span key={tagIndex} className="web-dev-project-tech-tag">
+                          {tag}
+                        </span>
+                      ))}
                     </div>
-                    <div className="web-dev-project-info">
-                      <h3 className="web-dev-project-name">{project.name}</h3>
-                      <p className="web-dev-project-description">{project.description}</p>
-                      <div className="web-dev-project-technologies">
-                        <span className="web-dev-project-tech-label">Technologies:</span>
-                        <div className="web-dev-project-tech-tags">
-                          {project.technologies.map((tech, techIndex) => (
-                            <span key={techIndex} className="web-dev-project-tech-tag">
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
+                    {project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="web-dev-project-card-link"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        View Project <i className="fas fa-arrow-up-right-from-square"></i>
+                      </a>
+                    )}
                   </div>
                 </div>
-              ))}
-            </div>
-            <div className="web-dev-projects-indicators">
-              {projects.map((_, index) => (
-                <button
-                  key={index}
-                  className={`web-dev-projects-indicator ${index === currentProjectIndex ? 'active' : ''}`}
-                  onClick={() => setCurrentProjectIndex(index)}
-                  aria-label={`Go to project ${index + 1}`}
-                ></button>
-              ))}
-            </div>
-            <div className="web-dev-projects-nav">
-              <button
-                className="web-dev-projects-nav-btn web-dev-projects-nav-prev"
-                onClick={() => setCurrentProjectIndex((prev) => (prev - 1 + projects.length) % projects.length)}
-                aria-label="Previous project"
-              >
-                <i className="fas fa-chevron-left"></i>
-              </button>
-              <button
-                className="web-dev-projects-nav-btn web-dev-projects-nav-next"
-                onClick={() => setCurrentProjectIndex((prev) => (prev + 1) % projects.length)}
-                aria-label="Next project"
-              >
-                <i className="fas fa-chevron-right"></i>
-              </button>
-            </div>
+                <h3 className="web-dev-project-card-name">{project.name}</h3>
+              </div>
+            ))}
           </div>
         </div>
       </section>
