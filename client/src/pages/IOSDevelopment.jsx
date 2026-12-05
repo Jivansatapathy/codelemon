@@ -324,7 +324,7 @@ const IOSDevelopment = () => {
         </div>
       </section>
 
-      <CTASection />
+      <CTASection variant="service" />
     </div>
   );
 };

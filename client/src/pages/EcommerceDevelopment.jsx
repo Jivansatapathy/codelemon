@@ -324,7 +324,7 @@ const EcommerceDevelopment = () => {
         </div>
       </section>
 
-      <CTASection />
+      <CTASection variant="service" />
     </div>
   );
 };

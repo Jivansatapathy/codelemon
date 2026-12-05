@@ -284,7 +284,7 @@ const UiuxDesign = () => {
         </div>
       </section>
 
-      <CTASection />
+      <CTASection variant="service" />
     </div>
   );
 };

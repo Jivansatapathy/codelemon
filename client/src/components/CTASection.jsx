@@ -9,12 +9,14 @@ const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const CTASection = () => {
-  const sectionRef = useScrollReveal({ stagger: 0.1 });
+const CTASection = ({ variant }) => {
+  const service = variant === 'service';
+  const reveal = service ? undefined : true;
+  const sectionRef = useScrollReveal({ stagger: 0.1 }, [service]);
 
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el || prefersReducedMotion()) return;
+    if (!el || service || prefersReducedMotion()) return;
 
     const tween = gsap.to(el, {
       backgroundPosition: '100% 100%',
@@ -25,30 +27,30 @@ const CTASection = () => {
     });
 
     return () => tween.kill();
-  }, [sectionRef]);
+  }, [sectionRef, service]);
 
   return (
-    <section className="cta-section" ref={sectionRef}>
-      <div className="cta-background-elements">
+    <section className={service ? 'cta-section cta-section--service' : 'cta-section'} ref={sectionRef}>
+      {!service && <div className="cta-background-elements">
         <div className="cta-gradient-orb cta-gradient-orb--1"></div>
         <div className="cta-gradient-orb cta-gradient-orb--2"></div>
         <div className="cta-gradient-orb cta-gradient-orb--3"></div>
-      </div>
+      </div>}
       <div className="container">
         <div className="cta-content">
-          <div className="cta-badge" data-reveal>
+          <div className="cta-badge" data-reveal={reveal}>
             <span className="cta-badge-icon">◆</span>
             <span>Get Started</span>
           </div>
-          <h2 className="cta-title" data-reveal>
+          <h2 className="cta-title" data-reveal={reveal}>
             Ready to Transform Your Business?
             <span className="cta-title-accent">Let's Build Something Amazing Together</span>
           </h2>
-          <p className="cta-description" data-reveal>
+          <p className="cta-description" data-reveal={reveal}>
             Join hundreds of successful businesses that trust Code Lemon Tech to deliver innovative solutions,
             cutting-edge technology, and exceptional results. Start your journey today.
           </p>
-          <div className="cta-buttons" data-reveal>
+          <div className="cta-buttons" data-reveal={reveal}>
             <Link to="/contact" className="cta-button cta-button--primary">
               <span className="cta-button-text">
                 <span className="cta-button-label">Book a Call</span>
@@ -64,7 +66,7 @@ const CTASection = () => {
               <span className="cta-button-icon">→</span>
             </Link>
           </div>
-          <div className="cta-trust-indicators" data-reveal>
+          <div className="cta-trust-indicators" data-reveal={reveal}>
             <div className="cta-trust-item">
               <span className="cta-trust-number">150+</span>
               <span className="cta-trust-label">Happy Clients</span>
@@ -81,6 +83,11 @@ const CTASection = () => {
             </div>
           </div>
         </div>
+        {service && (
+          <figure className="service-cta-photo">
+            <img src="/home/discovery.webp" alt="Team members planning a project together" width="1200" height="800" loading="lazy" />
+          </figure>
+        )}
       </div>
     </section>
   );

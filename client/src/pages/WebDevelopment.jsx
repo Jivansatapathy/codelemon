@@ -332,7 +332,7 @@ const WebDevelopment = () => {
       </section>
 
       {/* CTA Section */}
-      <CTASection />
+      <CTASection variant="service" />
     </div>
   );
 };

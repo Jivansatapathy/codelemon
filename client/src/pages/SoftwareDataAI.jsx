@@ -324,7 +324,7 @@ const SoftwareDataAI = () => {
         </div>
       </section>
 
-      <CTASection />
+      <CTASection variant="service" />
     </div>
   );
 };

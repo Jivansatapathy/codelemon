@@ -291,7 +291,7 @@ const CloudServices = () => {
         </div>
       </section>
 
-      <CTASection />
+      <CTASection variant="service" />
     </div>
   );
 };

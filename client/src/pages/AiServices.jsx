@@ -298,7 +298,7 @@ const AiServices = () => {
         </div>
       </section>
 
-      <CTASection />
+      <CTASection variant="service" />
     </div>
   );
 };
