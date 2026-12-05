@@ -1,8 +1,8 @@
 /* API utility functions - Axios-based HTTP client for all backend API calls */
 import axios from 'axios';
 
-// In development, use Vite proxy (/api), in production use full URL
-const API_BASE_URL = 'https://my-backend-206828888005.asia-south1.run.app/api'
+const API_BASE_URL = import.meta.env.VITE_API_URL ||
+  'https://my-backend-206828888005.asia-south1.run.app/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -17,7 +17,7 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.code === 'ECONNREFUSED' || error.message === 'Network Error') {
-      error.message = 'Unable to connect to server. Please ensure the backend server is running on port 5000.';
+      error.message = 'Unable to connect to the API. Check the backend server and API URL.';
     }
     return Promise.reject(error);
   }

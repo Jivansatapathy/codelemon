@@ -3,7 +3,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import './Footer.css';
 
-const Footer = () => {
+const Footer = ({ showPhotoCredit = false }) => {
   const currentYear = new Date().getFullYear();
 
   const quickLinks = [
@@ -72,7 +72,7 @@ const Footer = () => {
 
           <div className="Footer__columns">
             <div className="Footer__column">
-              <h4 className="Footer__title">Quick Links</h4>
+              <h2 className="Footer__title">Quick Links</h2>
               <ul className="Footer__links">
                 {quickLinks.map((link, index) => (
                   <li key={index}>
@@ -83,7 +83,7 @@ const Footer = () => {
             </div>
 
             <div className="Footer__column">
-              <h4 className="Footer__title">Services</h4>
+              <h2 className="Footer__title">Services</h2>
               <ul className="Footer__links">
                 {services.map((service, index) => (
                   <li key={index}>
@@ -94,7 +94,7 @@ const Footer = () => {
             </div>
 
             <div className="Footer__column">
-              <h4 className="Footer__title">Company</h4>
+              <h2 className="Footer__title">Company</h2>
               <ul className="Footer__links">
                 {company.map((item, index) => (
                   <li key={index}>
@@ -105,7 +105,7 @@ const Footer = () => {
             </div>
 
             <div className="Footer__column">
-              <h4 className="Footer__title">Resources</h4>
+              <h2 className="Footer__title">Resources</h2>
               <ul className="Footer__links">
                 {resources.map((resource, index) => (
                   <li key={index}>
@@ -117,6 +117,9 @@ const Footer = () => {
           </div>
         </div>
 
+        {showPhotoCredit && (
+          <p className="home-photo-credit">Homepage photography via <a href="https://unsplash.com/">Unsplash</a>.</p>
+        )}
         <div className="Footer__bottom">
           <div className="Footer__bottom-content">
             <p className="Footer__copyright">

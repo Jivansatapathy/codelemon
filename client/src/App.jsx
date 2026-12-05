@@ -1,6 +1,6 @@
 /* Main App component with React Router setup - Handles routing for all pages */
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import ScrollToTop from './components/ScrollToTop';
@@ -49,14 +49,19 @@ import ServiceProjectEditor from './pages/admin/ServiceProjectEditor';
 import InquiriesAdmin from './pages/admin/InquiriesAdmin';
 import ApplicationsAdmin from './pages/admin/ApplicationsAdmin';
 
-const PublicLayout = ({ children }) => (
-  <div className="App">
-    <Header />
-    <main>{children}</main>
-    <Footer />
-    <WhatsAppButton />
-  </div>
-);
+function PublicLayout({ children }) {
+  const { pathname } = useLocation();
+
+  return (
+    <div className="App">
+      <a className="public-skip-link" href="#public-main">Skip to content</a>
+      <Header />
+      <main id="public-main" tabIndex={-1} className={pathname === '/' ? 'Home' : undefined}>{children}</main>
+      <Footer showPhotoCredit={pathname === '/'} />
+      <WhatsAppButton />
+    </div>
+  );
+}
 
 function App() {
   return (

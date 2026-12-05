@@ -60,7 +60,7 @@ const Header = () => {
   const callHref = 'tel:+919831453360';
 
   return (
-    <nav className="navbar">
+    <nav className="navbar" aria-label="Main navigation" data-nav>
       <div className="nav-container">
         <div className="nav-logo">
           <Link to="/" className="logo-link" onClick={closeMenu}>
@@ -70,7 +70,7 @@ const Header = () => {
 
         <div className="nav-divider"></div>
 
-        <div className={`nav-menu ${isMobileMenuOpen ? 'open' : ''}`}>
+        <div id="public-navigation" className={`nav-menu ${isMobileMenuOpen ? 'open' : ''}`}>
           <div className="nav-menu-logo">
             <Link to="/" className="nav-menu-logo-link" onClick={closeMenu}>
               <img src="/Image/codelemnotechlogo.png" alt="Code Lemon Tech Logo" className="nav-menu-logo-img" />
@@ -88,11 +88,10 @@ const Header = () => {
               className="nav-item dropdown"
               onMouseEnter={handleServicesEnter}
               onMouseLeave={handleServicesLeave}
-              onClick={() => setServicesOpen(!servicesOpen)}
             >
-              <a href="#" className="nav-link" onClick={(e) => e.preventDefault()}>
-                Services <i className="fas fa-chevron-down"></i>
-              </a>
+              <button type="button" className="nav-link" aria-expanded={servicesOpen} onClick={() => setServicesOpen(!servicesOpen)}>
+                Services <i className="fas fa-chevron-down" aria-hidden="true"></i>
+              </button>
               {servicesOpen && (
                 <div className="dropdown-menu" onMouseEnter={handleServicesEnter} onMouseLeave={handleServicesLeave}>
                   {services.map((service, index) => (
@@ -110,11 +109,10 @@ const Header = () => {
               className={`nav-item dropdown ${resourcesActive ? 'active' : ''}`}
               onMouseEnter={handleResourcesEnter}
               onMouseLeave={handleResourcesLeave}
-              onClick={() => setResourcesOpen(!resourcesOpen)}
             >
-              <a href="#" className="nav-link" onClick={(e) => e.preventDefault()}>
-                Resources <i className="fas fa-chevron-down"></i>
-              </a>
+              <button type="button" className="nav-link" aria-expanded={resourcesOpen} onClick={() => setResourcesOpen(!resourcesOpen)}>
+                Resources <i className="fas fa-chevron-down" aria-hidden="true"></i>
+              </button>
               {resourcesOpen && (
                 <div className="dropdown-menu resources-dropdown" onMouseEnter={handleResourcesEnter} onMouseLeave={handleResourcesLeave}>
                   <Link to="/projects" className="dropdown-item" onClick={closeMenu}>Projects</Link>
@@ -146,22 +144,24 @@ const Header = () => {
 
         <div className="nav-divider"></div>
 
-        <div className="nav-contact">
-          <div className="nav-contact-info">
-            <div className="contact-text">Call Any Time</div>
-            <div className="contact-number" onClick={() => window.open(callHref, '_blank')} style={{ cursor: 'pointer' }}>
+        <a className="nav-contact" href={callHref} aria-label="Call Code Lemon Technologies">
+          <span className="nav-contact-info">
+            <span className="contact-text">Call Any Time</span>
+            <span className="contact-number">
               +919831453360
-            </div>
-          </div>
-          <div className="contact-icon">
+            </span>
+          </span>
+          <span className="contact-icon" aria-hidden="true">
             <i className="fas fa-phone"></i>
-          </div>
-        </div>
+          </span>
+        </a>
 
         <button
           className={`nav-toggle ${isMobileMenuOpen ? 'open' : ''}`}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle menu"
+          aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="public-navigation"
         >
           <span className="nav-toggle-bar"></span>
           <span className="nav-toggle-bar"></span>

@@ -101,6 +101,12 @@
   white-space: nowrap;
 }
 
+button.nav-link {
+  width: 100%;
+  line-height: inherit;
+  text-align: left;
+}
+
 .nav-link:hover,
 .nav-item.active .nav-link {
   color: var(--brand-secondary);
@@ -305,13 +311,16 @@
     justify-content: flex-start;
     padding: 80px 0 0;
     padding-bottom: 2rem;
-    transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    visibility: hidden;
+    transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.3s;
     overflow-y: auto;
     z-index: 1000;
   }
 
   .nav-menu.open {
     right: 0;
+    visibility: visible;
+    transition-delay: 0s;
   }
 
   .nav-menu-logo {
