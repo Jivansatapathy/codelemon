@@ -1,71 +1,46 @@
-/* Web Development Service Page - Professional lead-generating page with Lottie animations */
-import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import CTASection from '../components/CTASection';
-import DotGrid from '../components/DotGrid';
-import './WebDevelopment.css';
-import { getProjectsByService } from '../firebase/projectsService';
-import { useLottiePlayerScript } from '../hooks/useLottiePlayerScript';
+import React from 'react';
+import ServiceDetail from './ServiceDetail';
 
-const WebDevelopment = () => {
-  const lottieContainerRef = useRef(null);
-
-  useLottiePlayerScript();
-
-  const fallbackProjects = [
-    {
-      name: 'E-Commerce Platform',
-      description: 'A full-featured online marketplace with advanced payment integration and inventory management.',
-      tags: ['React', 'Node.js', 'MongoDB', 'Stripe'],
-      image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop'
-    },
-    {
-      name: 'SaaS Dashboard',
-      description: 'Enterprise-grade analytics dashboard with real-time data visualization and reporting.',
-      tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Chart.js'],
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop'
-    },
-    {
-      name: 'Healthcare Portal',
-      description: 'Secure patient management system with HIPAA compliance and telemedicine capabilities.',
-      tags: ['Vue.js', 'Python', 'Django', 'AWS'],
-      image: '/Image/healthcare.png'
-    },
-    {
-      name: 'FinTech Application',
-      description: 'Modern banking solution with multi-currency support and advanced security features.',
-      tags: ['Angular', 'Java', 'Spring Boot', 'Redis'],
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop'
-    },
-    {
-      name: 'Real Estate Platform',
-      description: 'Comprehensive property listing and management system with virtual tour integration.',
-      tags: ['React', 'Node.js', 'Express', 'MongoDB'],
-      image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&h=600&fit=crop'
-    },
-    {
-      name: 'Education LMS',
-      description: 'Learning management system with course creation, student tracking, and assessment tools.',
-      tags: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL'],
-      image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=600&fit=crop'
-    }
-  ];
-
-  const SERVICE_SLUG = 'web-development';
-  const [projects, setProjects] = useState(fallbackProjects);
-
-  useEffect(() => {
-    let cancelled = false;
-    getProjectsByService(SERVICE_SLUG)
-      .then((data) => {
-        if (cancelled || !data.length) return;
-        setProjects(data);
-      })
-      .catch(() => {});
-    return () => { cancelled = true; };
-  }, []);
-
-  const features = [
+const service = {
+  slug: "web-development",
+  hero: {
+    "label": "Web Development",
+    "title": "Build Powerful Web Solutions That Drive Business Growth",
+    "description": "Transform your digital presence with custom web applications that engage users, convert visitors, and scale with your business.",
+    "actions": [
+      {
+        "to": "/contact",
+        "label": "Get Started Today"
+      },
+      {
+        "to": "/case-studies",
+        "label": "View Our Work"
+      }
+    ],
+    "stats": [
+      {
+        "value": "500+",
+        "label": "Websites Delivered"
+      },
+      {
+        "value": "98%",
+        "label": "Client Satisfaction"
+      },
+      {
+        "value": "24/7",
+        "label": "Support"
+      }
+    ],
+    "image": "/home/studio.webp",
+    "imageAlt": "A developer’s desk with a laptop displaying code",
+    "tone": "sage",
+    "animation": "/Lottie/web%20design%20Lottie%20animation.json"
+  },
+  features: {"title":"Why Choose Our Web Development Services?","description":"We combine cutting-edge technology with strategic thinking to deliver web solutions that exceed expectations and drive measurable results."},
+  process: {"title":"How We Build Your Web Solution","description":"A proven methodology that ensures quality, transparency, and successful project delivery."},
+  tools: {"title":"Technologies We Use","description":"We leverage the latest and most reliable technologies to build robust web solutions."},
+  work: {"title":"Featured Projects","description":"Explore some of our successful web development projects that have transformed businesses."},
+  featureItems: [
     {
       icon: 'fas fa-bolt',
       title: 'Lightning Fast Performance',
@@ -96,9 +71,8 @@ const WebDevelopment = () => {
       title: 'Scalable Architecture',
       description: 'Future-proof solutions that grow with your business, handling increased traffic and functionality.'
     }
-  ];
-
-  const process = [
+  ],
+  steps: [
     {
       step: '01',
       title: 'Discovery & Planning',
@@ -119,223 +93,55 @@ const WebDevelopment = () => {
       title: 'Launch & Optimization',
       description: 'We deploy your website and continuously monitor performance, making optimizations for maximum impact.'
     }
-  ];
-
-  const technologies = [
+  ],
+  toolItems: [
     { name: 'React', icon: 'https://cdn.simpleicons.org/react' },
     { name: 'Next.js', icon: 'https://cdn.simpleicons.org/nextdotjs' },
     { name: 'Vue.js', icon: 'https://cdn.simpleicons.org/vuedotjs' },
     { name: 'Angular', icon: 'https://cdn.simpleicons.org/angular' },
     { name: 'Node.js', icon: 'https://cdn.simpleicons.org/nodedotjs' },
     { name: 'WordPress', icon: 'https://cdn.simpleicons.org/wordpress' }
-  ];
-  const technologiesLoop = [...technologies, ...technologies];
-
-  return (
-    <div className="web-development-page">
-      {/* Hero Section */}
-      <section className="web-dev-hero">
-        <DotGrid
-          dotSize={4}
-          gap={25}
-          baseColor="#E5E5E5"
-          activeColor="#A0A0A0"
-          proximity={120}
-          shockRadius={250}
-          shockStrength={5}
-          resistance={750}
-          returnDuration={1.5}
-        />
-        <div className="container">
-          <div className="web-dev-hero-content">
-            <div className="web-dev-hero-text">
-              <div className="web-dev-badge">
-                <span className="web-dev-badge-icon">◆</span>
-                <span>Web Development</span>
-              </div>
-              <h1 className="web-dev-title">
-                Build Powerful Web Solutions That
-                <span className="web-dev-title-accent"> Drive Business Growth</span>
-              </h1>
-              <p className="web-dev-description">
-                Transform your digital presence with custom web applications that engage users, 
-                convert visitors, and scale with your business.
-              </p>
-              <div className="web-dev-cta-buttons">
-                <Link to="/contact" className="web-dev-btn web-dev-btn--primary">
-                  Get Started Today
-                </Link>
-                <Link to="/case-studies" className="web-dev-btn web-dev-btn--secondary">
-                  View Our Work
-                </Link>
-              </div>
-              <div className="web-dev-stats">
-                <div className="web-dev-stat">
-                  <span className="web-dev-stat-number">500+</span>
-                  <span className="web-dev-stat-label">Websites Delivered</span>
-                </div>
-                <div className="web-dev-stat">
-                  <span className="web-dev-stat-number">98%</span>
-                  <span className="web-dev-stat-label">Client Satisfaction</span>
-                </div>
-                <div className="web-dev-stat">
-                  <span className="web-dev-stat-number">24/7</span>
-                  <span className="web-dev-stat-label">Support</span>
-                </div>
-              </div>
-            </div>
-            <div className="web-dev-hero-animation" ref={lottieContainerRef}>
-              <lottie-player
-                src="/Lottie/web%20design%20Lottie%20animation.json"
-                background="transparent"
-                speed="1"
-                style={{ width: '100%', height: '100%' }}
-                loop
-                autoplay
-              ></lottie-player>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features Section */}
-      <section className="web-dev-features">
-        <div className="container">
-          <div className="web-dev-section-header">
-            <h2 className="web-dev-section-title">Why Choose Our Web Development Services?</h2>
-            <p className="web-dev-section-description">
-              We combine cutting-edge technology with strategic thinking to deliver web solutions 
-              that exceed expectations and drive measurable results.
-            </p>
-          </div>
-          <div className="web-dev-features-grid">
-            {features.map((feature, index) => (
-              <div key={index} className="web-dev-feature-card">
-                <div className="web-dev-feature-icon">
-                  <i className={feature.icon}></i>
-                </div>
-                <h3 className="web-dev-feature-title">{feature.title}</h3>
-                <p className="web-dev-feature-description">{feature.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Process Section */}
-      <section className="web-dev-process">
-        <div className="container">
-          <div className="web-dev-section-header">
-            <div className="web-dev-badge">
-              <span className="web-dev-badge-icon">◆</span>
-              <span>Our Process</span>
-            </div>
-            <h2 className="web-dev-section-title">How We Build Your Web Solution</h2>
-            <p className="web-dev-section-description">
-              A proven methodology that ensures quality, transparency, and successful project delivery.
-            </p>
-          </div>
-          <div className="web-dev-process-timeline">
-            {process.map((item, index) => (
-              <div key={index} className="web-dev-process-step">
-                <div className="web-dev-process-step-number">{item.step}</div>
-                <div className="web-dev-process-step-content">
-                  <h3 className="web-dev-process-step-title">{item.title}</h3>
-                  <p className="web-dev-process-step-description">{item.description}</p>
-                </div>
-                {index < process.length - 1 && <div className="web-dev-process-connector"></div>}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Technologies Section */}
-      <section className="web-dev-technologies">
-        <div className="container">
-          <div className="web-dev-section-header">
-            <h2 className="web-dev-section-title">Technologies We Use</h2>
-            <p className="web-dev-section-description">
-              We leverage the latest and most reliable technologies to build robust web solutions.
-            </p>
-          </div>
-          <div className="web-dev-tech-scroll-wrapper">
-            <div className="web-dev-tech-grid">
-              {technologiesLoop.map((tech, index) => (
-                <div key={index} className="web-dev-tech-item">
-                  <img
-                    src={tech.icon}
-                    alt={tech.name}
-                    className="web-dev-tech-icon"
-                    onError={(e) => {
-                      e.target.style.display = 'none';
-                    }}
-                  />
-                  <span className="web-dev-tech-name">{tech.name}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Projects Section */}
-      <section className="web-dev-projects">
-        <div className="container">
-          <div className="web-dev-section-header">
-            <div className="web-dev-badge">
-              <span className="web-dev-badge-icon">◆</span>
-              <span>Our Work</span>
-            </div>
-            <h2 className="web-dev-section-title">Featured Projects</h2>
-            <p className="web-dev-section-description">
-              Explore some of our successful web development projects that have transformed businesses.
-            </p>
-          </div>
-          <div className="web-dev-projects-grid">
-            {projects.map((project, index) => (
-              <div key={index} className="web-dev-project-card" tabIndex={0}>
-                <div className="web-dev-project-card-image-wrap">
-                  <img
-                    src={project.image}
-                    alt={project.name}
-                    className="web-dev-project-card-image"
-                    loading="lazy"
-                  />
-                  <div className="web-dev-project-card-overlay">
-                    <p className="web-dev-project-card-description">{project.description}</p>
-                    <div className="web-dev-project-tech-tags">
-                      {project.tags.map((tag, tagIndex) => (
-                        <span key={tagIndex} className="web-dev-project-tech-tag">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    {project.link && (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="web-dev-project-card-link"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        View Project <i className="fas fa-arrow-up-right-from-square"></i>
-                      </a>
-                    )}
-                  </div>
-                </div>
-                <h3 className="web-dev-project-card-name">{project.name}</h3>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <CTASection variant="service" />
-    </div>
-  );
+  ],
+  fallbackProjects: [
+    {
+      name: 'E-Commerce Platform',
+      description: 'A full-featured online marketplace with advanced payment integration and inventory management.',
+      tags: ['React', 'Node.js', 'MongoDB', 'Stripe'],
+      image: '/services/projects/photo-1556742049-0cfed4f6a45d.webp'
+    },
+    {
+      name: 'SaaS Dashboard',
+      description: 'Enterprise-grade analytics dashboard with real-time data visualization and reporting.',
+      tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Chart.js'],
+      image: '/services/projects/photo-1551288049-bebda4e38f71.webp'
+    },
+    {
+      name: 'Healthcare Portal',
+      description: 'Secure patient management system with HIPAA compliance and telemedicine capabilities.',
+      tags: ['Vue.js', 'Python', 'Django', 'AWS'],
+      image: '/Image/healthcare.png'
+    },
+    {
+      name: 'FinTech Application',
+      description: 'Modern banking solution with multi-currency support and advanced security features.',
+      tags: ['Angular', 'Java', 'Spring Boot', 'Redis'],
+      image: '/services/projects/photo-1551288049-bebda4e38f71.webp'
+    },
+    {
+      name: 'Real Estate Platform',
+      description: 'Comprehensive property listing and management system with virtual tour integration.',
+      tags: ['React', 'Node.js', 'Express', 'MongoDB'],
+      image: '/services/projects/photo-1560518883-ce09059eeffa.webp'
+    },
+    {
+      name: 'Education LMS',
+      description: 'Learning management system with course creation, student tracking, and assessment tools.',
+      tags: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL'],
+      image: '/services/projects/photo-1503676260728-1c00da094a0b.webp'
+    }
+  ],
 };
 
-export default WebDevelopment;
-
+export default function WebDevelopment() {
+  return <ServiceDetail service={service} />;
+}

@@ -1,71 +1,33 @@
-/* AI Services Page - recovered from the live site, built on the shared service-page template */
-import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import CTASection from '../components/CTASection';
-import DotGrid from '../components/DotGrid';
-import './WebDevelopment.css';
-import { getProjectsByService } from '../firebase/projectsService';
-import { useLottiePlayerScript } from '../hooks/useLottiePlayerScript';
+import React from 'react';
+import ServiceDetail from './ServiceDetail';
 
-const AiServices = () => {
-  const lottieContainerRef = useRef(null);
-
-  useLottiePlayerScript();
-
-  const fallbackProjects = [
-    {
-      name: 'AI Sales Assistant Platform',
-      description: 'An intelligent sales automation platform that predicts customer behavior, optimizes sales pipelines, and automates lead qualification. Features include automated email campaigns, lead scoring, sales forecasting, and real-time performance analytics.',
-      tags: ['Machine Learning', 'NLP', 'Python', 'TensorFlow', 'Sales Automation'],
-      image: 'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&h=600&fit=crop'
-    },
-    {
-      name: 'Healthcare AI Diagnostic System',
-      description: 'An advanced AI-powered diagnostic tool that assists medical professionals with accurate patient analysis and treatment recommendations, integrated with electronic health records.',
-      tags: ['Deep Learning', 'Computer Vision', 'Python', 'PyTorch', 'Medical AI'],
-      image: '/Image/healthcare.png'
-    },
-    {
-      name: 'Retail AI Analytics Platform',
-      description: 'A comprehensive AI analytics system for retail businesses providing smart inventory management, demand forecasting, and customer behavior prediction to optimize stock and profitability.',
-      tags: ['Predictive Analytics', 'ML', 'Python', 'Scikit-learn', 'Retail Intelligence'],
-      image: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=600&fit=crop'
-    },
-    {
-      name: 'Financial AI Fraud Detection',
-      description: 'An advanced fraud detection and risk assessment system using machine learning to identify suspicious transactions in real-time, with adaptive learning to stay ahead of evolving fraud tactics.',
-      tags: ['Anomaly Detection', 'ML', 'Python', 'XGBoost', 'Financial Security'],
-      image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=600&fit=crop'
-    },
-    {
-      name: 'Manufacturing AI Quality Control',
-      description: 'An AI-driven quality control and predictive maintenance system that uses computer vision to detect defects in real-time and predicts equipment failures before they occur.',
-      tags: ['IoT Integration', 'ML', 'Python', 'TensorFlow', 'Computer Vision'],
-      image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=600&fit=crop'
-    },
-    {
-      name: 'Education AI Personalized Learning',
-      description: 'A personalized learning assistant that adapts to individual student needs, using NLP and recommendation algorithms to create customized learning paths and real-time feedback.',
-      tags: ['NLP', 'Recommendation Systems', 'Python', 'BERT', 'EdTech'],
-      image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=600&fit=crop'
-    }
-  ];
-
-  const SERVICE_SLUG = 'ai-services';
-  const [projects, setProjects] = useState(fallbackProjects);
-
-  useEffect(() => {
-    let cancelled = false;
-    getProjectsByService(SERVICE_SLUG)
-      .then((data) => {
-        if (cancelled || !data.length) return;
-        setProjects(data);
-      })
-      .catch(() => {});
-    return () => { cancelled = true; };
-  }, []);
-
-  const features = [
+const service = {
+  slug: "ai-services",
+  hero: {
+    "label": "AI Services",
+    "title": "Custom AI Solutions for Sales & Beyond",
+    "description": "Transform your business with intelligent AI systems tailored for sales automation, customer insights, and industry-specific solutions. We build custom AI that drives growth across multiple industries.",
+    "actions": [
+      {
+        "to": "/contact",
+        "label": "Get Started"
+      },
+      {
+        "to": "/case-studies",
+        "label": "View Case Studies"
+      }
+    ],
+    "stats": [],
+    "image": "/services/ai-services.webp",
+    "imageAlt": "A visual illustration of artificial intelligence",
+    "tone": "sage",
+    "animation": "/Lottie/Assistant-Bot.json"
+  },
+  features: {"title":"Why Choose Our AI Services","description":"We deliver cutting-edge AI solutions that solve real business problems and drive measurable results."},
+  process: {"title":"AI Solutions for Every Industry","description":"From sales automation to healthcare diagnostics, we build custom AI solutions tailored to your industry needs."},
+  tools: {"title":"Our AI Technology Stack","description":"We leverage the latest AI technologies and frameworks to build powerful, scalable solutions."},
+  work: {"title":"AI Projects We've Built","description":"Explore some of our successful AI implementations across different industries."},
+  featureItems: [
     { icon: 'fas fa-brain', title: 'Custom AI Solutions', description: 'Tailored AI systems designed specifically for your business needs, from sales automation to predictive analytics.' },
     { icon: 'fas fa-chart-line', title: 'Sales Intelligence', description: 'AI-powered sales tools that predict customer behavior, optimize pricing, and automate lead qualification.' },
     { icon: 'fas fa-comments', title: 'AI Chatbot Development', description: 'Intelligent conversational AI chatbots that provide 24/7 customer support, answer queries, and automate customer interactions.' },
@@ -78,9 +40,8 @@ const AiServices = () => {
     { icon: 'fas fa-chart-bar', title: 'Predictive Analytics', description: 'Forecast trends, predict outcomes, and make data-driven decisions with advanced predictive modeling and analytics.' },
     { icon: 'fas fa-cog', title: 'Machine Learning Models', description: 'Custom ML model development, training, and deployment for classification, regression, clustering, and recommendation systems.' },
     { icon: 'fas fa-shield-alt', title: 'Secure & Compliant', description: 'Enterprise-grade security and compliance with industry standards including GDPR, HIPAA, and SOC 2.' }
-  ];
-
-  const industries = [
+  ],
+  industries: [
     { name: 'Sales & Marketing', solutions: ['Lead Scoring & Qualification', 'Customer Behavior Prediction', 'Dynamic Pricing Optimization', 'Chatbot & Virtual Assistants', 'Sales Forecasting', 'Email Campaign Optimization'] },
     { name: 'Healthcare', solutions: ['Medical Image Analysis', 'Drug Discovery Support', 'Patient Risk Assessment', 'Diagnostic Assistance', 'Treatment Recommendations', 'Healthcare Chatbots'] },
     { name: 'Retail & E-commerce', solutions: ['Inventory Optimization', 'Demand Forecasting', 'Personalized Recommendations', 'Price Optimization', 'Fraud Detection', 'Customer Service Automation'] },
@@ -95,9 +56,8 @@ const AiServices = () => {
     { name: 'Fashion & Lifestyle', solutions: ['Trend Forecasting', 'Personalized Styling', 'Inventory Management', 'Size Recommendation', 'Visual Search', 'Customer Preference Analysis'] },
     { name: 'Food & Beverage', solutions: ['Demand Forecasting', 'Recipe Optimization', 'Quality Control', 'Supply Chain Management', 'Customer Preference Analysis', 'Menu Optimization'] },
     { name: 'Sports & Fitness', solutions: ['Performance Analytics', 'Injury Prediction', 'Training Optimization', 'Player Scouting AI', 'Fan Engagement Analytics', 'Biometric Analysis'] }
-  ];
-
-  const technologies = [
+  ],
+  toolItems: [
     { name: 'Python', icon: 'https://cdn.simpleicons.org/python' },
     { name: 'TensorFlow', icon: 'https://cdn.simpleicons.org/tensorflow' },
     { name: 'PyTorch', icon: 'https://cdn.simpleicons.org/pytorch' },
@@ -107,200 +67,47 @@ const AiServices = () => {
     { name: 'Docker', icon: 'https://cdn.simpleicons.org/docker' },
     { name: 'Kubernetes', icon: 'https://cdn.simpleicons.org/kubernetes' },
     { name: 'AWS', icon: 'https://cdn.jsdelivr.net/npm/devicon@2.15.1/icons/amazonwebservices/amazonwebservices-original.svg' }
-  ];
-  const technologiesLoop = [...technologies, ...technologies];
-
-  return (
-    <div className="web-development-page">
-      {/* Hero Section */}
-      <section className="web-dev-hero">
-        <DotGrid
-          dotSize={4}
-          gap={25}
-          baseColor="#E5E5E5"
-          activeColor="#A0A0A0"
-          proximity={120}
-          shockRadius={250}
-          shockStrength={5}
-          resistance={750}
-          returnDuration={1.5}
-        />
-        <div className="container">
-          <div className="web-dev-hero-content">
-            <div className="web-dev-hero-text">
-              <div className="web-dev-badge">
-                <span className="web-dev-badge-icon">◆</span>
-                <span>AI Services</span>
-              </div>
-              <h1 className="web-dev-title">
-                Custom AI Solutions for
-                <span className="web-dev-title-accent"> Sales & Beyond</span>
-              </h1>
-              <p className="web-dev-description">
-                Transform your business with intelligent AI systems tailored for sales automation,
-                customer insights, and industry-specific solutions. We build custom AI that drives
-                growth across multiple industries.
-              </p>
-              <div className="web-dev-cta-buttons">
-                <Link to="/contact" className="web-dev-btn web-dev-btn--primary">
-                  Get Started
-                </Link>
-                <Link to="/case-studies" className="web-dev-btn web-dev-btn--secondary">
-                  View Case Studies
-                </Link>
-              </div>
-            </div>
-            <div className="web-dev-hero-animation" ref={lottieContainerRef}>
-              <lottie-player
-                src="/Lottie/Assistant-Bot.json"
-                background="transparent"
-                speed="1"
-                style={{ width: '100%', height: '100%' }}
-                loop
-                autoplay
-              ></lottie-player>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features Section */}
-      <section className="web-dev-features">
-        <div className="container">
-          <div className="web-dev-section-header">
-            <h2 className="web-dev-section-title">Why Choose Our AI Services</h2>
-            <p className="web-dev-section-description">
-              We deliver cutting-edge AI solutions that solve real business problems and drive measurable results.
-            </p>
-          </div>
-          <div className="web-dev-features-grid">
-            {features.map((feature, index) => (
-              <div key={index} className="web-dev-feature-card">
-                <div className="web-dev-feature-icon">
-                  <i className={feature.icon}></i>
-                </div>
-                <h3 className="web-dev-feature-title">{feature.title}</h3>
-                <p className="web-dev-feature-description">{feature.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Industries Section (in place of the process timeline for this page) */}
-      <section className="web-dev-process">
-        <div className="container">
-          <div className="web-dev-section-header">
-            <div className="web-dev-badge">
-              <span className="web-dev-badge-icon">◆</span>
-              <span>Industries</span>
-            </div>
-            <h2 className="web-dev-section-title">AI Solutions for Every Industry</h2>
-            <p className="web-dev-section-description">
-              From sales automation to healthcare diagnostics, we build custom AI solutions tailored to your industry needs.
-            </p>
-          </div>
-          <div className="web-dev-features-grid">
-            {industries.map((industry, index) => (
-              <div key={index} className="web-dev-feature-card">
-                <h3 className="web-dev-feature-title">{industry.name}</h3>
-                <div className="web-dev-project-tech-tags">
-                  {industry.solutions.map((solution, sIndex) => (
-                    <span key={sIndex} className="web-dev-industry-tag">
-                      {solution}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Technologies Section */}
-      <section className="web-dev-technologies">
-        <div className="container">
-          <div className="web-dev-section-header">
-            <h2 className="web-dev-section-title">Our AI Technology Stack</h2>
-            <p className="web-dev-section-description">
-              We leverage the latest AI technologies and frameworks to build powerful, scalable solutions.
-            </p>
-          </div>
-          <div className="web-dev-tech-scroll-wrapper">
-            <div className="web-dev-tech-grid">
-              {technologiesLoop.map((tech, index) => (
-                <div key={index} className="web-dev-tech-item">
-                  <img
-                    src={tech.icon}
-                    alt={tech.name}
-                    className="web-dev-tech-icon"
-                    onError={(e) => {
-                      e.target.style.display = 'none';
-                    }}
-                  />
-                  <span className="web-dev-tech-name">{tech.name}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Projects Section */}
-      <section className="web-dev-projects">
-        <div className="container">
-          <div className="web-dev-section-header">
-            <div className="web-dev-badge">
-              <span className="web-dev-badge-icon">◆</span>
-              <span>Our Work</span>
-            </div>
-            <h2 className="web-dev-section-title">AI Projects We've Built</h2>
-            <p className="web-dev-section-description">
-              Explore some of our successful AI implementations across different industries.
-            </p>
-          </div>
-          <div className="web-dev-projects-grid">
-            {projects.map((project, index) => (
-              <div key={index} className="web-dev-project-card" tabIndex={0}>
-                <div className="web-dev-project-card-image-wrap">
-                  <img
-                    src={project.image}
-                    alt={project.name}
-                    className="web-dev-project-card-image"
-                    loading="lazy"
-                  />
-                  <div className="web-dev-project-card-overlay">
-                    <p className="web-dev-project-card-description">{project.description}</p>
-                    <div className="web-dev-project-tech-tags">
-                      {project.tags.map((tag, tagIndex) => (
-                        <span key={tagIndex} className="web-dev-project-tech-tag">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    {project.link && (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="web-dev-project-card-link"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        View Project <i className="fas fa-arrow-up-right-from-square"></i>
-                      </a>
-                    )}
-                  </div>
-                </div>
-                <h3 className="web-dev-project-card-name">{project.name}</h3>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <CTASection variant="service" />
-    </div>
-  );
+  ],
+  fallbackProjects: [
+    {
+      name: 'AI Sales Assistant Platform',
+      description: 'An intelligent sales automation platform that predicts customer behavior, optimizes sales pipelines, and automates lead qualification. Features include automated email campaigns, lead scoring, sales forecasting, and real-time performance analytics.',
+      tags: ['Machine Learning', 'NLP', 'Python', 'TensorFlow', 'Sales Automation'],
+      image: '/services/digital-reach.webp'
+    },
+    {
+      name: 'Healthcare AI Diagnostic System',
+      description: 'An advanced AI-powered diagnostic tool that assists medical professionals with accurate patient analysis and treatment recommendations, integrated with electronic health records.',
+      tags: ['Deep Learning', 'Computer Vision', 'Python', 'PyTorch', 'Medical AI'],
+      image: '/Image/healthcare.png'
+    },
+    {
+      name: 'Retail AI Analytics Platform',
+      description: 'A comprehensive AI analytics system for retail businesses providing smart inventory management, demand forecasting, and customer behavior prediction to optimize stock and profitability.',
+      tags: ['Predictive Analytics', 'ML', 'Python', 'Scikit-learn', 'Retail Intelligence'],
+      image: '/services/projects/photo-1521737604893-d14cc237f11d.webp'
+    },
+    {
+      name: 'Financial AI Fraud Detection',
+      description: 'An advanced fraud detection and risk assessment system using machine learning to identify suspicious transactions in real-time, with adaptive learning to stay ahead of evolving fraud tactics.',
+      tags: ['Anomaly Detection', 'ML', 'Python', 'XGBoost', 'Financial Security'],
+      image: '/services/projects/photo-1551434678-e076c223a692.webp'
+    },
+    {
+      name: 'Manufacturing AI Quality Control',
+      description: 'An AI-driven quality control and predictive maintenance system that uses computer vision to detect defects in real-time and predicts equipment failures before they occur.',
+      tags: ['IoT Integration', 'ML', 'Python', 'TensorFlow', 'Computer Vision'],
+      image: '/services/projects/photo-1581091226825-a6a2a5aee158.webp'
+    },
+    {
+      name: 'Education AI Personalized Learning',
+      description: 'A personalized learning assistant that adapts to individual student needs, using NLP and recommendation algorithms to create customized learning paths and real-time feedback.',
+      tags: ['NLP', 'Recommendation Systems', 'Python', 'BERT', 'EdTech'],
+      image: '/services/projects/photo-1503676260728-1c00da094a0b.webp'
+    }
+  ],
 };
 
-export default AiServices;
+export default function AiServices() {
+  return <ServiceDetail service={service} />;
+}

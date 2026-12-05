@@ -7,6 +7,7 @@ import ScrollToTop from './components/ScrollToTop';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
+import { servicesList } from './data/servicesList';
 import Home from './pages/Home';
 import Products from './pages/Products';
 import ProductDetail from './pages/ProductDetail';
@@ -51,13 +52,16 @@ import ApplicationsAdmin from './pages/admin/ApplicationsAdmin';
 
 function PublicLayout({ children }) {
   const { pathname } = useLocation();
+  const servicePath = pathname.replace(/\/+$/, '').toLowerCase();
+  const service = servicesList.find(({ slug }) => `/${slug}` === servicePath);
+  const pageClass = pathname === '/' ? 'Home' : service && 'service-detail';
 
   return (
     <div className="App">
       <a className="public-skip-link" href="#public-main">Skip to content</a>
       <Header />
-      <main id="public-main" tabIndex={-1} className={pathname === '/' ? 'Home' : undefined}>{children}</main>
-      <Footer showPhotoCredit={pathname === '/'} />
+      <main id="public-main" tabIndex={-1} className={pageClass} data-service={service?.slug}>{children}</main>
+      <Footer showPhotoCredit={pathname === '/' || Boolean(service)} />
       <WhatsAppButton />
     </div>
   );

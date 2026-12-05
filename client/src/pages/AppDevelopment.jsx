@@ -1,71 +1,46 @@
-/* App Development Service Page - Professional lead-generating page with Lottie animations */
-import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import CTASection from '../components/CTASection';
-import DotGrid from '../components/DotGrid';
-import './WebDevelopment.css';
-import { getProjectsByService } from '../firebase/projectsService';
-import { useLottiePlayerScript } from '../hooks/useLottiePlayerScript';
+import React from 'react';
+import ServiceDetail from './ServiceDetail';
 
-const AppDevelopment = () => {
-  const lottieContainerRef = useRef(null);
-
-  useLottiePlayerScript();
-
-  const fallbackProjects = [
-    {
-      name: 'Mobile Banking App',
-      description: 'Secure mobile banking application with biometric authentication and real-time transaction processing.',
-      tags: ['React Native', 'Node.js', 'MongoDB', 'Firebase'],
-      image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=600&fit=crop'
-    },
-    {
-      name: 'Fitness Tracking App',
-      description: 'Comprehensive fitness app with workout tracking, social features, and progress analytics.',
-      tags: ['Flutter', 'Dart', 'Firebase', 'GraphQL'],
-      image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=600&fit=crop'
-    },
-    {
-      name: 'Food Delivery Platform',
-      description: 'Multi-vendor food delivery app with real-time tracking, payment integration, and order management.',
-      tags: ['React Native', 'Express', 'PostgreSQL', 'Stripe'],
-      image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&h=600&fit=crop'
-    },
-    {
-      name: 'Social Media App',
-      description: 'Engaging social platform with live streaming, stories, and community features.',
-      tags: ['Flutter', 'Node.js', 'Socket.io', 'AWS'],
-      image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&h=600&fit=crop'
-    },
-    {
-      name: 'E-Learning Mobile App',
-      description: 'Interactive learning platform with video courses, quizzes, and progress tracking.',
-      tags: ['React Native', 'Python', 'Django', 'Redis'],
-      image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop'
-    },
-    {
-      name: 'Healthcare App',
-      description: 'Telemedicine app with video consultations, prescription management, and health records.',
-      tags: ['Flutter', 'Node.js', 'MongoDB', 'Twilio'],
-      image: '/Image/healthcare.png'
-    }
-  ];
-
-  const SERVICE_SLUG = 'app-development';
-  const [projects, setProjects] = useState(fallbackProjects);
-
-  useEffect(() => {
-    let cancelled = false;
-    getProjectsByService(SERVICE_SLUG)
-      .then((data) => {
-        if (cancelled || !data.length) return;
-        setProjects(data);
-      })
-      .catch(() => {});
-    return () => { cancelled = true; };
-  }, []);
-
-  const features = [
+const service = {
+  slug: "app-development",
+  hero: {
+    "label": "App Development",
+    "title": "Build Powerful Mobile Apps That Engage Users",
+    "description": "Transform your ideas into stunning mobile applications that captivate users, drive engagement, and deliver exceptional experiences across iOS and Android platforms.",
+    "actions": [
+      {
+        "to": "/contact",
+        "label": "Get Started Today"
+      },
+      {
+        "to": "/case-studies",
+        "label": "View Our Work"
+      }
+    ],
+    "stats": [
+      {
+        "value": "300+",
+        "label": "Apps Delivered"
+      },
+      {
+        "value": "4.8★",
+        "label": "Average Rating"
+      },
+      {
+        "value": "50M+",
+        "label": "Downloads"
+      }
+    ],
+    "image": "/home/mobile.webp",
+    "imageAlt": "A mobile app open on a smartphone",
+    "tone": "sky",
+    "animation": "/Lottie/code%20dark.json"
+  },
+  features: {"title":"Why Choose Our App Development Services?","description":"We combine cutting-edge mobile technologies with strategic thinking to deliver apps that exceed expectations and drive measurable results."},
+  process: {"title":"How We Build Your Mobile App","description":"A proven methodology that ensures quality, transparency, and successful project delivery."},
+  tools: {"title":"Technologies We Use","description":"We leverage the latest and most reliable technologies to build robust mobile solutions."},
+  work: {"title":"Featured Projects","description":"Explore some of our successful mobile app projects that have transformed businesses."},
+  featureItems: [
     {
       icon: 'fas fa-mobile-alt',
       title: 'Cross-Platform Development',
@@ -96,9 +71,8 @@ const AppDevelopment = () => {
       title: 'Cloud Backend',
       description: 'Scalable cloud infrastructure that grows with your user base and handles peak loads effortlessly.'
     }
-  ];
-
-  const process = [
+  ],
+  steps: [
     {
       step: '01',
       title: 'Strategy & Planning',
@@ -119,224 +93,55 @@ const AppDevelopment = () => {
       title: 'Launch & Support',
       description: 'We help you launch on app stores and provide ongoing support, updates, and maintenance.'
     }
-  ];
-
-  const technologies = [
+  ],
+  toolItems: [
     { name: 'React Native', icon: 'https://cdn.simpleicons.org/react' },
     { name: 'Flutter', icon: 'https://cdn.simpleicons.org/flutter' },
     { name: 'Swift', icon: 'https://cdn.simpleicons.org/swift' },
     { name: 'Kotlin', icon: 'https://cdn.simpleicons.org/kotlin' },
     { name: 'Firebase', icon: 'https://cdn.simpleicons.org/firebase' },
     { name: 'AWS', icon: 'https://cdn.jsdelivr.net/npm/devicon@2.15.1/icons/amazonwebservices/amazonwebservices-original.svg' }
-  ];
-  const technologiesLoop = [...technologies, ...technologies];
-
-  return (
-    <div className="web-development-page">
-      {/* Hero Section */}
-      <section className="web-dev-hero">
-        <DotGrid
-          dotSize={4}
-          gap={25}
-          baseColor="#E5E5E5"
-          activeColor="#A0A0A0"
-          proximity={120}
-          shockRadius={250}
-          shockStrength={5}
-          resistance={750}
-          returnDuration={1.5}
-        />
-        <div className="container">
-          <div className="web-dev-hero-content">
-            <div className="web-dev-hero-text">
-              <div className="web-dev-badge">
-                <span className="web-dev-badge-icon">◆</span>
-                <span>App Development</span>
-              </div>
-              <h1 className="web-dev-title">
-                Build Powerful Mobile Apps That
-                <span className="web-dev-title-accent"> Engage Users</span>
-              </h1>
-              <p className="web-dev-description">
-                Transform your ideas into stunning mobile applications that captivate users, drive engagement, and deliver exceptional experiences across iOS and Android platforms.
-              </p>
-              <div className="web-dev-cta-buttons">
-                <Link to="/contact" className="web-dev-btn web-dev-btn--primary">
-                  Get Started Today
-                </Link>
-                <Link to="/case-studies" className="web-dev-btn web-dev-btn--secondary">
-                  View Our Work
-                </Link>
-              </div>
-              <div className="web-dev-stats">
-                <div className="web-dev-stat">
-                  <span className="web-dev-stat-number">300+</span>
-                  <span className="web-dev-stat-label">Apps Delivered</span>
-                </div>
-                <div className="web-dev-stat">
-                  <span className="web-dev-stat-number">4.8★</span>
-                  <span className="web-dev-stat-label">Average Rating</span>
-                </div>
-                <div className="web-dev-stat">
-                  <span className="web-dev-stat-number">50M+</span>
-                  <span className="web-dev-stat-label">Downloads</span>
-                </div>
-              </div>
-            </div>
-            <div className="web-dev-hero-animation" ref={lottieContainerRef}>
-              <lottie-player
-                src="/Lottie/code%20dark.json"
-                background="transparent"
-                speed="1"
-                style={{ width: '100%', height: '100%' }}
-                loop
-                autoplay
-              ></lottie-player>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features Section */}
-      <section className="web-dev-features">
-        <div className="container">
-          <div className="web-dev-section-header">
-            <h2 className="web-dev-section-title">
-              Why Choose Our App Development Services?
-            </h2>
-            <p className="web-dev-section-description">
-              We combine cutting-edge mobile technologies with strategic thinking to deliver apps
-              that exceed expectations and drive measurable results.
-            </p>
-          </div>
-          <div className="web-dev-features-grid">
-            {features.map((feature, index) => (
-              <div key={index} className="web-dev-feature-card">
-                <div className="web-dev-feature-icon">
-                  <i className={feature.icon}></i>
-                </div>
-                <h3 className="web-dev-feature-title">{feature.title}</h3>
-                <p className="web-dev-feature-description">{feature.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Process Section */}
-      <section className="web-dev-process">
-        <div className="container">
-          <div className="web-dev-section-header">
-            <div className="web-dev-badge">
-              <span className="web-dev-badge-icon">◆</span>
-              <span>Our Process</span>
-            </div>
-            <h2 className="web-dev-section-title">How We Build Your Mobile App</h2>
-            <p className="web-dev-section-description">
-              A proven methodology that ensures quality, transparency, and successful project delivery.
-            </p>
-          </div>
-          <div className="web-dev-process-timeline">
-            {process.map((item, index) => (
-              <div key={index} className="web-dev-process-step">
-                <div className="web-dev-process-step-number">{item.step}</div>
-                <div className="web-dev-process-step-content">
-                  <h3 className="web-dev-process-step-title">{item.title}</h3>
-                  <p className="web-dev-process-step-description">{item.description}</p>
-                </div>
-                {index < process.length - 1 && <div className="web-dev-process-connector"></div>}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Technologies Section */}
-      <section className="web-dev-technologies">
-        <div className="container">
-          <div className="web-dev-section-header">
-            <h2 className="web-dev-section-title">Technologies We Use</h2>
-            <p className="web-dev-section-description">
-              We leverage the latest and most reliable technologies to build robust mobile solutions.
-            </p>
-          </div>
-          <div className="web-dev-tech-scroll-wrapper">
-            <div className="web-dev-tech-grid">
-              {technologiesLoop.map((tech, index) => (
-                <div key={index} className="web-dev-tech-item">
-                  <img
-                    src={tech.icon}
-                    alt={tech.name}
-                    className="web-dev-tech-icon"
-                    onError={(e) => {
-                      e.target.style.display = 'none';
-                    }}
-                  />
-                  <span className="web-dev-tech-name">{tech.name}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Projects Section */}
-      <section className="web-dev-projects">
-        <div className="container">
-          <div className="web-dev-section-header">
-            <div className="web-dev-badge">
-              <span className="web-dev-badge-icon">◆</span>
-              <span>Our Work</span>
-            </div>
-            <h2 className="web-dev-section-title">Featured Projects</h2>
-            <p className="web-dev-section-description">
-              Explore some of our successful mobile app projects that have transformed businesses.
-            </p>
-          </div>
-          <div className="web-dev-projects-grid">
-            {projects.map((project, index) => (
-              <div key={index} className="web-dev-project-card" tabIndex={0}>
-                <div className="web-dev-project-card-image-wrap">
-                  <img
-                    src={project.image}
-                    alt={project.name}
-                    className="web-dev-project-card-image"
-                    loading="lazy"
-                  />
-                  <div className="web-dev-project-card-overlay">
-                    <p className="web-dev-project-card-description">{project.description}</p>
-                    <div className="web-dev-project-tech-tags">
-                      {project.tags.map((tag, tagIndex) => (
-                        <span key={tagIndex} className="web-dev-project-tech-tag">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    {project.link && (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="web-dev-project-card-link"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        View Project <i className="fas fa-arrow-up-right-from-square"></i>
-                      </a>
-                    )}
-                  </div>
-                </div>
-                <h3 className="web-dev-project-card-name">{project.name}</h3>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <CTASection variant="service" />
-    </div>
-  );
+  ],
+  fallbackProjects: [
+    {
+      name: 'Mobile Banking App',
+      description: 'Secure mobile banking application with biometric authentication and real-time transaction processing.',
+      tags: ['React Native', 'Node.js', 'MongoDB', 'Firebase'],
+      image: '/services/projects/photo-1512941937669-90a1b58e7e9c.webp'
+    },
+    {
+      name: 'Fitness Tracking App',
+      description: 'Comprehensive fitness app with workout tracking, social features, and progress analytics.',
+      tags: ['Flutter', 'Dart', 'Firebase', 'GraphQL'],
+      image: '/services/projects/photo-1571019613454-1cb2f99b2d8b.webp'
+    },
+    {
+      name: 'Food Delivery Platform',
+      description: 'Multi-vendor food delivery app with real-time tracking, payment integration, and order management.',
+      tags: ['React Native', 'Express', 'PostgreSQL', 'Stripe'],
+      image: '/services/projects/photo-1565299624946-b28f40a0ae38.webp'
+    },
+    {
+      name: 'Social Media App',
+      description: 'Engaging social platform with live streaming, stories, and community features.',
+      tags: ['Flutter', 'Node.js', 'Socket.io', 'AWS'],
+      image: '/services/projects/photo-1611162617474-5b21e879e113.webp'
+    },
+    {
+      name: 'E-Learning Mobile App',
+      description: 'Interactive learning platform with video courses, quizzes, and progress tracking.',
+      tags: ['React Native', 'Python', 'Django', 'Redis'],
+      image: '/services/projects/photo-1522202176988-66273c2fd55f.webp'
+    },
+    {
+      name: 'Healthcare App',
+      description: 'Telemedicine app with video consultations, prescription management, and health records.',
+      tags: ['Flutter', 'Node.js', 'MongoDB', 'Twilio'],
+      image: '/Image/healthcare.png'
+    }
+  ],
 };
 
-export default AppDevelopment;
-
+export default function AppDevelopment() {
+  return <ServiceDetail service={service} />;
+}

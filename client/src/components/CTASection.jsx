@@ -84,8 +84,8 @@ const CTASection = ({ variant }) => {
           </div>
         </div>
         {service && (
-          <figure className="service-cta-photo">
-            <img src="/home/discovery.webp" alt="Team members planning a project together" width="1200" height="800" loading="lazy" />
+          <figure className="service-cta-photo" data-visual>
+            <img src="/services/consultation.webp" alt="People reviewing work together on laptops" width="1200" height="800" loading="lazy" />
           </figure>
         )}
       </div>

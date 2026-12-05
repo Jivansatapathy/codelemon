@@ -118,7 +118,7 @@ const Footer = ({ showPhotoCredit = false }) => {
         </div>
 
         {showPhotoCredit && (
-          <p className="home-photo-credit">Homepage photography via <a href="https://unsplash.com/">Unsplash</a>.</p>
+          <p className="home-photo-credit">Photography via <a href="https://unsplash.com/">Unsplash</a>.</p>
         )}
         <div className="Footer__bottom">
           <div className="Footer__bottom-content">
