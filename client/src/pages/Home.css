@@ -651,3 +651,9 @@ body:has(.Home) { padding-top: 0; }
 .home-blog-list > li { filter: drop-shadow(0 0 0 transparent); transition: filter 250ms var(--ease); }
 .home-blog-list > li:hover { filter: drop-shadow(0 12px 18px rgba(19, 44, 57, .16)); }
 .home-blog-item:hover { box-shadow: none; }
+
+/* AI section headline keeps its original, larger size (exempt from the shared heading scale) */
+.Home .home-ai h2.mo-wh__text { font-size: clamp(2.65rem, 5.7vw, 6.1rem); }
+@media (max-width: 767px) {
+  .Home .home-ai h2.mo-wh__text { font-size: clamp(2.45rem, 10.4vw, 3.2rem); }
+}
