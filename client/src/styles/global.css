@@ -195,3 +195,5 @@ img {
 .careers-hero :is([class*="badge"], [class*="actions"], [class*="cta"]), .industries-hero :is([class*="badge"], [class*="actions"]),
 .projects-hero :is([class*="badge"], [class*="actions"]), .cs-hero :is([class*="eyebrow"], [class*="actions"]),
 .solutions-hero :is([class*="badge"], [class*="actions"]) { justify-content: center; margin-left: auto; margin-right: auto; }
+:is(.about-hero, .contact-hero, .blog-hero, .careers-hero, .industries-hero, .investors-hero, .projects-hero, .cs-hero, .solutions-hero, .legal-hero, .Products__header)
+  :is([class*="cta"], [class*="actions"], [class*="buttons"], [class*="stats"], [class*="badge"], [class*="eyebrow"]) { justify-content: center; }
