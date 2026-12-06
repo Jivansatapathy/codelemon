@@ -379,7 +379,7 @@ body:has(.service-detail) { padding-top: 0; }
 
 .service-detail .cta-section--service .cta-title-accent {
   margin-top: 12px;
-  font-size: clamp(1.13rem, 2.55vw, 2rem);
+  font-size: var(--fs-sub);
   letter-spacing: -.027em;
 }
 
