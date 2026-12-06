@@ -149,7 +149,7 @@ const Contact = () => {
                     <i className="fas fa-map-marker-alt"></i>
                   </div>
                   <div className="contact-info-content">
-                    <h3 className="contact-info-item-title">US Office</h3>
+                    <h3 className="contact-info-item-title">USA Office</h3>
                     <p className="contact-info-item-text">Code Lemon Technologies</p>
                     <p className="contact-info-item-text">224 W 35th St Ste 500 #2368</p>
                     <p className="contact-info-item-text">New York, NY 10001</p>
