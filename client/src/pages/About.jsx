@@ -496,7 +496,7 @@ const About = () => {
       </section>
 
       {/* CTA Section */}
-      <CTASection />
+      <CTASection variant="service" />
     </div>
   );
 };

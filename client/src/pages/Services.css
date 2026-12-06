@@ -1,16 +1,9 @@
-/* Services page styles */
 .Services {
-  padding: var(--spacing-2xl) 0;
-  min-height: 60vh;
+  --pg-paper: #f5f5ed; --pg-white: #fffefa; --pg-ink: #132c39; --pg-muted: #374b50;
+  --pg-line: #b8c9c2; --pg-accent: #e7f476; --pg-tone: #e1ebe3; --pg-ease: cubic-bezier(.22, 1, .36, 1);
+  font-family: 'Hanken Grotesk', system-ui, sans-serif; color: var(--pg-ink); background: var(--pg-paper);
+  min-height: 70vh; padding: clamp(120px, 14vw, 180px) 0 80px;
 }
-
-.Services__title {
-  text-align: center;
-  margin-bottom: var(--spacing-md);
-}
-
-.Services__subtitle {
-  text-align: center;
-  color: var(--neutral-700);
-}
-
+.Services > .container { width: min(1280px, 100% - 2 * clamp(20px, 6.2vw, 88px)); max-width: none; margin: 0 auto; padding: 0; }
+.Services__title { margin: 0; font-size: clamp(2.75rem, 8vw, 6rem); font-weight: 650; line-height: 1; letter-spacing: -.055em; }
+.Services__subtitle { margin: 20px 0 0; font-size: 1.25rem; color: var(--pg-muted); }

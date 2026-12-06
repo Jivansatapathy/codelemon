@@ -4,7 +4,6 @@
    data if Firestore is empty/unreachable. */
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import DotGrid from '../components/DotGrid';
 import CTASection from '../components/CTASection';
 import { getAllProjects } from '../firebase/projectsService';
 import { servicesList } from '../data/servicesList';
@@ -106,17 +105,6 @@ const Projects = () => {
     <div className="projects-page">
       {/* Hero Section */}
       <section className="projects-hero">
-        <DotGrid
-          dotSize={4}
-          gap={25}
-          baseColor="#E5E5E5"
-          activeColor="#A0A0A0"
-          proximity={120}
-          shockRadius={250}
-          shockStrength={5}
-          resistance={750}
-          returnDuration={1.5}
-        />
         <div className="container">
           <div className="projects-hero-content">
             <div className="projects-badge">
@@ -228,7 +216,7 @@ const Projects = () => {
       </section>
 
       {/* CTA Section - Full Width */}
-      <CTASection />
+      <CTASection variant="service" />
     </div>
   );
 };

@@ -6,8 +6,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   SapCapabilityArchitecture,
   SapGlobalNetwork,
-  SapHeroBackdrop,
-  SapHeroVisualStage,
   SapOperationsConsole,
 } from '../components/SapMotionGraphics';
 import {
@@ -67,24 +65,11 @@ export default function SapConsulting() {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isMobile = window.matchMedia('(max-width: 767px)').matches;
 
-    const handlePointerMove = (event) => {
-      if (reducedMotion || isMobile) return;
-      const hero = root.querySelector('.sap-hero');
-      if (!hero) return;
-      const rect = hero.getBoundingClientRect();
-      if (event.clientY > rect.bottom) return;
-      hero.style.setProperty('--sap-spot-x', `${event.clientX - rect.left}px`);
-      hero.style.setProperty('--sap-spot-y', `${event.clientY - rect.top}px`);
-      hero.setAttribute('data-spotlight', 'true');
-    };
-
-    root.addEventListener('pointermove', handlePointerMove, { passive: true });
-
     if (reducedMotion) {
       if (progressFillRef.current) {
         progressFillRef.current.style.transform = 'scaleY(1)';
       }
-      return () => root.removeEventListener('pointermove', handlePointerMove);
+      return undefined;
     }
 
     const ctx = gsap.context(() => {
@@ -97,31 +82,6 @@ export default function SapConsulting() {
         ease: 'power3.out',
         clearProps: 'transform,opacity',
       });
-
-      gsap.from('.sap-hero-stage-card', {
-        y: isMobile ? 16 : 28,
-        scale: 0.98,
-        opacity: 0,
-        duration: 0.85,
-        delay: 0.16,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      });
-
-      // Subtle desktop parallax on the hero visual stage
-      if (!isMobile) {
-        gsap.to('.sap-hero-figure img', {
-          yPercent: 6,
-          scale: 1.04,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.sap-hero',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
-      }
 
       // Section-level staggered reveals — never hide content at opacity: 0 before entry
       gsap.utils.toArray('.sap-reveal-group').forEach((group) => {
@@ -192,7 +152,6 @@ export default function SapConsulting() {
     }, root);
 
     return () => {
-      root.removeEventListener('pointermove', handlePointerMove);
       ctx.revert();
     };
   }, []);
@@ -205,7 +164,6 @@ export default function SapConsulting() {
     <div className="sap-page" ref={pageRef}>
       {/* HERO SECTION */}
       <section className="sap-hero" aria-labelledby="sap-hero-title">
-        <SapHeroBackdrop />
         <div className="service-wrap sap-hero-grid">
           <div className="sap-hero-copy">
             <nav className="service-breadcrumb sap-hero-stagger" aria-label="Breadcrumb">
@@ -214,8 +172,9 @@ export default function SapConsulting() {
               <span aria-current="page">SAP Consulting &amp; Training</span>
             </nav>
 
+            <p className="sap-hero-kicker sap-hero-stagger">{sapHeroContent.kicker}</p>
             <h1 id="sap-hero-title" className="sap-hero-stagger">
-              {sapHeroContent.title}
+              SAP Consulting &amp; <span className="sap-hero-accent">Corporate Training</span>
             </h1>
             <p className="sap-hero-subtitle sap-hero-stagger">{sapHeroContent.subtitle}</p>
 
@@ -237,10 +196,17 @@ export default function SapConsulting() {
             </div>
           </div>
 
-          <div className="sap-hero-visual-col">
-            <SapHeroVisualStage image={sapImages.heroEnterprise} />
-
-            <dl className="sap-hero-metrics sap-hero-stagger">
+          <div className="sap-hero-visual-col sap-hero-stagger">
+            <figure className="sap-hero-photo">
+              <img
+                src={sapImages.heroEnterprise.src}
+                alt={sapImages.heroEnterprise.alt}
+                width={sapImages.heroEnterprise.width}
+                height={sapImages.heroEnterprise.height}
+                fetchPriority="high"
+              />
+            </figure>
+            <dl className="sap-hero-metrics">
               {sapHeroContent.highlights.map(({ label, value }) => (
                 <div key={label}>
                   <dt>{label}</dt>

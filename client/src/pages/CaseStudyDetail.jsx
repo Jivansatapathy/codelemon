@@ -1,7 +1,6 @@
-/* Case Study Detail Page - Comprehensive documentation of a single case study */
+/* Case Study Detail Page - Editorial write-up of a single case study */
 import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import DotGrid from '../components/DotGrid';
 import CTASection from '../components/CTASection';
 import './CaseStudyDetail.css';
 
@@ -408,185 +407,156 @@ const CaseStudyDetail = () => {
   };
 
   const study = caseStudies[id];
+  const ids = Object.keys(caseStudies).map(Number);
+  const next = study ? caseStudies[ids[(ids.indexOf(study.id) + 1) % ids.length]] : null;
+  const label = (key) => key.replace(/([A-Z])/g, ' $1').toLowerCase();
+
+  useEffect(() => { window.scrollTo(0, 0); }, [id]);
 
   if (!study) {
     return (
-      <div className="case-study-detail">
-        <div className="container">
-          <h1>Case Study Not Found</h1>
-          <Link to="/case-studies">Back to Case Studies</Link>
-        </div>
+      <div className="csd-page">
+        <section className="csd-hero">
+          <div className="csd-wrap">
+            <h1 className="csd-title">Case study not found</h1>
+            <Link to="/case-studies" className="csd-back">← Back to case studies</Link>
+          </div>
+        </section>
       </div>
     );
   }
 
+  const metrics = Object.entries(study.results.metrics).slice(0, 3);
+
   return (
-    <div className="case-study-detail">
-      {/* Hero Section */}
-      <section className="case-study-hero">
-        <DotGrid
-          dotSize={4}
-          gap={25}
-          baseColor="#E5E5E5"
-          activeColor="#A0A0A0"
-          proximity={120}
-          shockRadius={250}
-          shockStrength={5}
-          resistance={750}
-          returnDuration={1.5}
-        />
-        <div className="container">
-          <div className="case-study-hero-content">
-            <Link to="/case-studies" className="case-study-back-link">
-              <i className="fas fa-arrow-left"></i> Back to Case Studies
-            </Link>
-            <div className="case-study-badge">
-              <span className="case-study-badge-icon">◆</span>
-              <span>{study.category}</span>
-            </div>
-            <h1 className="case-study-hero-title">{study.title}</h1>
-            <p className="case-study-hero-client">{study.client}</p>
-            <p className="case-study-hero-industry">{study.industry}</p>
-            <div className="case-study-hero-image">
-              <img src={study.image} alt={study.title} />
-            </div>
-          </div>
+    <div className="csd-page">
+      <section className="csd-hero">
+        <div className="csd-wrap">
+          <Link to="/case-studies" className="csd-back">← All case studies</Link>
+          <p className="csd-eyebrow">{study.category}</p>
+          <h1 className="csd-title">{study.title}</h1>
+          <p className="csd-lead">{study.client} · {study.industry}</p>
         </div>
       </section>
 
-      {/* Overview Section */}
-      <section className="case-study-overview">
-        <div className="container">
-          <div className="case-study-overview-grid">
-            <div className="case-study-overview-item">
-              <div className="case-study-overview-label">Duration</div>
-              <div className="case-study-overview-value">{study.duration}</div>
-            </div>
-            <div className="case-study-overview-item">
-              <div className="case-study-overview-label">Team Size</div>
-              <div className="case-study-overview-value">{study.team}</div>
-            </div>
-            <div className="case-study-overview-item">
-              <div className="case-study-overview-label">Industry</div>
-              <div className="case-study-overview-value">{study.industry}</div>
-            </div>
-            <div className="case-study-overview-item">
-              <div className="case-study-overview-label">Technologies</div>
-              <div className="case-study-overview-value">{study.technologies.length} Technologies</div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <div className="csd-wrap">
+        <figure className="csd-cover">
+          <img src={study.image} alt={study.title} />
+        </figure>
+        <dl className="csd-facts">
+          <div><dt>Client</dt><dd>{study.client}</dd></div>
+          <div><dt>Industry</dt><dd>{study.industry}</dd></div>
+          <div><dt>Duration</dt><dd>{study.duration}</dd></div>
+          <div><dt>Team</dt><dd>{study.team}</dd></div>
+        </dl>
+      </div>
 
-      {/* Challenge Section */}
-      <section className="case-study-section case-study-challenge">
-        <div className="container">
-          <h2 className="case-study-section-title">{study.challenge.title}</h2>
-          <p className="case-study-section-description">{study.challenge.description}</p>
-          <ul className="case-study-points">
-            {study.challenge.points.map((point, index) => (
-              <li key={index}>{point}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Solution Section */}
-      <section className="case-study-section case-study-solution">
-        <div className="container">
-          <h2 className="case-study-section-title">{study.solution.title}</h2>
-          <p className="case-study-section-description">{study.solution.description}</p>
-          <div className="case-study-features">
-            <h3 className="case-study-features-title">Key Features</h3>
-            <div className="case-study-features-grid">
-              {study.solution.features.map((feature, index) => (
-                <div key={index} className="case-study-feature-item">
-                  <i className="fas fa-check-circle"></i>
-                  <span>{feature}</span>
-                </div>
-              ))}
-            </div>
+      <section className="csd-section">
+        <div className="csd-wrap csd-split">
+          <div>
+            <p className="csd-kicker">01 — Challenge</p>
+            <h2>{study.challenge.title}</h2>
           </div>
-          <div className="case-study-process">
-            <h3 className="case-study-process-title">Our Process</h3>
-            <div className="case-study-process-timeline">
-              {study.solution.process.map((step, index) => (
-                <div key={index} className="case-study-process-step">
-                  <div className="case-study-process-number">{index + 1}</div>
-                  <div className="case-study-process-content">
-                    <h4 className="case-study-process-phase">{step.phase}</h4>
-                    <p className="case-study-process-description">{step.description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Results Section */}
-      <section className="case-study-section case-study-results">
-        <div className="container">
-          <h2 className="case-study-section-title">{study.results.title}</h2>
-          <p className="case-study-section-description">{study.results.description}</p>
-          <div className="case-study-metrics">
-            {Object.entries(study.results.metrics).map(([key, metric], index) => (
-              <div key={index} className="case-study-metric-card">
-                <div className="case-study-metric-value">{metric.value}</div>
-                <div className="case-study-metric-label">{key}</div>
-                <div className="case-study-metric-description">{metric.description}</div>
-              </div>
-            ))}
-          </div>
-          <div className="case-study-impact">
-            <h3 className="case-study-impact-title">Key Impact</h3>
-            <ul className="case-study-impact-list">
-              {study.results.impact.map((impact, index) => (
-                <li key={index}>
-                  <i className="fas fa-check"></i>
-                  {impact}
-                </li>
-              ))}
+          <div>
+            <p className="csd-body">{study.challenge.description}</p>
+            <ul className="csd-list">
+              {study.challenge.points.map((point) => <li key={point}>{point}</li>)}
             </ul>
           </div>
         </div>
       </section>
 
-      {/* Technologies Section */}
-      <section className="case-study-section case-study-technologies">
-        <div className="container">
-          <h2 className="case-study-section-title">Technologies Used</h2>
-          <div className="case-study-tech-grid">
-            {study.technologies.map((tech, index) => (
-              <div key={index} className="case-study-tech-item">
-                {tech}
-              </div>
+      <section className="csd-section csd-section--tone">
+        <div className="csd-wrap csd-split">
+          <div>
+            <p className="csd-kicker">02 — Solution</p>
+            <h2>{study.solution.title}</h2>
+          </div>
+          <div>
+            <p className="csd-body">{study.solution.description}</p>
+            <ul className="csd-features">
+              {study.solution.features.map((feature) => <li key={feature}>{feature}</li>)}
+            </ul>
+          </div>
+        </div>
+        <div className="csd-wrap">
+          <h3 className="csd-subhead">How we worked</h3>
+          <ol className="csd-steps">
+            {study.solution.process.map((step, index) => (
+              <li key={step.phase}>
+                <span className="csd-step-num">{String(index + 1).padStart(2, '0')}</span>
+                <h4>{step.phase}</h4>
+                <p>{step.description}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* Testimonial Section */}
-      <section className="case-study-section case-study-testimonial">
-        <div className="container">
-          <div className="case-study-testimonial-card">
-            <div className="case-study-testimonial-quote">
-              <i className="fas fa-quote-left"></i>
-              <p>{study.testimonial.quote}</p>
-            </div>
-            <div className="case-study-testimonial-author">
-              <div className="case-study-testimonial-name">{study.testimonial.author}</div>
-              <div className="case-study-testimonial-role">{study.testimonial.role}</div>
-            </div>
-          </div>
+      <section className="csd-section csd-results">
+        <div className="csd-wrap">
+          <p className="csd-kicker">03 — Results</p>
+          <h2>{study.results.title}</h2>
+          <p className="csd-body csd-body--wide">{study.results.description}</p>
+          <ul className="csd-metrics">
+            {metrics.map(([key, metric]) => (
+              <li key={key}>
+                <strong>{metric.value}</strong>
+                <span className="csd-metric-label">{label(key)}</span>
+                <span className="csd-metric-desc">{metric.description}</span>
+              </li>
+            ))}
+          </ul>
+          <ul className="csd-impact">
+            {study.results.impact.slice(0, 4).map((item) => <li key={item}>{item}</li>)}
+          </ul>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <CTASection />
+      <section className="csd-section csd-stack">
+        <div className="csd-wrap">
+          <div className="csd-stack-head">
+            <div>
+              <p className="csd-kicker">04 — Stack</p>
+              <h2>Built with</h2>
+            </div>
+            <p className="csd-stack-count">{study.technologies.length} technologies</p>
+          </div>
+          <ul className="csd-stack-grid">
+            {study.technologies.map((tech, index) => (
+              <li key={tech}>
+                <span className="csd-stack-num">{String(index + 1).padStart(2, '0')}</span>
+                <span className="csd-stack-name">{tech}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="csd-section csd-quote-section">
+        <div className="csd-wrap">
+          <blockquote className="csd-quote">
+            <p>“{study.testimonial.quote}”</p>
+            <footer><strong>{study.testimonial.author}</strong><span>{study.testimonial.role}</span></footer>
+          </blockquote>
+        </div>
+      </section>
+
+      {next && next.id !== study.id && (
+        <section className="csd-next">
+          <div className="csd-wrap">
+            <Link to={`/case-study/${next.id}`} className="csd-next-link">
+              <span className="csd-kicker">Next case study</span>
+              <span className="csd-next-title">{next.title} <span aria-hidden="true">→</span></span>
+              <span className="csd-next-meta">{next.client} · {next.category}</span>
+            </Link>
+          </div>
+        </section>
+      )}
+
+      <CTASection variant="service" />
     </div>
   );
 };
 
 export default CaseStudyDetail;
-

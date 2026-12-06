@@ -2,7 +2,6 @@
    with an auto-generated Table of Contents sidebar built from the article's headings. */
 import React, { useEffect, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import DotGrid from '../components/DotGrid';
 import CTASection from '../components/CTASection';
 import BlogContentBlocks from '../components/BlogContentBlocks';
 import { getPostById, getPublishedPosts } from '../firebase/blogService';
@@ -157,17 +156,6 @@ const BlogDetail = () => {
     <div className="blog-detail">
       {/* Hero Section */}
       <section className="blog-detail-hero">
-        <DotGrid
-          dotSize={4}
-          gap={25}
-          baseColor="#E5E5E5"
-          activeColor="#A0A0A0"
-          proximity={120}
-          shockRadius={250}
-          shockStrength={5}
-          resistance={750}
-          returnDuration={1.5}
-        />
         <div className="container">
           <div className="blog-detail-hero-content">
             <Link to="/blog" className="blog-detail-back-link">
@@ -297,7 +285,7 @@ const BlogDetail = () => {
         </section>
       )}
 
-      <CTASection />
+      <CTASection variant="service" />
     </div>
   );
 };

@@ -1,12 +1,13 @@
-/* Case Studies Page - Showcase of detailed client success stories */
-import React, { useState, useEffect, useRef } from 'react';
+/* Case Studies Page - Editorial showcase of client success stories */
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import DotGrid from '../components/DotGrid';
+import CTASection from '../components/CTASection';
 import './CaseStudies.css';
 
 const CaseStudies = () => {
   const [statsAnimated, setStatsAnimated] = useState(false);
   const [counters, setCounters] = useState({});
+  const [filter, setFilter] = useState('All');
   const statsRef = useRef(null);
 
   const caseStudies = [
@@ -108,156 +109,135 @@ const CaseStudies = () => {
   ];
 
   const stats = [
-    { number: 150, suffix: '+', label: 'Case Studies', icon: 'fas fa-folder-open' },
-    { number: 98, suffix: '%', label: 'Success Rate', icon: 'fas fa-chart-line' },
-    { number: 500, suffix: '+', label: 'Happy Clients', icon: 'fas fa-smile' },
-    { number: 50, suffix: '+', label: 'Industries Served', icon: 'fas fa-industry' }
+    { number: 150, suffix: '+', label: 'Case studies' },
+    { number: 98, suffix: '%', label: 'Success rate' },
+    { number: 500, suffix: '+', label: 'Happy clients' },
+    { number: 50, suffix: '+', label: 'Industries served' }
   ];
 
+  const categories = useMemo(() => ['All', ...new Set(caseStudies.map((s) => s.category))], []);
+  const visible = filter === 'All' ? caseStudies : caseStudies.filter((s) => s.category === filter);
+  const [lead, ...rest] = visible;
+
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !statsAnimated) {
-            setStatsAnimated(true);
-            
-            // Animate counters
-            const statsData = [
-              { number: 150 },
-              { number: 98 },
-              { number: 500 },
-              { number: 50 }
-            ];
-            
-            statsData.forEach((stat, index) => {
-              const duration = 2000;
-              const steps = 60;
-              const increment = stat.number / steps;
-              let current = 0;
-              
-              const timer = setInterval(() => {
-                current += increment;
-                if (current >= stat.number) {
-                  setCounters(prev => ({ ...prev, [index]: stat.number }));
-                  clearInterval(timer);
-                } else {
-                  setCounters(prev => ({ ...prev, [index]: Math.floor(current) }));
-                }
-              }, duration / steps);
-            });
+    const node = statsRef.current;
+    if (!node) return undefined;
+    let timers = [];
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      setStatsAnimated(true);
+      stats.forEach((stat, index) => {
+        const steps = 60;
+        let current = 0;
+        const timer = setInterval(() => {
+          current += stat.number / steps;
+          if (current >= stat.number) {
+            setCounters((prev) => ({ ...prev, [index]: stat.number }));
+            clearInterval(timer);
+          } else {
+            setCounters((prev) => ({ ...prev, [index]: Math.floor(current) }));
           }
-        });
-      },
-      { threshold: 0.3 }
-    );
+        }, 2000 / steps);
+        timers.push(timer);
+      });
+    }, { threshold: 0.3 });
+    observer.observe(node);
+    return () => { observer.disconnect(); timers.forEach(clearInterval); };
+  }, []);
 
-    if (statsRef.current) {
-      observer.observe(statsRef.current);
-    }
-
-    return () => {
-      if (statsRef.current) {
-        observer.unobserve(statsRef.current);
-      }
-    };
-  }, [statsAnimated]);
+  const resultsOf = (study, count) => Object.entries(study.results).slice(0, count);
 
   return (
-    <div className="case-studies-page">
-      {/* Hero Section */}
-      <section className="case-studies-hero">
-        <DotGrid
-          dotSize={4}
-          gap={25}
-          baseColor="#E5E5E5"
-          activeColor="#A0A0A0"
-          proximity={120}
-          shockRadius={250}
-          shockStrength={5}
-          resistance={750}
-          returnDuration={1.5}
-        />
-        <div className="container">
-          <div className="case-studies-hero-content">
-            <div className="case-studies-badge">
-              <span className="case-studies-badge-icon">◆</span>
-              <span>Success Stories</span>
-            </div>
-            <h1 className="case-studies-hero-title">
-              Real Results From
-              <span className="case-studies-hero-title-accent"> Real Clients</span>
-            </h1>
-            <p className="case-studies-hero-description">
-              Discover how we've helped businesses across industries achieve remarkable growth, 
-              improve efficiency, and exceed their goals through innovative technology solutions.
-            </p>
-          </div>
+    <div className="cs-page">
+      <section className="cs-hero">
+        <div className="cs-wrap">
+          <p className="cs-eyebrow">Case studies</p>
+          <h1 className="cs-title">Real results from <em>real clients.</em></h1>
+          <p className="cs-lead">
+            How we helped businesses across industries grow faster, work smarter and
+            exceed their goals with the right technology.
+          </p>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="case-studies-stats" ref={statsRef}>
-        <div className="container">
-          <div className="case-studies-stats-grid">
+      <section className="cs-stats" ref={statsRef} aria-label="Highlights">
+        <div className="cs-wrap">
+          <dl className="cs-stats-grid">
             {stats.map((stat, index) => (
-              <div key={index} className="case-studies-stat-card">
-                <div className="case-studies-stat-icon">
-                  <i className={stat.icon}></i>
-                </div>
-                <div className="case-studies-stat-content">
-                  <div className={`case-studies-stat-number ${statsAnimated ? 'animate' : ''}`}>
-                    {counters[index] !== undefined ? counters[index] : 0}{stat.suffix}
-                  </div>
-                  <div className="case-studies-stat-label">{stat.label}</div>
-                </div>
+              <div key={stat.label} className="cs-stat">
+                <dt>{stat.label}</dt>
+                <dd>{statsAnimated ? (counters[index] ?? 0) : 0}{stat.suffix}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-      {/* Case Studies Grid */}
-      <section className="case-studies-main">
-        <div className="container">
-          <div className="case-studies-grid">
-            {caseStudies.map((study) => (
-              <Link 
-                key={study.id} 
-                to={`/case-study/${study.id}`}
-                className="case-study-card"
+      <section className="cs-main">
+        <div className="cs-wrap">
+          <div className="cs-filters" role="group" aria-label="Filter by service">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className={`cs-chip${filter === cat ? ' is-active' : ''}`}
+                aria-pressed={filter === cat}
+                onClick={() => setFilter(cat)}
               >
-                <div className="case-study-image-wrapper">
-                  <img 
-                    src={study.image} 
-                    alt={study.title}
-                    className="case-study-image"
-                  />
-                  <div className="case-study-overlay">
-                    <div className="case-study-category">{study.category}</div>
-                  </div>
-                </div>
-                <div className="case-study-content">
-                  <div className="case-study-client">{study.client}</div>
-                  <h3 className="case-study-title">{study.title}</h3>
-                  <p className="case-study-industry">{study.industry}</p>
-                  <p className="case-study-challenge">{study.challenge}</p>
-                  <div className="case-study-results-preview">
-                    {Object.entries(study.results).slice(0, 2).map(([key, value], index) => (
-                      <div key={index} className="case-study-result-preview">
-                        <div className="case-study-result-value">{value}</div>
-                        <div className="case-study-result-label">{key}</div>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="case-study-link">
-                    Read Full Case Study <i className="fas fa-arrow-right"></i>
-                  </div>
-                </div>
-              </Link>
+                {cat}
+              </button>
             ))}
           </div>
+
+          {lead && (
+            <Link to={`/case-study/${lead.id}`} className="cs-feature">
+              <div className="cs-feature-media">
+                <img src={lead.image} alt={lead.title} loading="eager" />
+              </div>
+              <div className="cs-feature-body">
+                <p className="cs-meta">{lead.category} · {lead.industry}</p>
+                <h2>{lead.title}</h2>
+                <p className="cs-client">{lead.client}</p>
+                <p className="cs-text">{lead.challenge}</p>
+                <ul className="cs-results">
+                  {resultsOf(lead, 4).map(([key, value]) => (
+                    <li key={key}><strong>{value}</strong><span>{key}</span></li>
+                  ))}
+                </ul>
+                <span className="cs-more">Read case study <span aria-hidden="true">→</span></span>
+              </div>
+            </Link>
+          )}
+
+          {rest.length > 0 && (
+            <div className="cs-grid">
+              {rest.map((study) => (
+                <Link key={study.id} to={`/case-study/${study.id}`} className="cs-card">
+                  <div className="cs-card-media">
+                    <img src={study.image} alt={study.title} loading="lazy" />
+                  </div>
+                  <div className="cs-card-body">
+                    <p className="cs-meta">{study.category}</p>
+                    <h3>{study.title}</h3>
+                    <p className="cs-client">{study.client} · {study.industry}</p>
+                    <ul className="cs-results cs-results--small">
+                      {resultsOf(study, 2).map(([key, value]) => (
+                        <li key={key}><strong>{value}</strong><span>{key}</span></li>
+                      ))}
+                    </ul>
+                    <span className="cs-more">Read case study <span aria-hidden="true">→</span></span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
+
+          {visible.length === 0 && <p className="cs-empty">No case studies in this category yet.</p>}
         </div>
       </section>
+
+      <CTASection variant="service" />
     </div>
   );
 };

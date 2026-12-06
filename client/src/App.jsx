@@ -55,15 +55,14 @@ function PublicLayout({ children }) {
   const { pathname } = useLocation();
   const servicePath = pathname.replace(/\/+$/, '').toLowerCase();
   const service = servicesList.find(({ slug }) => `/${slug}` === servicePath);
-  const isSapPage = servicePath === '/sap-consulting';
-  const pageClass = pathname === '/' ? 'Home' : (service || isSapPage) ? 'service-detail' : undefined;
+  const pageClass = pathname === '/' ? 'Home' : 'service-detail';
 
   return (
     <div className="App">
       <a className="public-skip-link" href="#public-main">Skip to content</a>
       <Header />
       <main id="public-main" tabIndex={-1} className={pageClass} data-service={service?.slug}>{children}</main>
-      <Footer showPhotoCredit={pathname === '/' || Boolean(service)} />
+      <Footer />
       <WhatsAppButton />
     </div>
   );

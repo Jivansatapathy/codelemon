@@ -588,8 +588,6 @@ body:has(.Home) { padding-top: 0; }
 .App:has(.Home) .contact-icon:hover { color: #10252f; background: #f5f9b5; }
 .App:has(.Home) .Footer { background: #10252f; }
 .App:has(.Home) .Footer > .container { width: min(100% - 2 * var(--home-edge), 1264px); max-width: none; padding-inline: 0; }
-.home-photo-credit { font-size: .78rem; margin-bottom: 12px; color: #cedad9; }
-.home-photo-credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 @media (min-width: 1024px) and (max-width: 1320px) {
   .App:has(.Home) .nav-container { gap: 12px; }

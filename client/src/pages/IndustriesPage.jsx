@@ -1,7 +1,6 @@
 /* Industries Page - recovered from the live site, one chapter per industry with challenges/solutions */
 import React from 'react';
 import { Link } from 'react-router-dom';
-import DotGrid from '../components/DotGrid';
 import CTASection from '../components/CTASection';
 import { industries } from '../data/industriesData';
 import './Industries.css';
@@ -34,17 +33,6 @@ const IndustriesPage = () => {
     <div className="industries-page">
       {/* Hero Section */}
       <section className="industries-hero">
-        <DotGrid
-          dotSize={4}
-          gap={25}
-          baseColor="#E5E5E5"
-          activeColor="#A0A0A0"
-          proximity={120}
-          shockRadius={250}
-          shockStrength={5}
-          resistance={750}
-          returnDuration={1.5}
-        />
         <div className="container">
           <div className="industries-hero-content">
             <div className="industries-eyebrow">Our Expertise</div>
@@ -136,7 +124,7 @@ const IndustriesPage = () => {
         </section>
       ))}
 
-      <CTASection />
+      <CTASection variant="service" />
     </div>
   );
 };

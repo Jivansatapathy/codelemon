@@ -3,8 +3,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { submitContact } from '../utils/api';
 import { createInquiry } from '../firebase/inquiriesService';
 import { sendInquiryNotification } from '../utils/emailNotify';
-import DotGrid from '../components/DotGrid';
 import CTASection from '../components/CTASection';
+import { OpportunityGraphs, SolutionGraphs } from '../components/InvestorMotion';
 import './Investors.css';
 
 const Investors = () => {
@@ -169,10 +169,6 @@ const Investors = () => {
     <div className="investors-page">
       {/* Hero Section */}
       <section className="investors-hero">
-        <DotGrid
-          dotSize={4} gap={25} baseColor="#E5E5E5" activeColor="#A0A0A0"
-          proximity={120} shockRadius={250} shockStrength={5} resistance={750} returnDuration={1.5}
-        />
         <div className="container">
           <div className="investors-hero-content">
             <div 
@@ -287,38 +283,7 @@ const Investors = () => {
               A Massive Market Gap
               <span className="investors-opportunity-title-accent"> Waiting to Be Filled</span>
             </h2>
-            <div className="investors-opportunity-content">
-              <div className="investors-opportunity-text">
-                <p className="investors-opportunity-statement">
-                  Over <strong>$50B is lost annually</strong> due to inefficient digital transformation and outdated technology infrastructure. 
-                  Our platform streamlines business operations with AI-powered solutions, cutting operational costs by up to <strong>30%</strong> 
-                  and accelerating time-to-market by <strong>40%</strong>.
-                </p>
-                <div className="investors-opportunity-stats">
-                  <div className="investors-opportunity-stat">
-                    <div className="investors-opportunity-stat-number">$50B+</div>
-                    <div className="investors-opportunity-stat-label">Annual Market Loss</div>
-                  </div>
-                  <div className="investors-opportunity-stat">
-                    <div className="investors-opportunity-stat-number">30%</div>
-                    <div className="investors-opportunity-stat-label">Cost Reduction</div>
-                  </div>
-                  <div className="investors-opportunity-stat">
-                    <div className="investors-opportunity-stat-number">40%</div>
-                    <div className="investors-opportunity-stat-label">Faster Deployment</div>
-                  </div>
-                </div>
-              </div>
-              <div className="investors-opportunity-visual">
-                <div className="investors-opportunity-chart">
-                  <div className="chart-bar chart-bar-1" style={{ height: '100%' }}></div>
-                  <div className="chart-bar chart-bar-2" style={{ height: '75%' }}></div>
-                  <div className="chart-bar chart-bar-3" style={{ height: '50%' }}></div>
-                  <div className="chart-bar chart-bar-4" style={{ height: '30%' }}></div>
-                </div>
-                <p className="chart-label">Market Opportunity Growth</p>
-              </div>
-            </div>
+            <OpportunityGraphs />
           </div>
         </div>
       </section>
@@ -340,45 +305,7 @@ const Investors = () => {
             </h2>
           </div>
 
-          <div className="investors-solution-content">
-            <div 
-              className={`investors-solution-text ${visibleElements.solutionText ? 'fade-up-visible' : 'fade-up-hidden'}`}
-              data-animate-id="solutionText"
-            >
-              <p className="investors-solution-description">
-                Code Lemon Technologies delivers cutting-edge software solutions, AI-powered platforms, and digital transformation 
-                services that help businesses scale efficiently and stay competitive in today's fast-paced market.
-              </p>
-              <h3 className="investors-solution-subtitle">Key Differentiators</h3>
-              <ul className="investors-solution-features">
-                <li>
-                  <i className="fas fa-check-circle"></i>
-                  <span><strong>Proprietary AI Technology:</strong> Advanced machine learning algorithms that adapt and learn from business patterns</span>
-                </li>
-                <li>
-                  <i className="fas fa-check-circle"></i>
-                  <span><strong>Strategic Market Timing:</strong> Entering the market at the peak of digital transformation demand</span>
-                </li>
-                <li>
-                  <i className="fas fa-check-circle"></i>
-                  <span><strong>Proven Scalability:</strong> Architecture designed to handle enterprise-level growth</span>
-                </li>
-                <li>
-                  <i className="fas fa-check-circle"></i>
-                  <span><strong>Expert Team:</strong> 50+ professionals with deep industry expertise and track record</span>
-                </li>
-              </ul>
-            </div>
-            <div 
-              className={`investors-solution-visual ${visibleElements.solutionVisual ? 'fade-up-visible' : 'fade-up-hidden'}`}
-              data-animate-id="solutionVisual"
-            >
-              <div className="investors-solution-image">
-                <i className="fas fa-rocket"></i>
-                <div className="solution-glow"></div>
-              </div>
-            </div>
-          </div>
+          <SolutionGraphs />
         </div>
       </section>
 
@@ -979,7 +906,7 @@ const Investors = () => {
       </section>
 
       {/* CTA Section */}
-      <CTASection />
+      <CTASection variant="service" />
     </div>
   );
 };

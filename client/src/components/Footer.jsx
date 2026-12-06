@@ -3,7 +3,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import './Footer.css';
 
-const Footer = ({ showPhotoCredit = false }) => {
+const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const quickLinks = [
@@ -40,6 +40,11 @@ const Footer = ({ showPhotoCredit = false }) => {
   return (
     <footer className="Footer">
       <div className="container">
+        <div className="Footer__cta">
+          <h2 className="Footer__cta-title">Have a project in mind? <span>Let&apos;s talk.</span></h2>
+          <Link to="/contact" className="Footer__cta-button">Start a conversation <span aria-hidden="true">→</span></Link>
+        </div>
+
         <div className="Footer__top">
           <div className="Footer__brand">
             <Link to="/" className="Footer__logo">
@@ -118,9 +123,6 @@ const Footer = ({ showPhotoCredit = false }) => {
           </div>
         </div>
 
-        {showPhotoCredit && (
-          <p className="home-photo-credit">Photography via <a href="https://unsplash.com/">Unsplash</a>.</p>
-        )}
         <div className="Footer__bottom">
           <div className="Footer__bottom-content">
             <p className="Footer__copyright">

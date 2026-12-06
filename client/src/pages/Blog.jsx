@@ -1,7 +1,6 @@
 /* Blog Page - Featured blog and grid of other blog posts, sourced from Firestore (falls back to static seed data) */
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import DotGrid from '../components/DotGrid';
 import { getPublishedPosts } from '../firebase/blogService';
 import { featuredBlog as fallbackFeatured, otherBlogs as fallbackOthers } from '../data/blogPosts';
 import { stripHtml } from '../utils/blogBlocks';
@@ -58,17 +57,6 @@ const Blog = () => {
     <div className="blog-page">
       {/* Hero Section */}
       <section className="blog-hero">
-        <DotGrid
-          dotSize={4}
-          gap={25}
-          baseColor="#E5E5E5"
-          activeColor="#A0A0A0"
-          proximity={120}
-          shockRadius={250}
-          shockStrength={5}
-          resistance={750}
-          returnDuration={1.5}
-        />
         <div className="container">
           <div className="blog-hero-content">
             <div className="blog-badge">

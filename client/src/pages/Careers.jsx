@@ -1,6 +1,5 @@
 /* Careers page - open positions (from Firestore, falls back to static seed data), benefits, culture, application form */
 import React, { useEffect, useState } from 'react';
-import DotGrid from '../components/DotGrid';
 import { submitContact } from '../utils/api';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { getActiveJobs } from '../firebase/jobsService';
@@ -141,10 +140,6 @@ const Careers = () => {
     <div className="careers-page">
       {/* Hero Section */}
       <section className="careers-hero" ref={heroRef}>
-        <DotGrid
-          dotSize={4} gap={25} baseColor="#E5E5E5" activeColor="#A0A0A0"
-          proximity={120} shockRadius={250} shockStrength={5} resistance={750} returnDuration={1.5}
-        />
         <div className="container">
           <div className="careers-hero-content">
             <div className="careers-badge" data-reveal>

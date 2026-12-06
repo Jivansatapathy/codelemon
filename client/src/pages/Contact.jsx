@@ -4,7 +4,6 @@ import { useSearchParams } from 'react-router-dom';
 import { submitContact } from '../utils/api';
 import { createInquiry } from '../firebase/inquiriesService';
 import { sendInquiryNotification } from '../utils/emailNotify';
-import DotGrid from '../components/DotGrid';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import './Contact.css';
 
@@ -86,10 +85,6 @@ const Contact = () => {
     <div className="contact-page">
       {/* Hero Section */}
       <section className="contact-hero" ref={heroRef}>
-        <DotGrid
-          dotSize={4} gap={25} baseColor="#E5E5E5" activeColor="#A0A0A0"
-          proximity={120} shockRadius={250} shockStrength={5} resistance={750} returnDuration={1.5}
-        />
         <div className="container">
           <div className="contact-hero-content">
             <div className="contact-badge" data-reveal>

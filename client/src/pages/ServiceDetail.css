@@ -43,10 +43,6 @@ body:has(.service-detail) { padding-top: 0; }
 .App:has(.service-detail) .nav-container { max-width: 1440px; padding-inline: clamp(20px, 6.2vw, 88px); }
 .App:has(.service-detail) .contact-icon { background: #e7f476; color: #10252f; }
 .App:has(.service-detail) .contact-icon:hover { background: #f5f9b5; }
-.App:has(.service-detail) .Footer { background: #10252f; }
-.App:has(.service-detail) .Footer > .container { width: min(100% - 2 * clamp(20px, 6.2vw, 88px), 1264px); max-width: none; padding-inline: 0; }
-.App:has(.service-detail) .Footer__social-link { width: 44px; height: 44px; }
-.App:has(.service-detail) .Footer__legal a { display: inline-flex; align-items: center; min-height: 44px; }
 
 .service-detail :is(h1, h2, h3, a) { color: inherit; }
 .service-detail img { display: block; }
