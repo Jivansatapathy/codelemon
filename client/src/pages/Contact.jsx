@@ -257,7 +257,7 @@ const Contact = () => {
                   <div className="contact-form-group">
                     <label htmlFor="subject">
                       <i className="fas fa-tag"></i>
-                      Subject
+                      Subject *
                     </label>
                     <input
                       type="text"
@@ -266,6 +266,7 @@ const Contact = () => {
                       value={formData.subject}
                       onChange={handleChange}
                       placeholder="What is this regarding?"
+                      required
                     />
                   </div>
                 </div>
@@ -273,7 +274,7 @@ const Contact = () => {
                 <div className="contact-form-group">
                   <label htmlFor="message">
                     <i className="fas fa-comment-alt"></i>
-                    Message
+                    Message *
                   </label>
                   <textarea
                     id="message"
@@ -282,6 +283,7 @@ const Contact = () => {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Tell us about your project or inquiry..."
+                    required
                   />
                 </div>
 

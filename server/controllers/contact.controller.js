@@ -18,16 +18,46 @@ const sendContactEmail = async (data) => {
   const recipients = parseRecipients();
   if (recipients.length === 0) return;
 
-  const subject = `Contact Form: ${data.subject || 'New Inquiry'}`;
-  const html = `
-    <h2>New Contact Form Submission</h2>
-    <p><strong>Name:</strong> ${escapeHtml(data.name)}</p>
-    <p><strong>Email:</strong> ${escapeHtml(data.email)}</p>
-    <p><strong>Phone:</strong> ${escapeHtml(data.phone)}</p>
-    ${data.subject ? `<p><strong>Subject:</strong> ${escapeHtml(data.subject)}</p>` : ''}
-    ${data.message ? `<p><strong>Message:</strong><br>${escapeHtml(data.message).replace(/\n/g, '<br>')}</p>` : ''}
-    <p><em>Submitted at: ${new Date().toLocaleString()}</em></p>
-  `;
+  const subject = `New enquiry from ${data.name}: ${data.subject}`;
+  const submittedAt = new Date().toLocaleString('en-IN', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone: 'Asia/Kolkata',
+  });
+  const row = (label, value) => `
+    <tr>
+      <td style="padding:14px 0;border-bottom:1px solid #dfe8e2;width:110px;vertical-align:top;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5b6f73;">${label}</td>
+      <td style="padding:14px 0;border-bottom:1px solid #dfe8e2;vertical-align:top;font-size:15px;color:#132c39;">${value}</td>
+    </tr>`;
+  const html = `<!doctype html>
+<html><body style="margin:0;padding:0;background:#f5f5ed;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5ed;padding:32px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#fffefa;border:1px solid #d6e0da;border-radius:16px;overflow:hidden;">
+        <tr><td style="background:#132c39;padding:26px 32px;">
+          <div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#e7f476;font-weight:600;">Code Lemon Technologies</div>
+          <div style="font-size:24px;line-height:1.25;color:#fffefa;font-weight:650;margin-top:8px;">New contact enquiry</div>
+        </td></tr>
+        <tr><td style="padding:28px 32px 8px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+            ${row('Name', escapeHtml(data.name))}
+            ${row('Email', `<a href="mailto:${escapeHtml(data.email)}" style="color:#132c39;">${escapeHtml(data.email)}</a>`)}
+            ${row('Phone', `<a href="tel:${escapeHtml(data.phone)}" style="color:#132c39;">${escapeHtml(data.phone)}</a>`)}
+            ${row('Subject', escapeHtml(data.subject))}
+          </table>
+        </td></tr>
+        <tr><td style="padding:8px 32px 8px;">
+          <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5b6f73;margin:10px 0 8px;">Message</div>
+          <div style="background:#eef3ee;border-radius:12px;padding:18px 20px;font-size:15px;line-height:1.65;color:#132c39;">${escapeHtml(data.message).replace(/\n/g, '<br>')}</div>
+        </td></tr>
+        <tr><td style="padding:22px 32px 30px;">
+          <a href="mailto:${escapeHtml(data.email)}?subject=${encodeURIComponent('Re: ' + data.subject)}" style="display:inline-block;background:#132c39;color:#e7f476;text-decoration:none;font-weight:600;font-size:14px;padding:13px 22px;border-radius:999px;">Reply to ${escapeHtml(data.name)}</a>
+        </td></tr>
+        <tr><td style="padding:16px 32px;background:#eef3ee;font-size:12px;color:#5b6f73;">Received ${escapeHtml(submittedAt)} (IST) via codelemontech.com</td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body></html>`;
 
   if (process.env.RESEND_API_KEY) {
     // One request per recipient, so a recipient Resend rejects (e.g. before the sending domain is
@@ -84,12 +114,12 @@ exports.validateContact = [
     .notEmpty().withMessage('Phone number is required')
     .isLength({ max: 20 }).withMessage('Phone must be less than 20 characters'),
   body('message')
-    .optional()
     .trim()
+    .notEmpty().withMessage('Message is required')
     .isLength({ max: 2000 }).withMessage('Message must be less than 2000 characters'),
   body('subject')
-    .optional()
     .trim()
+    .notEmpty().withMessage('Subject is required')
     .isLength({ max: 200 }).withMessage('Subject must be less than 200 characters'),
 ];
 
