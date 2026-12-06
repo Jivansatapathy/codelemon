@@ -12,7 +12,7 @@
 .blog-detail-back-link:hover { border-color: var(--pg-ink); }
 .blog-detail-badge { display: block; width: fit-content; margin-bottom: 20px; padding: 6px 14px; border-radius: 99px; background: #0d1a21; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fffefa;}
 .blog-detail-badge-icon { display: none; }
-.blog-detail-title { margin: 0; max-width: 20ch; font-size: clamp(2.3rem, 6vw, 5rem); font-weight: 650; line-height: 1.02; letter-spacing: -.055em; color: var(--pg-ink); }
+.blog-detail-title { margin: 0; max-width: 20ch; font-size: clamp(2rem, 5.1vw, 4.25rem); font-weight: 650; line-height: 1.02; letter-spacing: -.055em; color: var(--pg-ink); }
 .blog-detail-subtitle { margin: 20px 0 0; max-width: 60ch; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--pg-muted); }
 .blog-detail-meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--pg-line); color: var(--pg-muted); font-size: .9375rem; }
 .blog-detail-meta-item { display: flex; align-items: center; gap: 8px; }
