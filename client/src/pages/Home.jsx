@@ -265,7 +265,7 @@ function HeroVideo() {
 function HeroTitle() {
   const [visibleCount, setVisibleCount] = useState(1);
   const [rotation, setRotation] = useState({ index: 0, count: heroTitleWords[0].length, phase: 'hold' });
-  const [paused, setPaused] = useState(false);
+  const paused = false;
   const [reducedMotion, setReducedMotion] = useState(false);
   const introFinished = visibleCount >= heroTitleLength;
   const word = heroTitleWords[reducedMotion ? 0 : rotation.index];
@@ -300,16 +300,7 @@ function HeroTitle() {
     return () => window.clearTimeout(timer);
   }, [introFinished, paused, reducedMotion, rotation]);
 
-  const toggleAnimation = () => {
-    if (!paused) {
-      setVisibleCount(heroTitleLength);
-      setRotation({ index: rotation.index, count: word.length, phase: 'hold' });
-    }
-    setPaused(!paused);
-  };
-
   const lines = [heroTitle[0], `${heroTitleLead}${word}.`];
-  const controlLabel = paused ? 'Resume headline animation' : 'Pause headline animation';
 
   return (
     <div className="home-title-area">
@@ -330,9 +321,6 @@ function HeroTitle() {
           );
         })}
       </h1>
-      <button className="home-title-toggle" type="button" aria-label={controlLabel} title={controlLabel} onClick={toggleAnimation}>
-        <span aria-hidden="true">{paused ? '▶' : 'Ⅱ'}</span>
-      </button>
     </div>
   );
 }

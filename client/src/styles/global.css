@@ -1,6 +1,6 @@
 /* Single heading-size scale used by every page. Change here to resize headings site-wide. */
 :root {
-  --fs-hero: clamp(2.75rem, 8vw, 6.5rem);      /* page title (h1) */
+  --fs-hero: clamp(2.4rem, 5.5vw, 4.375rem);      /* page title (h1) */
   --fs-section: clamp(2rem, 4.5vw, 3.75rem); /* section heading (h2) */
   --fs-sub: clamp(1.3rem, 2.2vw, 1.75rem);   /* sub-heading (h3) */
 }
