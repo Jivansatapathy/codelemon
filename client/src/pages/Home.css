@@ -26,7 +26,7 @@
   --font-text: var(--font-display);
   --display-weight: 600;
   --display-tracking: -.065em;
-  --t-h2: clamp(1.35rem, 2.2vw, 1.5625rem);
+  --t-h2: var(--fs-section);
   --t-lead: 1.3rem;
   --gutter: clamp(20px, 4.3vw, 72px);
   --s-2: 8px;
