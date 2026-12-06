@@ -2124,3 +2124,167 @@
 .sap-hero-metrics dd { margin: 0 0 2px; font-size: clamp(.95rem, 1.35vw, 1.15rem); font-weight: 700; letter-spacing: -.02em; color: var(--service-ink); }
 @media (max-width: 1023px) { .sap-hero { min-height: 0; } .sap-hero-grid { grid-template-columns: 1fr; } .sap-hero h1 { max-width: none; } .sap-hero-photo { aspect-ratio: 1.5; } }
 @media (max-width: 640px) { .sap-hero-visual-col { padding-bottom: 0; } .sap-hero-metrics { position: static; grid-template-columns: 1fr; margin-top: 12px; box-shadow: none; } .sap-hero-metrics div + div { border-inline-start: 0; border-top: 1px solid var(--service-line); } }
+
+/* ===========================
+   SECTIONS - redesigned to match the new pages
+   =========================== */
+.sap-page .service-section { padding-block: clamp(56px, 8vw, 112px); }
+.sap-page .service-label { display: inline-block; margin-bottom: 18px; padding: 6px 14px; border-radius: 99px; background: var(--service-accent); color: var(--service-ink); font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.sap-page .service-section-head h2 { font-size: clamp(1.9rem, 3.4vw, 3.1rem); line-height: 1.06; letter-spacing: -.05em; text-wrap: balance; }
+.sap-page .service-section-head > p:not(.service-label) { font-size: clamp(1.05rem, 1.5vw, 1.2rem); }
+.sap-page .sap-subsection-heading { font-size: clamp(1.5rem, 2.8vw, 2.25rem); letter-spacing: -.045em; margin-bottom: 16px; }
+.sap-page .sap-split-intro { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 5vw, 80px); padding-bottom: clamp(28px, 4vw, 48px); border-bottom: 1px solid var(--service-line); margin-bottom: clamp(28px, 4vw, 48px); }
+.sap-page .sap-prose-stack { font-size: clamp(1.02rem, 1.3vw, 1.15rem); line-height: 1.7; gap: 14px; }
+
+/* section rhythm */
+.sap-consulting-section, .sap-training-section, .sap-practical-section, .sap-eligibility-section { background: var(--service-paper); }
+.sap-global-section, .sap-fresher-section, .sap-commitment-section { background: var(--service-tone); }
+
+/* shared card language */
+.sap-cap-item, .sap-module-card, .sap-pillars-card, .sap-stage-card, .sap-eligibility-item, .sap-delivery-pillars li, .sap-media-frame, .sap-network-card, .sap-cta-card { border-radius: 16px; }
+.sap-cap-item { background: var(--service-white); box-shadow: none; }
+.sap-cap-item.is-selected { background: var(--service-ink); box-shadow: none; }
+.sap-cap-item:hover { transform: translateY(-2px); }
+.sap-media-frame { border: 1px solid var(--service-line); }
+
+/* 2. global */
+.sap-delivery-pillars li { background: var(--service-white); }
+.sap-delivery-pillars li:hover { transform: translateY(-2px); }
+.sap-pillar-tag, .sap-pillar-num { background: var(--service-accent); color: var(--service-ink); box-shadow: inset 0 0 0 2px var(--service-ink); }
+
+/* 3. training */
+.sap-industry-pills li { background: var(--service-white); }
+.sap-filter-pill { border-radius: 99px; }
+.sap-filter-pill.is-active { background: var(--service-ink); border-color: var(--service-ink); color: var(--service-accent); }
+.sap-module-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.5vw, 18px); }
+.sap-module-card { background: var(--service-white); }
+.sap-module-card:hover { transform: translateY(-3px); background: var(--service-tone); }
+.sap-module-card h4 { letter-spacing: -.03em; }
+
+/* 4/5. fresher */
+.sap-fresher-banner { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 5vw, 72px); }
+.sap-fresher-banner h2 { font-size: clamp(1.9rem, 3.4vw, 3.1rem); letter-spacing: -.05em; }
+.sap-announcement { border-radius: 99px; padding: 8px 16px; }
+.sap-objective-callout { border-radius: 0 12px 12px 0; background: var(--service-white); }
+.sap-pillars-card { background: var(--service-ink); border-color: var(--service-ink); color: var(--service-paper); }
+.sap-pillars-card h3 { color: #fffefa; }
+.sap-pillars-list li { background: rgba(245, 245, 237, .08); color: var(--service-paper); }
+.sap-stage-card { background: var(--service-white); }
+.sap-stage-card.is-focused { box-shadow: none; border-color: var(--service-ink); background: var(--service-white); }
+.sap-stage-tag { display: inline-block; padding: 3px 10px; border-radius: 99px; background: var(--service-tone); color: var(--service-ink); }
+.sap-disclaimer-note { background: var(--service-paper); border-color: var(--service-line); }
+
+/* 6. practical */
+.sap-exercise-item { border-radius: 12px; background: var(--service-white); }
+.sap-console-card { border-radius: 16px; }
+
+/* 7. why choose - dark band */
+.sap-why-section { background: var(--service-ink); color: var(--service-paper); }
+.sap-why-section .service-section-head h2 { color: #fffefa; }
+.sap-why-section .service-label { background: var(--service-accent); }
+.sap-why-intro { color: rgba(245, 245, 237, .8); }
+.sap-why-section .sap-split-intro { border-color: rgba(245, 245, 237, .22); }
+.sap-why-grid { gap: clamp(12px, 1.6vw, 20px); }
+.sap-why-card, .sap-why-card.is-featured { padding: clamp(22px, 3vw, 32px); border: 1px solid rgba(245, 245, 237, .22); border-radius: 16px; background: transparent; box-shadow: none; color: var(--service-paper); }
+.sap-why-card:hover { transform: translateY(-3px); border-color: var(--service-accent); }
+.sap-why-card h3 { color: #fffefa; letter-spacing: -.03em; }
+.sap-why-card p { color: rgba(245, 245, 237, .78); }
+.sap-why-card .service-feature-icon { background: var(--service-accent); color: var(--service-ink); }
+
+/* 8. eligibility */
+.sap-eligibility-item { background: var(--service-white); border-color: var(--service-line); }
+.sap-eligibility-num { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--service-accent); color: var(--service-ink); box-shadow: inset 0 0 0 2px var(--service-ink); padding-top: 0; }
+.sap-eligibility-note { background: var(--service-white); border-color: var(--service-line); border-radius: 12px; }
+
+/* 9. commitment */
+.sap-commitment-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 80px); }
+
+/* 10. final CTA */
+.sap-final-cta { background: var(--service-ink); }
+.sap-final-cta h2 { letter-spacing: -.05em; max-width: 20ch; font-size: clamp(2rem, 3.8vw, 3.4rem); }
+.sap-final-label { display: inline-block; padding: 6px 14px; border-radius: 99px; background: var(--service-accent); color: var(--service-ink); font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.sap-cta-card { background: transparent; border: 1px solid rgba(245, 245, 237, .25); }
+.sap-cta-card h3 { letter-spacing: -.03em; }
+
+@media (max-width: 1100px) { .sap-module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .sap-page .sap-split-intro, .sap-fresher-banner, .sap-commitment-grid { grid-template-columns: 1fr; }
+  .sap-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) { .sap-module-grid { grid-template-columns: 1fr; } }
+
+/* Intro splits: sticky heading, lead paragraph, quieter supporting text */
+.sap-page .sap-split-intro { align-items: start; }
+.sap-page .sap-split-intro > .service-section-head { position: sticky; top: calc(var(--service-nav-height) + 28px); }
+.sap-page .sap-split-intro .sap-prose-stack { gap: 18px; }
+.sap-page .sap-split-intro .sap-prose-stack p:first-child { font-size: clamp(1.2rem, 1.85vw, 1.5rem); line-height: 1.45; font-weight: 500; letter-spacing: -.02em; color: var(--service-ink); }
+.sap-page .sap-split-intro .sap-prose-stack p + p { padding-left: 18px; border-left: 2px solid var(--service-line); font-size: 1rem; line-height: 1.7; }
+.sap-industry-pills { margin-top: clamp(20px, 3vw, 32px); }
+.sap-industry-pills li { padding: 7px 14px; font-size: .875rem; transition: background 200ms ease; }
+.sap-industry-pills li:hover { background: var(--service-accent); border-color: var(--service-ink); }
+.sap-modules-header { margin-top: 4px; padding-top: clamp(24px, 3vw, 40px); }
+@media (max-width: 900px) { .sap-page .sap-split-intro > .service-section-head { position: static; } }
+
+.sap-media-frame--training { margin: clamp(20px, 3vw, 32px) 0 0; background: var(--service-white); }
+.sap-media-frame--training img { display: block; width: 100%; height: auto; object-fit: cover; }
+
+/* Training section - new layout: title + lead, then image beside numbered points */
+.sap-train-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 5vw, 80px); align-items: end; padding-bottom: clamp(28px, 4vw, 48px); border-bottom: 1px solid var(--service-line); }
+.sap-train-top h2 { margin: 0; font-size: clamp(1.9rem, 3.4vw, 3.1rem); line-height: 1.06; letter-spacing: -.05em; text-wrap: balance; }
+.sap-train-lead { margin: 0; font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.5; font-weight: 500; letter-spacing: -.02em; color: var(--service-ink); }
+.sap-train-body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 72px); align-items: stretch; margin-top: clamp(28px, 4vw, 48px); }
+.sap-media-frame--training { margin: 0; display: grid; place-items: center; background: var(--service-white); }
+.sap-media-frame--training img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sap-train-points { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+.sap-train-points ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--service-ink); }
+.sap-train-points ol > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--service-line); }
+.sap-train-points ol > li p { margin: 0; color: var(--service-muted); font-size: 1.0625rem; line-height: 1.65; }
+.sap-train-num { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--service-accent); box-shadow: inset 0 0 0 2px var(--service-ink); font-size: .8125rem; font-weight: 800; }
+.sap-train-points .sap-industry-pills { margin-top: 0; }
+@media (max-width: 900px) { .sap-train-top, .sap-train-body { grid-template-columns: 1fr; } .sap-media-frame--training { aspect-ratio: 1.4; } }
+
+.sap-train-points .sap-industry-pills { flex: 0 0 auto; align-items: flex-start; align-content: flex-start; }
+.sap-train-points .sap-industry-pills li { display: inline-flex; flex: 0 0 auto; width: auto; height: auto; padding: 7px 14px; border-bottom: 1px solid var(--service-line); white-space: nowrap; }
+.sap-train-points { justify-content: flex-start; }
+
+/* ===========================
+   FINAL CTA - light band, two cards, then the site CTA
+   =========================== */
+.sap-final-cta { background: var(--service-tone); color: var(--service-ink); }
+.sap-final-cta h2 { color: var(--service-ink); }
+.sap-cta-dual-grid { gap: clamp(14px, 2vw, 24px); }
+.sap-cta-card { border-radius: 16px; transition: transform 230ms var(--service-ease); }
+.sap-cta-card:hover { transform: translateY(-3px); border-color: inherit; }
+.sap-cta-card h3 { font-size: clamp(1.4rem, 2.3vw, 2rem); letter-spacing: -.04em; }
+.sap-cta-eyebrow { display: inline-block; width: fit-content; padding: 4px 12px; border-radius: 99px; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+
+/* business card: dark */
+.sap-cta-card--business { background: var(--service-ink); border: 1px solid var(--service-ink); color: var(--service-paper); }
+.sap-cta-card--business h3 { color: #fffefa; }
+.sap-cta-card--business p { color: rgba(245, 245, 237, .8); }
+.sap-cta-card--business .sap-cta-eyebrow { background: var(--service-accent); color: var(--service-ink); }
+.sap-page .sap-cta-card--business .sap-cta-btn-primary { background: var(--service-accent); border-color: var(--service-accent); color: var(--service-ink); }
+.sap-page .sap-cta-card--business .sap-cta-btn-primary:hover { background: #f1f99a; color: var(--service-ink); }
+
+/* talent card: light */
+.sap-cta-card--talent { background: var(--service-white); border: 1px solid var(--service-line); color: var(--service-ink); }
+.sap-cta-card--talent h3 { color: var(--service-ink); }
+.sap-cta-card--talent p { color: var(--service-muted); }
+.sap-cta-card--talent .sap-cta-eyebrow { background: var(--service-tone); color: var(--service-ink); }
+.sap-page .sap-cta-card--talent .sap-cta-btn-outline { background: var(--service-ink); border-color: var(--service-ink); color: var(--service-accent); }
+.sap-page .sap-cta-card--talent .sap-cta-btn-outline:hover { background: var(--service-accent); border-color: var(--service-ink); color: var(--service-ink); }
+
+.sap-final-signature { border-top-color: var(--service-line); }
+.sap-final-signature strong { color: var(--service-ink); }
+.sap-final-signature span { color: var(--service-muted); }
+
+/* Commitment - title + lead, then three supporting points */
+.sap-commit-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 5vw, 80px); align-items: end; padding-bottom: clamp(28px, 4vw, 48px); border-bottom: 1px solid var(--service-line); }
+.sap-commit-top h2 { margin: 0; font-size: clamp(1.9rem, 3.4vw, 3.1rem); line-height: 1.06; letter-spacing: -.05em; text-wrap: balance; }
+.sap-commit-lead { margin: 0; font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.5; font-weight: 500; letter-spacing: -.02em; color: var(--service-ink); }
+.sap-commit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.8vw, 22px); margin: clamp(24px, 3.5vw, 40px) 0 0; padding: 0; list-style: none; }
+.sap-commit-card { display: flex; flex-direction: column; gap: 28px; padding: clamp(20px, 2.6vw, 30px); border: 1px solid var(--service-line); border-radius: 16px; background: var(--service-white); transition: transform 230ms var(--service-ease); }
+.sap-commit-card:hover { transform: translateY(-3px); }
+.sap-commit-card p { margin: 0; color: var(--service-muted); font-size: 1.0625rem; line-height: 1.65; }
+.sap-commit-num { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--service-accent); box-shadow: inset 0 0 0 2px var(--service-ink); font-size: .8125rem; font-weight: 800; }
+@media (max-width: 900px) { .sap-commit-top { grid-template-columns: 1fr; } .sap-commit-grid { grid-template-columns: 1fr; } }

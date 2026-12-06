@@ -21,6 +21,7 @@ import {
   sapTrainingSection,
   sapWhyChooseSection,
 } from '../data/sapConsultingData';
+import CTASection from '../components/CTASection';
 import './ServiceDetail.css';
 import './SapConsulting.css';
 
@@ -223,7 +224,6 @@ export default function SapConsulting() {
         <div className="service-wrap">
           <div className="sap-split-intro sap-reveal-group">
             <header className="service-section-head sap-reveal-item">
-              <p className="service-label">{sapConsultingSection.label}</p>
               <h2 id="sap-consulting-title">{sapConsultingSection.title}</h2>
             </header>
             <div className="sap-prose-stack sap-reveal-item">
@@ -284,7 +284,6 @@ export default function SapConsulting() {
         <div className="service-wrap">
           <div className="sap-split-intro sap-reveal-group">
             <header className="service-section-head sap-reveal-item">
-              <p className="service-label">{sapGlobalSection.label}</p>
               <h2 id="sap-global-title">{sapGlobalSection.title}</h2>
             </header>
             <div className="sap-global-intro-right sap-reveal-item">
@@ -327,20 +326,35 @@ export default function SapConsulting() {
       {/* 3. SAP CORPORATE TRAINING & PROFESSIONAL DEVELOPMENT */}
       <section className="service-section sap-training-section" id="sap-training" aria-labelledby="sap-training-title">
         <div className="service-wrap">
-          <div className="sap-split-intro sap-reveal-group">
-            <header className="service-section-head sap-reveal-item">
-              <p className="service-label">{sapTrainingSection.label}</p>
-              <h2 id="sap-training-title">{sapTrainingSection.title}</h2>
+          <div className="sap-train-top sap-reveal-group">
+            <h2 id="sap-training-title" className="sap-reveal-item">{sapTrainingSection.title}</h2>
+            <p className="sap-train-lead sap-reveal-item">{sapTrainingSection.paragraphs[0]}</p>
+          </div>
+
+          <div className="sap-train-body sap-reveal-group">
+            <figure className="sap-media-frame sap-media-frame--training sap-reveal-item">
+              <img
+                src={sapImages.businessSuite.src}
+                alt={sapImages.businessSuite.alt}
+                width={sapImages.businessSuite.width}
+                height={sapImages.businessSuite.height}
+                loading="lazy"
+              />
+            </figure>
+            <div className="sap-train-points sap-reveal-item">
+              <ol>
+                {sapTrainingSection.paragraphs.slice(1).map((text, idx) => (
+                  <li key={idx}>
+                    <span className="sap-train-num">{String(idx + 1).padStart(2, '0')}</span>
+                    <p>{text}</p>
+                  </li>
+                ))}
+              </ol>
               <ul className="sap-industry-pills" aria-label="Enterprise industries served">
                 {sapTrainingSection.industries.map((industry) => (
                   <li key={industry}>{industry}</li>
                 ))}
               </ul>
-            </header>
-            <div className="sap-prose-stack sap-reveal-item">
-              {sapTrainingSection.paragraphs.map((text, idx) => (
-                <p key={idx}>{text}</p>
-              ))}
             </div>
           </div>
 
@@ -394,7 +408,6 @@ export default function SapConsulting() {
         <div className="service-wrap">
           <div className="sap-fresher-banner sap-reveal-group">
             <div className="sap-reveal-item">
-              <p className="service-label">{sapFresherSection.label}</p>
               <h2 id="sap-fresher-title">{sapFresherSection.title}</h2>
               <p className="sap-announcement">{sapFresherSection.announcement}</p>
               <div className="sap-prose-stack">
@@ -480,7 +493,6 @@ export default function SapConsulting() {
           <div className="sap-practical-grid">
             <div className="sap-practical-left sap-reveal-group">
               <header className="service-section-head sap-reveal-item">
-                <p className="service-label">{sapPracticalSection.label}</p>
                 <h2 id="sap-practical-title">{sapPracticalSection.title}</h2>
                 <p>{sapPracticalSection.intro}</p>
               </header>
@@ -537,7 +549,6 @@ export default function SapConsulting() {
         <div className="service-wrap">
           <div className="sap-split-intro sap-reveal-group">
             <header className="service-section-head sap-reveal-item">
-              <p className="service-label">{sapWhyChooseSection.label}</p>
               <h2 id="sap-why-title">{sapWhyChooseSection.title}</h2>
             </header>
             <p className="sap-why-intro sap-reveal-item">{sapWhyChooseSection.intro}</p>
@@ -562,7 +573,6 @@ export default function SapConsulting() {
         <div className="service-wrap">
           <div className="sap-eligibility-head">
             <header className="service-section-head">
-              <p className="service-label">{sapEligibilitySection.label}</p>
               <h2 id="sap-eligibility-title">{sapEligibilitySection.title}</h2>
               <p>{sapEligibilitySection.lead}</p>
             </header>
@@ -602,23 +612,25 @@ export default function SapConsulting() {
 
       {/* 9 & 10. OUR COMMITMENT + FINAL CTA */}
       <section className="service-section sap-commitment-section" id="sap-commitment" aria-labelledby="sap-commitment-title">
-        <div className="service-wrap sap-commitment-grid sap-reveal-group">
-          <header className="service-section-head sap-reveal-item">
-            <p className="service-label">{sapCommitmentSection.label}</p>
-            <h2 id="sap-commitment-title">{sapCommitmentSection.title}</h2>
-          </header>
-          <div className="sap-prose-stack sap-reveal-item">
-            {sapCommitmentSection.paragraphs.map((text, idx) => (
-              <p key={idx}>{text}</p>
-            ))}
+        <div className="service-wrap">
+          <div className="sap-commit-top sap-reveal-group">
+            <h2 id="sap-commitment-title" className="sap-reveal-item">{sapCommitmentSection.title}</h2>
+            <p className="sap-commit-lead sap-reveal-item">{sapCommitmentSection.paragraphs[0]}</p>
           </div>
+          <ol className="sap-commit-grid sap-reveal-group">
+            {sapCommitmentSection.paragraphs.slice(1).map((text, idx) => (
+              <li key={idx} className="sap-commit-card sap-reveal-item">
+                <span className="sap-commit-num">{String(idx + 1).padStart(2, '0')}</span>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       <section className="sap-final-cta" id="sap-cta" aria-labelledby="sap-cta-title">
         <div className="service-wrap">
           <header className="sap-final-cta-head sap-reveal-group">
-            <p className="sap-final-label sap-reveal-item">{sapFinalCtaSection.label}</p>
             <h2 id="sap-cta-title" className="sap-reveal-item">{sapFinalCtaSection.title}</h2>
           </header>
 
@@ -650,6 +662,8 @@ export default function SapConsulting() {
           </div>
         </div>
       </section>
+
+      <CTASection variant="service" />
     </div>
   );
 }
