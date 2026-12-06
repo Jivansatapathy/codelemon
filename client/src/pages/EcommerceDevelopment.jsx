@@ -102,42 +102,48 @@ const service = {
     { name: 'Stripe', icon: 'https://cdn.simpleicons.org/stripe' },
     { name: 'PayPal', icon: 'https://cdn.simpleicons.org/paypal' }
   ],
+  processImages: [
+    ['/services/ecommerce-development/process-1.webp', 'Store Planning'],
+    ['/services/ecommerce-development/process-2.webp', 'Platform Selection'],
+    ['/services/ecommerce-development/process-3.webp', 'Development & Integration'],
+    ['/services/ecommerce-development/process-4.webp', 'Launch & Growth']
+  ],
   fallbackProjects: [
     {
       name: 'Multi-Vendor Marketplace',
       description: 'Comprehensive marketplace platform connecting buyers and sellers with advanced commission management.',
       tags: ['Magento', 'PHP', 'MySQL', 'Stripe'],
-      image: '/services/projects/photo-1556742049-0cfed4f6a45d.webp'
+      image: '/services/ecommerce-development/multi-vendor-marketplace.webp'
     },
     {
       name: 'Fashion E-Commerce Store',
       description: 'Stylish online fashion store with virtual try-on, size recommendations, and personalized shopping.',
       tags: ['Shopify Plus', 'Liquid', 'React', 'Node.js'],
-      image: '/services/projects/photo-1441986300917-64674bd600d8.webp'
+      image: '/services/ecommerce-development/fashion-e-commerce-store.webp'
     },
     {
       name: 'B2B E-Commerce Platform',
       description: 'Enterprise B2B platform with bulk ordering, custom pricing, and account management features.',
       tags: ['WooCommerce', 'WordPress', 'PHP', 'WooCommerce API'],
-      image: '/services/projects/photo-1556742502-ec7c0e9f34b1.webp'
+      image: '/services/ecommerce-development/b2b-e-commerce-platform.webp'
     },
     {
       name: 'Subscription Box Service',
       description: 'Recurring subscription platform with customizable boxes and automated billing management.',
       tags: ['BigCommerce', 'JavaScript', 'Stripe', 'Zapier'],
-      image: '/services/projects/photo-1607082349566-187342175e2f.webp'
+      image: '/services/ecommerce-development/subscription-box-service.webp'
     },
     {
       name: 'Grocery Delivery App',
       description: 'On-demand grocery delivery platform with real-time inventory and order tracking.',
       tags: ['React', 'Node.js', 'MongoDB', 'Twilio'],
-      image: '/services/projects/photo-1542838132-92c53300491e.webp'
+      image: '/services/ecommerce-development/grocery-delivery-app.webp'
     },
     {
       name: 'Luxury Goods Store',
       description: 'Premium e-commerce experience with AR product visualization and concierge services.',
       tags: ['Shopify', 'Three.js', 'AR.js', 'Stripe'],
-      image: '/services/projects/photo-1445205170230-053b83016050.webp'
+      image: '/services/ecommerce-development/luxury-goods-store.webp'
     }
   ],
 };

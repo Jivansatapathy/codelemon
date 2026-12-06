@@ -73,37 +73,37 @@ const service = {
       name: 'AI Sales Assistant Platform',
       description: 'An intelligent sales automation platform that predicts customer behavior, optimizes sales pipelines, and automates lead qualification. Features include automated email campaigns, lead scoring, sales forecasting, and real-time performance analytics.',
       tags: ['Machine Learning', 'NLP', 'Python', 'TensorFlow', 'Sales Automation'],
-      image: '/services/digital-reach.webp'
+      image: '/services/ai-services/ai-sales-assistant-platform.webp'
     },
     {
       name: 'Healthcare AI Diagnostic System',
       description: 'An advanced AI-powered diagnostic tool that assists medical professionals with accurate patient analysis and treatment recommendations, integrated with electronic health records.',
       tags: ['Deep Learning', 'Computer Vision', 'Python', 'PyTorch', 'Medical AI'],
-      image: '/Image/healthcare.png'
+      image: '/services/ai-services/healthcare-ai-diagnostic-system.webp'
     },
     {
       name: 'Retail AI Analytics Platform',
       description: 'A comprehensive AI analytics system for retail businesses providing smart inventory management, demand forecasting, and customer behavior prediction to optimize stock and profitability.',
       tags: ['Predictive Analytics', 'ML', 'Python', 'Scikit-learn', 'Retail Intelligence'],
-      image: '/services/projects/photo-1521737604893-d14cc237f11d.webp'
+      image: '/services/ai-services/retail-ai-analytics-platform.webp'
     },
     {
       name: 'Financial AI Fraud Detection',
       description: 'An advanced fraud detection and risk assessment system using machine learning to identify suspicious transactions in real-time, with adaptive learning to stay ahead of evolving fraud tactics.',
       tags: ['Anomaly Detection', 'ML', 'Python', 'XGBoost', 'Financial Security'],
-      image: '/services/projects/photo-1551434678-e076c223a692.webp'
+      image: '/services/ai-services/financial-ai-fraud-detection.webp'
     },
     {
       name: 'Manufacturing AI Quality Control',
       description: 'An AI-driven quality control and predictive maintenance system that uses computer vision to detect defects in real-time and predicts equipment failures before they occur.',
       tags: ['IoT Integration', 'ML', 'Python', 'TensorFlow', 'Computer Vision'],
-      image: '/services/projects/photo-1581091226825-a6a2a5aee158.webp'
+      image: '/services/ai-services/manufacturing-ai-quality-control.webp'
     },
     {
       name: 'Education AI Personalized Learning',
       description: 'A personalized learning assistant that adapts to individual student needs, using NLP and recommendation algorithms to create customized learning paths and real-time feedback.',
       tags: ['NLP', 'Recommendation Systems', 'Python', 'BERT', 'EdTech'],
-      image: '/services/projects/photo-1503676260728-1c00da094a0b.webp'
+      image: '/services/ai-services/education-ai-personalized-learning.webp'
     }
   ],
 };

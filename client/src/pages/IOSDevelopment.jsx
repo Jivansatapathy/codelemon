@@ -102,42 +102,48 @@ const service = {
     { name: 'Core Data', icon: 'https://cdn.simpleicons.org/apple' },
     { name: 'ARKit', icon: 'https://cdn.simpleicons.org/apple' }
   ],
+  processImages: [
+    ['/services/ios-development/process-1.webp', 'iOS Strategy'],
+    ['/services/ios-development/process-2.webp', 'UI/UX Design'],
+    ['/services/ios-development/process-3.webp', 'Swift Development'],
+    ['/services/ios-development/process-4.webp', 'App Store Launch']
+  ],
   fallbackProjects: [
     {
       name: 'iOS Banking App',
       description: 'Secure iOS banking application with Face ID, Touch ID, and advanced financial features.',
       tags: ['Swift', 'SwiftUI', 'Core Data', 'Alamofire'],
-      image: '/services/projects/photo-1512941937669-90a1b58e7e9c.webp'
+      image: '/services/ios-development/ios-banking-app.webp'
     },
     {
       name: 'Fitness Tracking iOS App',
       description: 'Native iOS fitness app with HealthKit integration, workout tracking, and social features.',
       tags: ['Swift', 'UIKit', 'HealthKit', 'CloudKit'],
-      image: '/services/projects/photo-1571019613454-1cb2f99b2d8b.webp'
+      image: '/services/ios-development/fitness-tracking-ios-app.webp'
     },
     {
       name: 'iOS Social Media App',
       description: 'Engaging social platform with Stories, Live streaming, and AR filters for iOS.',
       tags: ['Swift', 'SwiftUI', 'ARKit', 'Firebase'],
-      image: '/services/projects/photo-1611162617474-5b21e879e113.webp'
+      image: '/services/ios-development/ios-social-media-app.webp'
     },
     {
       name: 'iOS E-Learning App',
       description: 'Interactive learning platform with video courses, offline downloads, and progress tracking.',
       tags: ['Swift', 'AVFoundation', 'Core Data', 'StoreKit'],
-      image: '/services/projects/photo-1522202176988-66273c2fd55f.webp'
+      image: '/services/ios-development/ios-e-learning-app.webp'
     },
     {
       name: 'iOS Healthcare App',
       description: 'Telemedicine iOS app with video consultations and HealthKit integration.',
       tags: ['Swift', 'SwiftUI', 'HealthKit', 'WebRTC'],
-      image: '/Image/healthcare.png'
+      image: '/services/ios-development/ios-healthcare-app.webp'
     },
     {
       name: 'iOS Food Delivery App',
       description: 'On-demand food delivery app with real-time tracking and Apple Pay integration.',
       tags: ['Swift', 'UIKit', 'MapKit', 'PassKit'],
-      image: '/services/projects/photo-1565299624946-b28f40a0ae38.webp'
+      image: '/services/ios-development/ios-food-delivery-app.webp'
     }
   ],
 };

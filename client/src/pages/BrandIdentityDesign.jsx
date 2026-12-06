@@ -62,42 +62,48 @@ const service = {
     { name: 'Stationery Design', icon: 'fas fa-envelope' },
     { name: 'Packaging Design', icon: 'fas fa-box' }
   ],
+  processImages: [
+    ['/services/brand-identity-design/process-1.webp', 'Brand Discovery'],
+    ['/services/brand-identity-design/process-2.webp', 'Concept Development'],
+    ['/services/brand-identity-design/process-3.webp', 'Design Refinement'],
+    ['/services/brand-identity-design/process-4.webp', 'Brand Guidelines & Delivery']
+  ],
   fallbackProjects: [
     {
       name: 'Tech Startup Brand Identity',
       description: 'A complete brand identity transformation for a tech startup, including logo design, color palette, typography system, and comprehensive brand guidelines. The new identity helped establish strong brand recognition and increased brand awareness by 300%.',
       tags: ['Logo Design', 'Brand Guidelines', 'Color Palette', 'Typography', 'Icon System'],
-      image: '/services/projects/photo-1561070791-2526d30994b5.webp'
+      image: '/services/brand-identity-design/tech-startup-brand-identity.webp'
     },
     {
       name: 'E-Commerce Brand Identity System',
       description: 'A comprehensive brand identity system for an online marketplace with cohesive visual language across all touchpoints, emphasizing trust, quality, and customer-centric values.',
       tags: ['Logo Suite', 'Brand System', 'Packaging Design', 'Marketing Materials', 'Brand Voice'],
-      image: '/services/projects/photo-1521737604893-d14cc237f11d.webp'
+      image: '/services/brand-identity-design/e-commerce-brand-identity-system.webp'
     },
     {
       name: 'Healthcare Brand Refresh',
       description: 'A modern brand identity refresh for a healthcare organization that builds trust and communicates professionalism. The refresh improved brand perception and increased patient trust scores by 40%.',
       tags: ['Logo Redesign', 'Brand Guidelines', 'Stationery Design', 'Digital Assets', 'Brand Refresh'],
-      image: '/Image/healthcare.png'
+      image: '/services/brand-identity-design/healthcare-brand-refresh.webp'
     },
     {
       name: 'Fashion Brand Identity',
       description: 'A luxury fashion brand identity with sophisticated typography and elegant color schemes, successfully positioning the brand in the premium market segment and increasing brand value by 250%.',
       tags: ['Logo Design', 'Brand Book', 'Pattern Design', 'Merchandise Design', 'Luxury Branding'],
-      image: '/services/projects/photo-1441986300917-64674bd600d8.webp'
+      image: '/services/brand-identity-design/fashion-brand-identity.webp'
     },
     {
       name: 'Food & Beverage Branding',
       description: 'A vibrant brand identity for a food company with appetizing visuals and memorable packaging design. The new identity increased product recognition and boosted sales by 35%.',
       tags: ['Logo Design', 'Packaging', 'Label Design', 'Brand Guidelines', 'Food Branding'],
-      image: '/services/projects/photo-1565299624946-b28f40a0ae38.webp'
+      image: '/services/brand-identity-design/food-beverage-branding.webp'
     },
     {
       name: 'SaaS Company Brand Identity',
       description: 'A tech-forward brand identity for a SaaS platform with modern aesthetics and a scalable design system, establishing a strong brand presence in the competitive SaaS market.',
       tags: ['Logo Suite', 'Brand System', 'Icon Library', 'Marketing Templates', 'SaaS Branding'],
-      image: '/services/projects/photo-1551434678-e076c223a692.webp'
+      image: '/services/brand-identity-design/saas-company-brand-identity.webp'
     }
   ],
 };

@@ -102,42 +102,48 @@ const service = {
     { name: 'Node.js', icon: 'https://cdn.simpleicons.org/nodedotjs' },
     { name: 'WordPress', icon: 'https://cdn.simpleicons.org/wordpress' }
   ],
+  processImages: [
+    ['/services/web-development/process-1.webp', 'Discovery & Planning'],
+    ['/services/web-development/process-2.webp', 'Design & Prototyping'],
+    ['/services/web-development/process-3.webp', 'Development & Testing'],
+    ['/services/web-development/process-4.webp', 'Launch & Optimization']
+  ],
   fallbackProjects: [
     {
       name: 'E-Commerce Platform',
       description: 'A full-featured online marketplace with advanced payment integration and inventory management.',
       tags: ['React', 'Node.js', 'MongoDB', 'Stripe'],
-      image: '/services/projects/photo-1556742049-0cfed4f6a45d.webp'
+      image: '/services/web-development/e-commerce-platform.webp'
     },
     {
       name: 'SaaS Dashboard',
       description: 'Enterprise-grade analytics dashboard with real-time data visualization and reporting.',
       tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Chart.js'],
-      image: '/services/projects/photo-1551288049-bebda4e38f71.webp'
+      image: '/services/web-development/saas-dashboard.webp'
     },
     {
       name: 'Healthcare Portal',
       description: 'Secure patient management system with HIPAA compliance and telemedicine capabilities.',
       tags: ['Vue.js', 'Python', 'Django', 'AWS'],
-      image: '/Image/healthcare.png'
+      image: '/services/web-development/healthcare-portal.webp'
     },
     {
       name: 'FinTech Application',
       description: 'Modern banking solution with multi-currency support and advanced security features.',
       tags: ['Angular', 'Java', 'Spring Boot', 'Redis'],
-      image: '/services/projects/photo-1551288049-bebda4e38f71.webp'
+      image: '/services/web-development/fintech-application.webp'
     },
     {
       name: 'Real Estate Platform',
       description: 'Comprehensive property listing and management system with virtual tour integration.',
       tags: ['React', 'Node.js', 'Express', 'MongoDB'],
-      image: '/services/projects/photo-1560518883-ce09059eeffa.webp'
+      image: '/services/web-development/real-estate-platform.webp'
     },
     {
       name: 'Education LMS',
       description: 'Learning management system with course creation, student tracking, and assessment tools.',
       tags: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL'],
-      image: '/services/projects/photo-1503676260728-1c00da094a0b.webp'
+      image: '/services/web-development/education-lms.webp'
     }
   ],
 };

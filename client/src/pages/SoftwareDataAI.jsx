@@ -102,42 +102,48 @@ const service = {
     { name: 'AWS', icon: 'https://cdn.jsdelivr.net/npm/devicon@2.15.1/icons/amazonwebservices/amazonwebservices-original.svg' },
     { name: 'Docker', icon: 'https://cdn.simpleicons.org/docker' }
   ],
+  processImages: [
+    ['/services/software-data-ai/process-1.webp', 'Data Assessment'],
+    ['/services/software-data-ai/process-2.webp', 'Model Development'],
+    ['/services/software-data-ai/process-3.webp', 'Integration & Testing'],
+    ['/services/software-data-ai/process-4.webp', 'Deployment & Optimization']
+  ],
   fallbackProjects: [
     {
       name: 'AI-Powered Analytics Platform',
       description: 'Enterprise analytics platform with machine learning models for predictive insights and data visualization.',
       tags: ['Python', 'TensorFlow', 'React', 'PostgreSQL'],
-      image: '/services/projects/photo-1551288049-bebda4e38f71.webp'
+      image: '/services/software-data-ai/ai-powered-analytics-platform.webp'
     },
     {
       name: 'Chatbot Solution',
       description: 'Intelligent chatbot with NLP capabilities for customer support and automated responses.',
       tags: ['Python', 'NLP', 'Dialogflow', 'Node.js'],
-      image: '/services/projects/photo-1677442136019-21780ecad995.webp'
+      image: '/services/software-data-ai/chatbot-solution.webp'
     },
     {
       name: 'Data Processing Pipeline',
       description: 'Automated data pipeline for real-time processing, transformation, and analysis of large datasets.',
       tags: ['Apache Spark', 'Kafka', 'Python', 'AWS'],
-      image: '/services/projects/photo-1551288049-bebda4e38f71.webp'
+      image: '/services/software-data-ai/data-processing-pipeline.webp'
     },
     {
       name: 'Predictive Maintenance System',
       description: 'AI-driven system that predicts equipment failures and optimizes maintenance schedules.',
       tags: ['Machine Learning', 'IoT', 'Python', 'Cloud Computing'],
-      image: '/services/projects/photo-1485827404703-89b55fcc595e.webp'
+      image: '/services/software-data-ai/predictive-maintenance-system.webp'
     },
     {
       name: 'Recommendation Engine',
       description: 'Personalized recommendation system that increases engagement and conversion rates.',
       tags: ['Deep Learning', 'Neural Networks', 'Python', 'Redis'],
-      image: '/services/projects/photo-1551288049-bebda4e38f71.webp'
+      image: '/services/software-data-ai/recommendation-engine.webp'
     },
     {
       name: 'Computer Vision Application',
       description: 'Image recognition and analysis system for automated quality control and object detection.',
       tags: ['OpenCV', 'TensorFlow', 'Python', 'Flask'],
-      image: '/services/projects/photo-1555255707-c07966088b7b.webp'
+      image: '/services/software-data-ai/computer-vision-application.webp'
     }
   ],
 };

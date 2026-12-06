@@ -62,42 +62,48 @@ const service = {
     { name: 'Usability Testing', icon: 'fas fa-vial' },
     { name: 'Design Systems', icon: 'fas fa-layer-group' }
   ],
+  processImages: [
+    ['/services/uiux-design/process-1.webp', 'Research & Discovery'],
+    ['/services/uiux-design/process-2.webp', 'Design & Prototyping'],
+    ['/services/uiux-design/process-3.webp', 'Testing & Iteration'],
+    ['/services/uiux-design/process-4.webp', 'Implementation & Handoff']
+  ],
   fallbackProjects: [
     {
       name: 'E-Commerce Mobile App UI/UX',
       description: 'A comprehensive UI/UX redesign for a mobile e-commerce app that resulted in a 60% increase in conversion rates, reducing cart abandonment by 45% through extensive user research and A/B testing.',
       tags: ['User Research', 'Wireframing', 'Prototyping', 'Usability Testing', 'A/B Testing'],
-      image: '/services/projects/photo-1556742049-0cfed4f6a45d.webp'
+      image: '/services/uiux-design/e-commerce-mobile-app-ui-ux.webp'
     },
     {
       name: 'SaaS Dashboard UX Redesign',
       description: 'A data-driven dashboard redesign that improved user task completion time by 45% through improved information architecture, intuitive data visualization, and streamlined workflows.',
       tags: ['UX Audit', 'Information Architecture', 'Visual Design', 'Design System', 'Data Visualization'],
-      image: '/services/projects/photo-1521737604893-d14cc237f11d.webp'
+      image: '/services/uiux-design/saas-dashboard-ux-redesign.webp'
     },
     {
       name: 'Healthcare Patient Portal Design',
       description: 'An accessible, WCAG 2.1 AA-compliant patient portal design that simplifies medical record access and appointment scheduling, resulting in a 50% reduction in support calls.',
       tags: ['Accessibility Design', 'User Testing', 'Responsive Design', 'Design System', 'WCAG Compliance'],
-      image: '/Image/healthcare.png'
+      image: '/services/uiux-design/healthcare-patient-portal-design.webp'
     },
     {
       name: 'FinTech Mobile Banking UI',
       description: 'A secure and intuitive mobile banking app design balancing security requirements with user experience, featuring biometric authentication flows. Achieved a 4.8-star app store rating.',
       tags: ['User Journey Mapping', 'Security UX', 'Prototyping', 'Usability Testing', 'Security Design'],
-      image: '/services/projects/photo-1512941937669-90a1b58e7e9c.webp'
+      image: '/services/uiux-design/fintech-mobile-banking-ui.webp'
     },
     {
       name: 'Education Platform UI Design',
       description: 'An engaging learning platform design with gamification elements and progress tracking, increasing student engagement by 70% and course completion rates by 55%.',
       tags: ['Gamification Design', 'User Research', 'Interactive Prototypes', 'A/B Testing', 'Learning UX'],
-      image: '/services/projects/photo-1503676260728-1c00da094a0b.webp'
+      image: '/services/uiux-design/education-platform-ui-design.webp'
     },
     {
       name: 'Real Estate Web App UI',
       description: 'A property search platform design with advanced filtering, virtual tours, and a streamlined booking process, increasing property inquiries by 80%.',
       tags: ['Information Architecture', 'Visual Design', 'Prototyping', 'User Testing', 'Property UX'],
-      image: '/services/projects/photo-1560518883-ce09059eeffa.webp'
+      image: '/services/uiux-design/real-estate-web-app-ui.webp'
     }
   ],
 };

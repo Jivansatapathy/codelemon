@@ -102,42 +102,48 @@ const service = {
     { name: 'Firebase', icon: 'https://cdn.simpleicons.org/firebase' },
     { name: 'AWS', icon: 'https://cdn.jsdelivr.net/npm/devicon@2.15.1/icons/amazonwebservices/amazonwebservices-original.svg' }
   ],
+  processImages: [
+    ['/services/app-development/process-1.webp', 'Strategy & Planning'],
+    ['/services/app-development/process-2.webp', 'UI/UX Design'],
+    ['/services/app-development/process-3.webp', 'Development & Testing'],
+    ['/services/app-development/process-4.webp', 'Launch & Support']
+  ],
   fallbackProjects: [
     {
       name: 'Mobile Banking App',
       description: 'Secure mobile banking application with biometric authentication and real-time transaction processing.',
       tags: ['React Native', 'Node.js', 'MongoDB', 'Firebase'],
-      image: '/services/projects/photo-1512941937669-90a1b58e7e9c.webp'
+      image: '/services/app-development/mobile-banking-app.webp'
     },
     {
       name: 'Fitness Tracking App',
       description: 'Comprehensive fitness app with workout tracking, social features, and progress analytics.',
       tags: ['Flutter', 'Dart', 'Firebase', 'GraphQL'],
-      image: '/services/projects/photo-1571019613454-1cb2f99b2d8b.webp'
+      image: '/services/app-development/fitness-tracking-app.webp'
     },
     {
       name: 'Food Delivery Platform',
       description: 'Multi-vendor food delivery app with real-time tracking, payment integration, and order management.',
       tags: ['React Native', 'Express', 'PostgreSQL', 'Stripe'],
-      image: '/services/projects/photo-1565299624946-b28f40a0ae38.webp'
+      image: '/services/app-development/food-delivery-platform.webp'
     },
     {
       name: 'Social Media App',
       description: 'Engaging social platform with live streaming, stories, and community features.',
       tags: ['Flutter', 'Node.js', 'Socket.io', 'AWS'],
-      image: '/services/projects/photo-1611162617474-5b21e879e113.webp'
+      image: '/services/app-development/social-media-app.webp'
     },
     {
       name: 'E-Learning Mobile App',
       description: 'Interactive learning platform with video courses, quizzes, and progress tracking.',
       tags: ['React Native', 'Python', 'Django', 'Redis'],
-      image: '/services/projects/photo-1522202176988-66273c2fd55f.webp'
+      image: '/services/app-development/e-learning-mobile-app.webp'
     },
     {
       name: 'Healthcare App',
       description: 'Telemedicine app with video consultations, prescription management, and health records.',
       tags: ['Flutter', 'Node.js', 'MongoDB', 'Twilio'],
-      image: '/Image/healthcare.png'
+      image: '/services/app-development/healthcare-app.webp'
     }
   ],
 };

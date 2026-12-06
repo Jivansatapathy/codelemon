@@ -62,42 +62,48 @@ const service = {
     { name: 'GCP', icon: 'https://cdn.simpleicons.org/googlecloud' },
     { name: 'Terraform', icon: 'https://cdn.simpleicons.org/terraform' }
   ],
+  processImages: [
+    ['/services/cloud-services/process-1.webp', 'Cloud Assessment'],
+    ['/services/cloud-services/process-2.webp', 'Architecture Design'],
+    ['/services/cloud-services/process-3.webp', 'Migration & Deployment'],
+    ['/services/cloud-services/process-4.webp', 'Optimization & Support']
+  ],
   fallbackProjects: [
     {
       name: 'Enterprise AWS Cloud Migration',
       description: 'A comprehensive cloud migration project that seamlessly moved enterprise infrastructure to AWS with zero downtime, featuring auto-scaling, load balancing, and disaster recovery. Achieved 40% cost reduction with 99.9% uptime.',
       tags: ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'Cloud Migration'],
-      image: '/services/projects/photo-1451187580459-43490279c0fa.webp'
+      image: '/services/cloud-services/enterprise-aws-cloud-migration.webp'
     },
     {
       name: 'Multi-Cloud Hybrid Architecture',
       description: 'A sophisticated hybrid cloud solution leveraging AWS, Azure, and GCP for optimal performance and cost efficiency, with seamless data synchronization and automated failover.',
       tags: ['AWS', 'Azure', 'GCP', 'Kubernetes', 'Multi-Cloud'],
-      image: '/services/projects/photo-1558494949-ef010cbdcc31.webp'
+      image: '/services/cloud-services/multi-cloud-hybrid-architecture.webp'
     },
     {
       name: 'Cloud-Native Microservices Platform',
       description: 'A modern microservices architecture deployed on cloud infrastructure with auto-scaling, handling millions of requests daily. Achieved 10x performance improvement and 60% cost reduction.',
       tags: ['Docker', 'Kubernetes', 'AWS', 'Node.js', 'Microservices'],
-      image: '/services/projects/photo-1460925895917-afdab827c52f.webp'
+      image: '/services/cloud-services/cloud-native-microservices-platform.webp'
     },
     {
       name: 'DevOps CI/CD Pipeline Implementation',
       description: 'A complete CI/CD pipeline with automated testing, deployment, and monitoring, including blue-green deployments and rollback capabilities. Reduced deployment time from days to minutes.',
       tags: ['Jenkins', 'Docker', 'Kubernetes', 'AWS', 'CI/CD'],
-      image: '/services/projects/photo-1521737604893-d14cc237f11d.webp'
+      image: '/services/cloud-services/devops-ci-cd-pipeline-implementation.webp'
     },
     {
       name: 'Cloud Security & Compliance Framework',
       description: 'A comprehensive cloud security framework with zero-trust architecture, multi-factor authentication, and automated compliance reporting for GDPR, HIPAA, and SOC 2.',
       tags: ['AWS', 'Security', 'Compliance', 'Monitoring', 'Encryption'],
-      image: '/services/projects/photo-1563013544-824ae1b704d3.webp'
+      image: '/services/cloud-services/cloud-security-compliance-framework.webp'
     },
     {
       name: 'Serverless Application Architecture',
       description: 'A cost-effective serverless solution using AWS Lambda and API Gateway for scalable applications, achieving 70% cost reduction versus traditional server-based architecture.',
       tags: ['AWS Lambda', 'API Gateway', 'DynamoDB', 'CloudFront', 'Serverless'],
-      image: '/services/projects/photo-1551434678-e076c223a692.webp'
+      image: '/services/cloud-services/serverless-application-architecture.webp'
     }
   ],
 };

@@ -102,42 +102,48 @@ const service = {
     { name: 'HubSpot', icon: 'https://cdn.simpleicons.org/hubspot' },
     { name: 'Mailchimp', icon: 'https://cdn.simpleicons.org/mailchimp' }
   ],
+  processImages: [
+    ['/services/digital-reach/process-1.webp', 'Strategy Development'],
+    ['/services/digital-reach/process-2.webp', 'Campaign Planning'],
+    ['/services/digital-reach/process-3.webp', 'Execution & Optimization'],
+    ['/services/digital-reach/process-4.webp', 'Growth & Scaling']
+  ],
   fallbackProjects: [
     {
       name: 'SEO Campaign Success',
       description: 'Increased organic traffic by 300% and improved search rankings for competitive keywords.',
       tags: ['SEO', 'Content Marketing', 'Link Building', 'Analytics'],
-      image: '/services/projects/photo-1551288049-bebda4e38f71.webp'
+      image: '/services/digital-reach/seo-campaign-success.webp'
     },
     {
       name: 'Social Media Growth',
       description: 'Grew social media following by 500% and increased engagement rates across all platforms.',
       tags: ['Social Media', 'Content Strategy', 'Community Management', 'Influencer Marketing'],
-      image: '/services/projects/photo-1611162617474-5b21e879e113.webp'
+      image: '/services/digital-reach/social-media-growth.webp'
     },
     {
       name: 'PPC Campaign Optimization',
       description: 'Reduced cost-per-acquisition by 40% while increasing conversion rates and ROI.',
       tags: ['Google Ads', 'Facebook Ads', 'Analytics', 'Conversion Optimization'],
-      image: '/services/projects/photo-1460925895917-afdab827c52f.webp'
+      image: '/services/digital-reach/ppc-campaign-optimization.webp'
     },
     {
       name: 'Content Marketing Strategy',
       description: 'Developed content strategy that generated 10,000+ monthly visitors and 200+ leads.',
       tags: ['Content Strategy', 'Blog Writing', 'Email Marketing', 'Marketing Automation'],
-      image: '/services/projects/photo-1451187580459-43490279c0fa.webp'
+      image: '/services/digital-reach/content-marketing-strategy.webp'
     },
     {
       name: 'Brand Awareness Campaign',
       description: 'Increased brand recognition by 250% through multi-channel marketing campaigns.',
       tags: ['Brand Strategy', 'PR', 'Influencer Marketing', 'Event Marketing'],
-      image: '/services/projects/photo-1552664730-d307ca884978.webp'
+      image: '/services/digital-reach/brand-awareness-campaign.webp'
     },
     {
       name: 'Email Marketing Success',
       description: 'Achieved 25% open rates and 5% click-through rates with personalized email campaigns.',
       tags: ['Email Marketing', 'Marketing Automation', 'A/B Testing', 'CRM Integration'],
-      image: '/services/projects/photo-1551434678-e076c223a692.webp'
+      image: '/services/digital-reach/email-marketing-success.webp'
     }
   ],
 };
