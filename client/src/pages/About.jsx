@@ -212,14 +212,6 @@ const About = () => {
       <section className="about-hero">
         <div className="container">
           <div className="about-hero-content">
-            <div 
-              className={`about-hero-badge ${visibleElements.heroBadge ? 'fade-up-visible' : 'fade-up-hidden'}`}
-              data-animate-id="heroBadge"
-              style={{ transitionDelay: '0s' }}
-            >
-              <span className="about-hero-badge-icon">◆</span>
-              <span>About Code Lemon Technologies</span>
-            </div>
             <h1 
               className={`about-hero-title ${visibleElements.heroTitle ? 'fade-up-visible' : 'fade-up-hidden'}`}
               data-animate-id="heroTitle"
