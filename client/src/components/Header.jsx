@@ -22,7 +22,8 @@ const Header = () => {
     { name: 'Logo and Brand Design', path: '/brand-identity-design' },
     { name: 'UI/UX Design', path: '/uiux-design' },
     { name: 'Cloud Services', path: '/cloud-services' },
-    { name: 'Staffing Solutions', path: '/staffing-solutions' }
+    { name: 'Staffing Solutions', path: '/staffing-solutions' },
+    { name: 'SAP Consulting & Training', path: '/sap-consulting' }
   ];
 
   const closeMenu = () => setIsMobileMenuOpen(false);

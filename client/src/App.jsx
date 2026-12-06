@@ -23,6 +23,7 @@ import BrandIdentityDesign from './pages/BrandIdentityDesign';
 import CloudServices from './pages/CloudServices';
 import StaffingSolutions from './pages/StaffingSolutions';
 import UiuxDesign from './pages/UiuxDesign';
+import SapConsulting from './pages/SapConsulting';
 import IndustriesPage from './pages/IndustriesPage';
 import SolutionsPage from './pages/SolutionsPage';
 import Privacy from './pages/Privacy';
@@ -54,7 +55,8 @@ function PublicLayout({ children }) {
   const { pathname } = useLocation();
   const servicePath = pathname.replace(/\/+$/, '').toLowerCase();
   const service = servicesList.find(({ slug }) => `/${slug}` === servicePath);
-  const pageClass = pathname === '/' ? 'Home' : service && 'service-detail';
+  const isSapPage = servicePath === '/sap-consulting';
+  const pageClass = pathname === '/' ? 'Home' : (service || isSapPage) ? 'service-detail' : undefined;
 
   return (
     <div className="App">
@@ -118,6 +120,7 @@ function App() {
                   <Route path="/cloud-services" element={<CloudServices />} />
                   <Route path="/staffing-solutions" element={<StaffingSolutions />} />
                   <Route path="/uiux-design" element={<UiuxDesign />} />
+                  <Route path="/sap-consulting" element={<SapConsulting />} />
                   <Route path="/industries" element={<IndustriesPage />} />
                   <Route path="/solutions" element={<SolutionsPage />} />
                   <Route path="/privacy" element={<Privacy />} />

@@ -1,5 +1,6 @@
 /* Contact page - Contact form with validation and submission */
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { submitContact } from '../utils/api';
 import { createInquiry } from '../firebase/inquiriesService';
 import { sendInquiryNotification } from '../utils/emailNotify';
@@ -8,13 +9,22 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 import './Contact.css';
 
 const Contact = () => {
+  const [searchParams] = useSearchParams();
+  const initialSubject = searchParams.get('subject') || '';
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    subject: '',
+    subject: initialSubject,
     message: '',
   });
+
+  useEffect(() => {
+    const paramSubject = searchParams.get('subject');
+    if (paramSubject) {
+      setFormData((prev) => ({ ...prev, subject: paramSubject }));
+    }
+  }, [searchParams]);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState(null);
