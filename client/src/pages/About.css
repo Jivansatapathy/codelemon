@@ -13,7 +13,7 @@
 .about-hero { padding: clamp(120px, 14vw, 180px) 0 clamp(36px, 5vw, 64px); }
 .about-hero-badge, .about-values-badge, .about-why-badge { display: block; width: fit-content; margin-bottom: 20px; padding: 6px 14px; border-radius: 99px; background: #0d1a21; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fffefa;}
 .about-hero-badge-icon, .about-values-badge-icon, .about-why-badge-icon { display: none; }
-.about-hero-title { margin: 0; max-width: 16ch; font-size: clamp(2.05rem, 5.8vw, 4.7rem); font-weight: 650; line-height: .98; letter-spacing: -.055em; color: var(--pg-ink); }
+.about-hero-title { margin: 0; max-width: 16ch; font-size: var(--fs-hero); font-weight: 650; line-height: .98; letter-spacing: -.055em; color: var(--pg-ink); }
 .about-hero-title-accent { display: block; text-decoration: none; width: fit-content; }
 .about-hero-description { margin: 24px 0 0; max-width: 60ch; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--pg-muted); }
 .about-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
@@ -31,11 +31,11 @@
 .about-mission-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 26px); }
 .about-mission-card { padding: clamp(24px, 3.5vw, 44px); border: 1px solid var(--pg-line); border-radius: 16px; background: var(--pg-white); }
 .about-mission-icon, .about-value-icon-wrapper { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 28px; border-radius: 50%; background: #0d1a21; font-size: 1.1rem; color: #fffefa;}
-.about-mission-title { margin: 0; font-size: clamp(1.5rem, 2.8vw, 2.25rem); font-weight: 650; letter-spacing: -.04em; }
+.about-mission-title { margin: 0; font-size: var(--fs-sub); font-weight: 650; letter-spacing: -.04em; }
 .about-mission-text { margin: 12px 0 0; color: var(--pg-muted); font-size: 1.0625rem; }
 .about-stats { padding: clamp(40px, 6vw, 80px) 0; background: var(--pg-ink); color: var(--pg-paper); }
 .about-stats-header { max-width: 700px; margin-bottom: clamp(24px, 4vw, 44px); }
-.about-stats-title, .about-values-title, .about-why-title { margin: 0; font-size: clamp(2rem, 4.5vw, 3.75rem); font-weight: 650; line-height: 1.02; letter-spacing: -.05em; }
+.about-stats-title, .about-values-title, .about-why-title { margin: 0; font-size: var(--fs-section); font-weight: 650; line-height: 1.02; letter-spacing: -.05em; }
 .about-stats-title { color: #fffefa; }
 .about-stats-description, .about-values-description, .about-why-description { margin: 16px 0 0; font-size: 1.125rem; color: var(--pg-muted); }
 .about-stats-description { color: rgba(245, 245, 237, .75); }

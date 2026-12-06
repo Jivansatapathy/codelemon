@@ -9,13 +9,13 @@
 .contact-hero { padding: clamp(120px, 14vw, 180px) 0 clamp(28px, 4vw, 52px); position: relative; }
 .contact-badge { display: inline-block; margin-bottom: 20px; padding: 6px 14px; border-radius: 99px; background: #0d1a21; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fffefa;}
 .contact-badge-icon { display: none; }
-.contact-hero-title { margin: 0; max-width: 14ch; font-size: clamp(2.05rem, 5.8vw, 4.7rem); font-weight: 650; line-height: .98; letter-spacing: -.055em; color: var(--pg-ink); }
+.contact-hero-title { margin: 0; max-width: 14ch; font-size: var(--fs-hero); font-weight: 650; line-height: .98; letter-spacing: -.055em; color: var(--pg-ink); }
 .contact-hero-title-accent { text-decoration: none; }
 .contact-hero-description { margin: 24px 0 0; max-width: 56ch; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--pg-muted); }
 .contact-main { padding: clamp(28px, 4vw, 56px) 0 clamp(64px, 9vw, 120px); }
 .contact-wrapper { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
 .contact-info { padding-top: 8px; }
-.contact-info-title { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 650; letter-spacing: -.04em; }
+.contact-info-title { margin: 0; font-size: var(--fs-sub); font-weight: 650; letter-spacing: -.04em; }
 .contact-info-description { margin: 12px 0 0; color: var(--pg-muted); }
 .contact-info-items { margin-top: 24px; border-top: 1px solid var(--pg-ink); }
 .contact-info-item { display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--pg-line); }
@@ -24,7 +24,7 @@
 .contact-info-item-text { margin: 0; color: var(--pg-muted); }
 .contact-info-item-text a { color: var(--pg-ink); text-decoration: none; }
 .contact-form-wrapper { padding: clamp(22px, 3.5vw, 44px); border: 1px solid var(--pg-line); border-radius: 16px; background: var(--pg-white); }
-.contact-form-title { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 650; letter-spacing: -.04em; }
+.contact-form-title { margin: 0; font-size: var(--fs-sub); font-weight: 650; letter-spacing: -.04em; }
 .contact-form-subtitle { margin: 10px 0 24px; color: var(--pg-muted); }
 .contact-form { display: grid; gap: 16px; }
 .contact-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }

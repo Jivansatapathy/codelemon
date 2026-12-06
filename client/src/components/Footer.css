@@ -10,7 +10,7 @@
 .Footer > .container { width: min(1280px, 100% - 2 * clamp(20px, 6.2vw, 88px)); max-width: none; margin: 0 auto; padding: 0; }
 
 .Footer__cta { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: clamp(32px, 5vw, 64px); border-bottom: 1px solid var(--ft-line); }
-.Footer__cta-title { margin: 0; max-width: 16ch; font-size: clamp(2.25rem, 6vw, 5rem); font-weight: 650; line-height: 1; letter-spacing: -.055em; color: #fffefa; }
+.Footer__cta-title { margin: 0; max-width: 16ch; font-size: var(--fs-section); font-weight: 650; line-height: 1; letter-spacing: -.055em; color: #fffefa; }
 .Footer__cta-title span { color: #fffefa; }
 .Footer__cta-button { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 8px; background: #fffefa; color: var(--ft-ink); font-weight: 700; text-decoration: none; transition: transform 200ms var(--ft-ease); }
 .Footer__cta-button:hover { transform: translateY(-2px); }

@@ -84,7 +84,7 @@
 }
 
 .sap-hero h1 {
-  font-size: clamp(1.65rem, 3vw, 3rem);
+  font-size: var(--fs-hero);
   line-height: 1.01;
   text-wrap: balance;
 }
@@ -2105,7 +2105,7 @@
 }
 .sap-hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
 .sap-hero-kicker { display: block; width: fit-content; margin: 0 0 18px; padding: 6px 14px; border-radius: 99px; background: #0d1a21; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fffefa;}
-.sap-hero h1 { max-width: 13ch; font-size: clamp(2.05rem, 4.1vw, 4rem); line-height: .97; letter-spacing: -.055em; }
+.sap-hero h1 { max-width: 13ch; font-size: var(--fs-hero); line-height: .97; letter-spacing: -.055em; }
 .sap-hero-accent { text-decoration: none; }
 .sap-hero-subtitle { margin-top: clamp(16px, 2vw, 26px); font-size: clamp(1.15rem, 1.7vw, 1.4rem); }
 .sap-hero-body { font-size: 1.0625rem; max-width: 56ch; }
@@ -2125,9 +2125,9 @@
    =========================== */
 .sap-page .service-section { padding-block: clamp(56px, 8vw, 112px); }
 .sap-page .service-label { display: inline-block; margin-bottom: 18px; padding: 6px 14px; border-radius: 99px; background: #0d1a21; color: #fffefa; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.sap-page .service-section-head h2 { font-size: clamp(1.9rem, 3.4vw, 3.1rem); line-height: 1.06; letter-spacing: -.05em; text-wrap: balance; }
+.sap-page .service-section-head h2 { font-size: var(--fs-section); line-height: 1.06; letter-spacing: -.05em; text-wrap: balance; }
 .sap-page .service-section-head > p:not(.service-label) { font-size: clamp(1.05rem, 1.5vw, 1.2rem); }
-.sap-page .sap-subsection-heading { font-size: clamp(1.5rem, 2.8vw, 2.25rem); letter-spacing: -.045em; margin-bottom: 16px; }
+.sap-page .sap-subsection-heading { font-size: var(--fs-sub); letter-spacing: -.045em; margin-bottom: 16px; }
 .sap-page .sap-split-intro { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 5vw, 80px); padding-bottom: clamp(28px, 4vw, 48px); border-bottom: 1px solid var(--service-line); margin-bottom: clamp(28px, 4vw, 48px); }
 .sap-page .sap-prose-stack { font-size: clamp(1.02rem, 1.3vw, 1.15rem); line-height: 1.7; gap: 14px; }
 
@@ -2158,7 +2158,7 @@
 
 /* 4/5. fresher */
 .sap-fresher-banner { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 5vw, 72px); }
-.sap-fresher-banner h2 { font-size: clamp(1.9rem, 3.4vw, 3.1rem); letter-spacing: -.05em; }
+.sap-fresher-banner h2 { font-size: var(--fs-section); letter-spacing: -.05em; }
 .sap-announcement { border-radius: 99px; padding: 8px 16px; }
 .sap-objective-callout { border-radius: 0 12px 12px 0; background: var(--service-white); }
 .sap-pillars-card { background: var(--service-ink); border-color: var(--service-ink); color: var(--service-paper); }
@@ -2196,7 +2196,7 @@
 
 /* 10. final CTA */
 .sap-final-cta { background: var(--service-ink); }
-.sap-final-cta h2 { letter-spacing: -.05em; max-width: 20ch; font-size: clamp(2rem, 3.8vw, 3.4rem); }
+.sap-final-cta h2 { letter-spacing: -.05em; max-width: 20ch; font-size: var(--fs-section); }
 .sap-final-label { display: inline-block; padding: 6px 14px; border-radius: 99px; background: #fffefa; color: var(--service-ink); font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .sap-cta-card { background: transparent; border: 1px solid rgba(245, 245, 237, .25); }
 .sap-cta-card h3 { letter-spacing: -.03em; }
@@ -2225,7 +2225,7 @@
 
 /* Training section - new layout: title + lead, then image beside numbered points */
 .sap-train-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 5vw, 80px); align-items: end; padding-bottom: clamp(28px, 4vw, 48px); border-bottom: 1px solid var(--service-line); }
-.sap-train-top h2 { margin: 0; font-size: clamp(1.9rem, 3.4vw, 3.1rem); line-height: 1.06; letter-spacing: -.05em; text-wrap: balance; }
+.sap-train-top h2 { margin: 0; font-size: var(--fs-section); line-height: 1.06; letter-spacing: -.05em; text-wrap: balance; }
 .sap-train-lead { margin: 0; font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.5; font-weight: 500; letter-spacing: -.02em; color: var(--service-ink); }
 .sap-train-body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 72px); align-items: stretch; margin-top: clamp(28px, 4vw, 48px); }
 .sap-media-frame--training { margin: 0; display: grid; place-items: center; background: var(--service-white); }
@@ -2275,7 +2275,7 @@
 
 /* Commitment - title + lead, then three supporting points */
 .sap-commit-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 5vw, 80px); align-items: end; padding-bottom: clamp(28px, 4vw, 48px); border-bottom: 1px solid var(--service-line); }
-.sap-commit-top h2 { margin: 0; font-size: clamp(1.9rem, 3.4vw, 3.1rem); line-height: 1.06; letter-spacing: -.05em; text-wrap: balance; }
+.sap-commit-top h2 { margin: 0; font-size: var(--fs-section); line-height: 1.06; letter-spacing: -.05em; text-wrap: balance; }
 .sap-commit-lead { margin: 0; font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.5; font-weight: 500; letter-spacing: -.02em; color: var(--service-ink); }
 .sap-commit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.8vw, 22px); margin: clamp(24px, 3.5vw, 40px) 0 0; padding: 0; list-style: none; }
 .sap-commit-card { display: flex; flex-direction: column; gap: 28px; padding: clamp(20px, 2.6vw, 30px); border: 1px solid var(--service-line); border-radius: 16px; background: var(--service-white); transition: transform 230ms var(--service-ease); }

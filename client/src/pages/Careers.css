@@ -10,14 +10,14 @@
 .careers-badge, .careers-positions-badge, .careers-benefits-badge, .careers-culture-badge, .careers-application-badge { display: inline-flex; width: fit-content; gap: 6px; margin-bottom: 20px; padding: 6px 14px; border-radius: 99px; background: #0d1a21; color: #fffefa; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .careers-benefits .careers-benefits-badge { background: #fffefa; color: var(--pg-ink); }
 .careers-badge-icon, .careers-positions-badge-icon, .careers-benefits-badge-icon, .careers-culture-badge-icon { display: none; }
-.careers-hero-title { margin: 0; max-width: 14ch; font-size: clamp(2.05rem, 5.8vw, 4.7rem); font-weight: 650; line-height: .98; letter-spacing: -.055em; }
+.careers-hero-title { margin: 0; max-width: 14ch; font-size: var(--fs-hero); font-weight: 650; line-height: .98; letter-spacing: -.055em; }
 .careers-hero-title-accent { text-decoration: none; }
 .careers-hero-description { margin: 24px 0 0; max-width: 56ch; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--pg-muted); }
 .careers-positions, .careers-benefits, .careers-culture, .careers-application { padding: clamp(48px, 7vw, 96px) 0; }
 .careers-benefits { background: var(--pg-ink); color: var(--pg-paper); }
 .careers-culture { background: var(--pg-tone); }
 .careers-positions-header, .careers-benefits-header, .careers-culture-header { max-width: 760px; margin-bottom: clamp(24px, 4vw, 44px); }
-.careers-positions-title, .careers-benefits-title, .careers-culture-header .careers-culture-title, .careers-application-title { margin: 0; font-size: clamp(2rem, 4.5vw, 3.75rem); font-weight: 650; line-height: 1.02; letter-spacing: -.05em; }
+.careers-positions-title, .careers-benefits-title, .careers-culture-header .careers-culture-title, .careers-application-title { margin: 0; font-size: var(--fs-section); font-weight: 650; line-height: 1.02; letter-spacing: -.05em; }
 .careers-benefits-title { color: #fffefa; }
 .careers-positions-description, .careers-benefits-description, .careers-culture-header .careers-culture-description, .careers-application-description { margin: 16px 0 0; font-size: 1.125rem; color: var(--pg-muted); }
 .careers-benefits-description { color: rgba(245, 245, 237, .78); }

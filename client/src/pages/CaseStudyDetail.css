@@ -19,7 +19,7 @@
 .csd-back { display: inline-block; margin-bottom: 28px; color: var(--csd-ink); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--csd-line); }
 .csd-back:hover { border-color: var(--csd-ink); }
 .csd-eyebrow { display: block; width: fit-content; margin: 0 0 20px; padding: 6px 14px; border-radius: 99px; background: #0d1a21; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fffefa;}
-.csd-title { margin: 0; max-width: 18ch; font-size: clamp(1.85rem, 5.1vw, 4.15rem); font-weight: 650; line-height: 1; letter-spacing: -.055em; }
+.csd-title { margin: 0; max-width: 18ch; font-size: var(--fs-hero); font-weight: 650; line-height: 1; letter-spacing: -.055em; }
 .csd-lead { margin: 24px 0 0; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--csd-muted); }
 
 .csd-cover { margin: 0; overflow: hidden; border-radius: 16px; background: var(--csd-tone); aspect-ratio: 2.1; }
@@ -34,7 +34,7 @@
 .csd-section--tone { background: var(--csd-tone); }
 .csd-split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(24px, 5vw, 80px); }
 .csd-kicker { margin: 0 0 14px; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--csd-muted); }
-.csd-section h2 { margin: 0; font-size: clamp(1.9rem, 4vw, 3.25rem); font-weight: 650; line-height: 1.04; letter-spacing: -.045em; }
+.csd-section h2 { margin: 0; font-size: var(--fs-section); font-weight: 650; line-height: 1.04; letter-spacing: -.045em; }
 .csd-body { margin: 0; font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.6; color: var(--csd-muted); }
 .csd-body--wide { max-width: 62ch; margin-top: 20px; }
 
@@ -78,7 +78,7 @@
 
 .csd-next { padding: clamp(32px, 5vw, 64px) 0; border-bottom: 1px solid var(--csd-line); }
 .csd-next-link { display: flex; flex-direction: column; gap: 6px; color: inherit; text-decoration: none; }
-.csd-next-title { font-size: clamp(1.75rem, 4.5vw, 3.5rem); font-weight: 650; letter-spacing: -.045em; line-height: 1.05; }
+.csd-next-title { font-size: var(--fs-section); font-weight: 650; letter-spacing: -.045em; line-height: 1.05; }
 .csd-next-title span { display: inline-block; transition: transform 200ms var(--csd-ease); }
 .csd-next-link:hover .csd-next-title span { transform: translateX(6px); }
 .csd-next-meta { color: var(--csd-muted); }

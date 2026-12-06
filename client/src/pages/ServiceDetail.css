@@ -94,7 +94,7 @@ body:has(.service-detail) { padding-top: 0; }
 .service-breadcrumb a:hover { color: var(--service-ink); }
 
 .service-detail .service-hero h1 {
-  font-size: clamp(1.95rem, 3.7vw, 3.7rem);
+  font-size: var(--fs-hero);
   line-height: .99;
   text-wrap: balance;
 }
@@ -198,7 +198,7 @@ body:has(.service-detail) { padding-top: 0; }
 .service-section-head { margin-bottom: clamp(30px, 5vw, 68px); }
 .service-section-head h2 {
   max-width: 19ch;
-  font-size: clamp(2.35rem, 4.8vw, 5rem);
+  font-size: var(--fs-section);
   line-height: 1.01;
   text-wrap: balance;
 }
@@ -370,7 +370,7 @@ body:has(.service-detail) { padding-top: 0; }
 .service-detail .cta-section--service .cta-title {
   max-width: none;
   margin-bottom: 1.25rem;
-  font-size: clamp(2.4rem, 4.7vw, 4.6rem);
+  font-size: var(--fs-section);
   font-weight: 650;
   line-height: 1.02;
   letter-spacing: -.055em;
@@ -439,8 +439,8 @@ body:has(.service-detail) { padding-top: 0; }
   .service-hero-media { aspect-ratio: 1.42; }
   .service-hero .service-breadcrumb { margin-bottom: 10px; }
   .service-hero .service-actions { margin-top: 20px; }
-  .service-detail .service-hero h1 { font-size: clamp(1.8rem, 6.5vw, 2.75rem); }
-  .service-section-head h2 { font-size: clamp(2rem, 7.5vw, 3.25rem); }
+  .service-detail .service-hero h1 { font-size: var(--fs-hero); }
+  .service-section-head h2 { font-size: var(--fs-section); }
   .service-project-grid { gap: 14px; }
   .service-index .service-wrap { justify-content: space-between; gap: 0 4px; }
   .service-process-layout { grid-template-columns: 1fr; }

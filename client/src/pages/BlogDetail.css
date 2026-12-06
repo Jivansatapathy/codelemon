@@ -12,7 +12,7 @@
 .blog-detail-back-link:hover { border-color: var(--pg-ink); }
 .blog-detail-badge { display: block; width: fit-content; margin-bottom: 20px; padding: 6px 14px; border-radius: 99px; background: #0d1a21; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fffefa;}
 .blog-detail-badge-icon { display: none; }
-.blog-detail-title { margin: 0; max-width: 20ch; font-size: clamp(1.75rem, 4.3vw, 3.6rem); font-weight: 650; line-height: 1.02; letter-spacing: -.055em; color: var(--pg-ink); }
+.blog-detail-title { margin: 0; max-width: 20ch; font-size: var(--fs-hero); font-weight: 650; line-height: 1.02; letter-spacing: -.055em; color: var(--pg-ink); }
 .blog-detail-subtitle { margin: 20px 0 0; max-width: 60ch; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--pg-muted); }
 .blog-detail-meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--pg-line); color: var(--pg-muted); font-size: .9375rem; }
 .blog-detail-meta-item { display: flex; align-items: center; gap: 8px; }
@@ -32,7 +32,7 @@
 .blog-detail-paragraph, .blog-detail-rich-content { font-size: 1.0625rem; line-height: 1.8; color: var(--pg-muted); }
 .blog-detail-paragraph { margin: 0 0 1.4rem; }
 .blog-detail-rich-content h2, .blog-detail-rich-content h3 { color: var(--pg-ink); font-weight: 650; letter-spacing: -.035em; line-height: 1.15; scroll-margin-top: 110px; }
-.blog-detail-rich-content h2 { margin: 2.5rem 0 1rem; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.blog-detail-rich-content h2 { margin: 2.5rem 0 1rem; font-size: var(--fs-sub); }
 .blog-detail-rich-content h3 { margin: 2rem 0 .875rem; font-size: clamp(1.25rem, 2.2vw, 1.6rem); }
 .blog-detail-rich-content p { margin: 0 0 1.4rem; }
 .blog-detail-rich-content ul, .blog-detail-rich-content ol { margin: 0 0 1.4rem 1.4rem; }
@@ -42,7 +42,7 @@
 .blog-detail-rich-content blockquote { margin: 1.75rem 0; padding: .5rem 0 .5rem 1.25rem; border-left: 4px solid #132c39; font-size: 1.2rem; font-weight: 500; color: var(--pg-ink); }
 .blog-detail-rich-content a { color: var(--pg-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .blog-detail-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--pg-ink); }
-.blog-detail-faq h2 { margin: 0 0 1.25rem; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 650; letter-spacing: -.035em; }
+.blog-detail-faq h2 { margin: 0 0 1.25rem; font-size: var(--fs-sub); font-weight: 650; letter-spacing: -.035em; }
 .blog-detail-faq-item { margin-bottom: .75rem; padding: 1rem 1.25rem; border: 1px solid var(--pg-line); border-radius: 10px; background: var(--pg-white); }
 .blog-detail-faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; cursor: pointer; font-weight: 700; color: var(--pg-ink); }
 .blog-detail-faq-item summary::-webkit-details-marker { display: none; }
@@ -58,7 +58,7 @@
 .blog-detail-toc-item--active button { color: var(--pg-ink); font-weight: 700; border-left-color: var(--pg-ink); }
 .blog-detail-toc-item button:focus-visible, .blog-detail-back-link:focus-visible { outline: 3px solid var(--pg-ink); outline-offset: 2px; }
 .blog-detail-related { padding: clamp(32px, 5vw, 64px) 0 clamp(48px, 7vw, 96px); background: var(--pg-tone); }
-.blog-detail-related-title { margin: 0 0 24px; font-size: clamp(1.75rem, 3.5vw, 2.75rem); font-weight: 650; letter-spacing: -.045em; }
+.blog-detail-related-title { margin: 0 0 24px; font-size: var(--fs-section); font-weight: 650; letter-spacing: -.045em; }
 .blog-detail-related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 26px); }
 @media (max-width: 960px) { .blog-detail-layout--with-toc { grid-template-columns: 1fr; } .blog-detail-layout--with-toc .blog-detail-article { order: 1; } .blog-detail-layout--with-toc .blog-detail-toc { order: 0; } .blog-detail-toc-inner { position: static; } .blog-detail-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .blog-detail-related-grid { grid-template-columns: 1fr; } .blog-detail-image-wrapper { aspect-ratio: 1.5; } }
