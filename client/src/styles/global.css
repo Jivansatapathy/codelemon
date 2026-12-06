@@ -1,8 +1,8 @@
 /* Single heading-size scale used by every page. Change here to resize headings site-wide. */
 :root {
-  --fs-hero: clamp(2rem, 4.8vw, 4rem);      /* page title (h1) */
-  --fs-section: clamp(1.75rem, 3.4vw, 3rem); /* section heading (h2) */
-  --fs-sub: clamp(1.3rem, 2.2vw, 1.75rem);   /* sub-heading (h3) */
+  --fs-hero: clamp(1.75rem, 3.6vw, 2.5rem);      /* page title (h1) */
+  --fs-section: clamp(1.5rem, 2.8vw, 2rem); /* section heading (h2) */
+  --fs-sub: clamp(1.25rem, 2.4vw, 2rem);   /* sub-heading (h3) */
 }
 
 /* Global styles for Code Lemon Tech - Base resets, typography, and utility classes */
