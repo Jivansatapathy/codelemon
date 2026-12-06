@@ -26,7 +26,7 @@
   --font-text: var(--font-display);
   --display-weight: 600;
   --display-tracking: -.065em;
-  --t-h2: clamp(2.65rem, 5.7vw, 6.1rem);
+  --t-h2: clamp(2rem, 4.2vw, 3.9rem);
   --t-lead: 1.3rem;
   --gutter: clamp(20px, 4.3vw, 72px);
   --s-2: 8px;
@@ -231,7 +231,7 @@
   letter-spacing: .025em;
 }
 
-.Home h1 { font-size: clamp(2.3rem, 5.1vw, 5.2rem); }
+.Home h1 { font-size: clamp(2.1rem, 4.5vw, 4.4rem); }
 .home-title-line { display: block; }
 
 .home-title-area { max-width: 100%; }
@@ -379,7 +379,7 @@
 .home-services { background: var(--white); }
 .home-service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 4vw, 66px); }
 .home-service { border-top: 3px solid var(--navy); padding-top: 20px; }
-.home-service h3 { font-size: clamp(1.6rem, 2.6vw, 2.5rem); }
+.home-service h3 { font-size: clamp(1.4rem, 2.1vw, 2rem); }
 .home-service p { margin-block: 13px 22px; max-width: 34ch; min-height: 3em; color: var(--muted); }
 .home-service li { border-top: 1px solid var(--line); }
 .home-service li:last-child { border-bottom: 1px solid var(--line); }
@@ -520,7 +520,7 @@
   color: var(--muted);
 }
 .home-stat-grid dd {
-  font-size: clamp(2.4rem, 4.3vw, 4rem);
+  font-size: clamp(2rem, 3.4vw, 3.2rem);
   font-weight: 650;
   letter-spacing: -.065em;
   line-height: 1;
@@ -544,7 +544,7 @@
 
 @media (max-width: 1023px) {
   .Home { --nav: 72px; }
-  .Home h1 { font-size: clamp(2.2rem, 5.1vw, 3.75rem); }
+  .Home h1 { font-size: clamp(2rem, 4.5vw, 3.3rem); }
 }
 
 @media (max-width: 767px) {
@@ -575,7 +575,7 @@
   .Home { --nav: 51px; }
   .home-hero-copy { padding-block: 32px; }
   .Home h1 { font-size: clamp(1.5rem, 7.7vw, 2.5rem); }
-  .Home h2 { font-size: clamp(2.45rem, 10.4vw, 3.2rem); }
+  .Home h2 { font-size: clamp(1.8rem, 8vw, 2.4rem); }
   .home-actions { width: 100%; }
   .home-actions > * { width: 100%; }
   .home-hero-services { width: 100%; }
