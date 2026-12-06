@@ -107,8 +107,11 @@ button.nav-link {
   text-align: left;
 }
 
-.nav-link:hover {
-  color: var(--brand-secondary);
+.nav-link:hover,
+.nav-link:focus,
+.nav-link:active,
+.nav-link:visited {
+  color: #ffffff;
 }
 
 /* Current page: white text on a light pill so it stays visible on the dark header */
