@@ -173,7 +173,6 @@ export default function SapConsulting() {
               <span aria-current="page">SAP Consulting &amp; Training</span>
             </nav>
 
-            <p className="sap-hero-kicker sap-hero-stagger">{sapHeroContent.kicker}</p>
             <h1 id="sap-hero-title" className="sap-hero-stagger">
               SAP Consulting &amp; <span className="sap-hero-accent">Corporate Training</span>
             </h1>
