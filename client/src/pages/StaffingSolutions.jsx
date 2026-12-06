@@ -54,6 +54,12 @@ const service = {
     { step: '03', title: 'Interview & Selection', description: 'We coordinate interviews, provide candidate insights, and support your decision-making process.' },
     { step: '04', title: 'Onboarding & Support', description: 'We facilitate smooth onboarding and provide ongoing support to ensure successful integration.' }
   ],
+  processImages: [
+    ['/services/staffing/process-1.webp', 'Team meeting to define hiring requirements'],
+    ['/services/staffing/process-2.webp', 'Recruiter screening candidate documents at a laptop'],
+    ['/services/staffing/process-3.webp', 'Handshake at a job interview'],
+    ['/services/staffing/process-4.webp', 'Colleagues welcoming a new team member']
+  ],
   toolItems: [
     { name: 'Permanent Placement', icon: 'fas fa-briefcase' },
     { name: 'Contract Staffing', icon: 'fas fa-file-contract' },
@@ -67,37 +73,37 @@ const service = {
       name: 'Tech Talent Acquisition Program',
       description: 'A comprehensive tech talent acquisition program that successfully placed 50+ senior developers and engineers across leading tech companies with 95% retention rate, through targeted sourcing and rigorous screening.',
       tags: ['50+ Placements', '95% Retention', '30 Days Avg. Time', 'Tech Talent'],
-      image: '/home/discovery.webp'
+      image: '/services/staffing/tech-talent.webp'
     },
     {
       name: 'Executive Search Program',
       description: 'An elite executive search program for C-level placements in Fortune 500 companies with comprehensive background verification. Successfully placed 25+ executives with 100% verification.',
       tags: ['25+ Executives', '100% Verified', '60 Days Avg. Time', 'Executive Search'],
-      image: '/services/projects/photo-1521737604893-d14cc237f11d.webp'
+      image: '/services/staffing/executive.webp'
     },
     {
       name: 'Contract Staffing Solution',
       description: 'A flexible contract staffing solution for project-based work with seamless onboarding. Successfully deployed 200+ contractors with quick onboarding and high client satisfaction.',
       tags: ['200+ Contractors', '24/7 Support', 'Quick Onboarding', 'Contract Staffing'],
-      image: '/services/projects/photo-1552664730-d307ca884978.webp'
+      image: '/services/staffing/contract.webp'
     },
     {
       name: 'Remote Team Building',
       description: 'A complete remote team setup service with talent sourcing, onboarding, and ongoing management. Successfully built 100+ remote teams with seamless integration and high productivity.',
       tags: ['100+ Remote Teams', 'Global Talent Pool', 'Seamless Integration', 'Remote Work'],
-      image: '/services/projects/photo-1551434678-e076c223a692.webp'
+      image: '/services/staffing/remote.webp'
     },
     {
       name: 'IT Staff Augmentation',
       description: 'An on-demand IT professionals service for short-term projects with rapid deployment. Successfully deployed 150+ IT professionals with rapid turnaround and high satisfaction.',
       tags: ['150+ IT Professionals', '48hr Deployment', 'Expert Matching', 'IT Staffing'],
-      image: '/services/projects/photo-1551434678-e076c223a692.webp'
+      image: '/services/staffing/it-staff.webp'
     },
     {
       name: 'Talent Pipeline Development',
       description: 'A long-term talent pipeline strategy with proactive sourcing and relationship building. Successfully built a pipeline of 500+ qualified candidates across industries and skill levels.',
       tags: ['500+ Candidates', 'Active Pipeline', 'Strategic Sourcing', 'Talent Pipeline'],
-      image: '/services/projects/photo-1551434678-e076c223a692.webp'
+      image: '/services/staffing/pipeline.webp'
     }
   ],
 };

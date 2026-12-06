@@ -126,8 +126,8 @@ function ServiceHero({ hero }) {
   );
 }
 
-function ProcessPhoto({ index, className = '' }) {
-  const [src, alt] = processPhotos[index];
+function ProcessPhoto({ index, className = '', images }) {
+  const [src, alt] = (images || processPhotos)[index] || processPhotos[index];
   return (
     <figure className={`service-process-photo ${className}`} data-visual>
       <img key={src} src={src} alt={alt} width="1440" height="960" loading="lazy" />
@@ -135,7 +135,7 @@ function ProcessPhoto({ index, className = '' }) {
   );
 }
 
-function ServiceProcess({ heading, steps, industries }) {
+function ServiceProcess({ heading, steps, industries, images }) {
   const [activeStep, setActiveStep] = useState(0);
 
   if (industries) {
@@ -173,13 +173,13 @@ function ServiceProcess({ heading, steps, industries }) {
                     </button>
                   </h3>
                   <p>{description}</p>
-                  {activeStep === index && <ProcessPhoto index={index} className="service-process-photo-mobile" />}
+                  {activeStep === index && <ProcessPhoto index={index} images={images} className="service-process-photo-mobile" />}
                 </li>
               ))}
             </ol>
           </div>
           <div className="service-process-visual">
-            <ProcessPhoto index={activeStep} />
+            <ProcessPhoto index={activeStep} images={images} />
           </div>
         </div>
       </div>
@@ -262,7 +262,7 @@ export default function ServiceDetail({ service }) {
           </ul>
         </div>
       </section>
-      <ServiceProcess heading={service.process} steps={service.steps} industries={service.industries} />
+      <ServiceProcess heading={service.process} steps={service.steps} industries={service.industries} images={service.processImages} />
       <section className="service-section service-tools" id="service-tools" aria-labelledby="service-tools-title">
         <div className="service-wrap wrap">
           <SectionHeader {...service.tools} id="service-tools-title" />
