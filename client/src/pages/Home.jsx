@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import { servicesList } from '../data/servicesList';
 import { sapImages } from '../data/sapConsultingData';
 import { serviceProjectsSeed } from '../data/serviceProjectsSeed';
-import { getAllProjects } from '../firebase/projectsService';
+import { getPublishedPosts } from '../firebase/blogService';
+import { featuredBlog as fallbackFeatured, otherBlogs as fallbackOthers } from '../data/blogPosts';
+import { stripHtml } from '../utils/blogBlocks';
 import './Home.css';
 
 const heroTitleLead = 'built around ';
@@ -80,58 +82,71 @@ const firstProjectByService = (projects) => {
 
 const seedProjects = firstProjectByService(serviceProjectsSeed);
 
-function WorkShowcase() {
-  const [slug, setSlug] = useState('web-development');
-  const [published, setPublished] = useState({});
-  const project = published[slug] || seedProjects[slug];
-  const seedImages = { 'web-development': '/home/commerce.webp', 'app-development': '/home/mobile.webp' };
-  const image = published[slug] ? project.image : seedImages[slug] || project.image;
+const formatPostDate = (post) => {
+  if (post.date) {
+    const iso = /^\d{4}-\d{2}-\d{2}$/.test(post.date) ? new Date(`${post.date}T00:00:00`) : null;
+    return iso ? iso.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : post.date;
+  }
+  const seconds = post.createdAt?.seconds;
+  if (!seconds) return '';
+  return new Date(seconds * 1000).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+};
+
+function BlogShowcase() {
+  const [posts, setPosts] = useState([fallbackFeatured, ...fallbackOthers]);
 
   useEffect(() => {
     let active = true;
-    getAllProjects().then((projects) => {
-      if (active) setPublished(firstProjectByService(projects));
+    getPublishedPosts().then((data) => {
+      if (active && data.length) setPosts(data);
     }).catch(() => {});
     return () => { active = false; };
   }, []);
 
+  const [lead, ...rest] = posts;
+  const more = rest.slice(0, 3);
+  const cover = (event) => {
+    const fallback = '/home/studio.webp';
+    if (event.currentTarget.getAttribute('src') !== fallback) event.currentTarget.src = fallback;
+  };
+
   return (
-    <section className="home-section home-work" id="home-work" aria-labelledby="home-work-title">
+    <section className="home-section home-blog" id="home-blog" aria-labelledby="home-blog-title">
       <div className="home-wrap wrap">
-        <header className="home-section-head home-work-head">
+        <header className="home-section-head home-blog-head">
           <div>
-            <h2 id="home-work-title">Explore our work</h2>
-            <p>See a project example for each service.</p>
+            <h2 id="home-blog-title">Insights from the blog</h2>
+            <p>Practical notes on building, designing and growing digital products.</p>
           </div>
-          <label className="home-project-filter">
-            <span>Browse by service</span>
-            <select value={slug} onChange={(event) => setSlug(event.target.value)}>
-              {servicesList.filter((service) => service.slug !== 'staffing-solutions').map((service) => <option key={service.slug} value={service.slug}>{service.label}</option>)}
-            </select>
-          </label>
+          <Link className="home-plain-link" to="/blog">View all articles <span aria-hidden="true">↗</span></Link>
         </header>
-        <p className="home-visually-hidden" aria-live="polite">{project.name}</p>
-        <div className="home-work-feature" key={slug}>
-          <div className="home-work-media" data-visual>
-            <img src={image || '/home/studio.webp'} alt="" width="1100" height="760" loading="lazy"
-              onError={(event) => {
-                const fallback = '/home/studio.webp';
-                if (event.currentTarget.getAttribute('src') !== fallback) event.currentTarget.src = fallback;
-              }}
-            />
-          </div>
-          <div className="home-work-details">
-            <p className="home-kicker">{published[slug] ? servicesBySlug[slug] : 'Project example'}</p>
-            <h3>{project.name}</h3>
-            <p>{project.description}</p>
-            <ul className="home-tags" aria-label="Project technologies">
-              {(project.tags || []).map((tag, index) => <li key={`${tag}-${index}`}>{tag}</li>)}
-            </ul>
-            {project.link && <a className="home-plain-link" href={project.link} target="_blank" rel="noreferrer">Visit the project <span aria-hidden="true">↗</span></a>}
-            <Link className="home-plain-link" to={`/${slug}`}>Explore {servicesBySlug[slug]} <span aria-hidden="true">↗</span></Link>
-          </div>
+        <div className="home-blog-grid">
+          {lead && (
+            <Link className="home-blog-lead" to={`/blog/${lead.id}`}>
+              <img src={lead.image || '/home/studio.webp'} alt="" width="1200" height="800" loading="lazy" onError={cover} />
+              <div className="home-blog-lead-copy">
+                <p className="home-blog-meta">{[lead.category, formatPostDate(lead)].filter(Boolean).join('  ·  ')}</p>
+                <h3>{stripHtml(lead.title)}</h3>
+                <p className="home-blog-excerpt">{stripHtml(lead.excerpt || '')}</p>
+                <span className="home-blog-read">Read article <span aria-hidden="true">↗</span></span>
+              </div>
+            </Link>
+          )}
+          <ul className="home-blog-list">
+            {more.map((post) => (
+              <li key={post.id}>
+                <Link className="home-blog-item" to={`/blog/${post.id}`}>
+                  <img src={post.image || '/home/studio.webp'} alt="" width="240" height="180" loading="lazy" onError={cover} />
+                  <div>
+                    <p className="home-blog-meta">{[post.category, post.readTime].filter(Boolean).join('  ·  ')}</p>
+                    <h3>{stripHtml(post.title)}</h3>
+                    <p className="home-blog-date">{formatPostDate(post)}</p>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-        <Link className="home-plain-link home-work-all" to="/projects">Browse all projects <span aria-hidden="true">↗</span></Link>
       </div>
     </section>
   );
@@ -397,7 +412,7 @@ function Home() {
           </p>
           <div className="home-actions btn-row">
             <Link to="/contact" className="home-button home-button-primary">Discuss your project <span aria-hidden="true">↗</span></Link>
-            <a href="#home-work" className="home-button home-button-outline">See our work <span aria-hidden="true">↓</span></a>
+            <Link to="/projects" className="home-button home-button-outline">See our work <span aria-hidden="true">↗</span></Link>
           </div>
           <ul className="home-hero-services" aria-label="Featured services">
             <li><Link to="/web-development">Web development <span aria-hidden="true">↗</span></Link></li>
@@ -455,7 +470,7 @@ function Home() {
         </div>
       </section>
 
-      <WorkShowcase />
+      <BlogShowcase />
 
       <section className="home-section home-process" data-moment="pinned-chapters" aria-labelledby="home-process-title">
         <div className="home-wrap wrap mo-pc__grid">
@@ -525,16 +540,6 @@ function Home() {
               {testimonials.slice(3).map(([quote, name, role]) => <ClientQuote key={name} quote={quote} name={name} role={role} />)}
             </div>
           </details>
-        </div>
-      </section>
-
-      <section className="home-section home-contact" aria-labelledby="home-contact-title">
-        <div className="home-wrap wrap home-contact-grid">
-          <h2 id="home-contact-title">What are you building?</h2>
-          <div>
-            <p>Tell us what you’re working on and where you need help.</p>
-            <Link to="/contact" className="home-button home-button-primary">Discuss your project <span aria-hidden="true">↗</span></Link>
-          </div>
         </div>
       </section>
     </>
