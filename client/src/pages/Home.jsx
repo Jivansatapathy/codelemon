@@ -106,7 +106,7 @@ function WorkShowcase() {
           <label className="home-project-filter">
             <span>Browse by service</span>
             <select value={slug} onChange={(event) => setSlug(event.target.value)}>
-              {servicesList.map((service) => <option key={service.slug} value={service.slug}>{service.label}</option>)}
+              {servicesList.filter((service) => service.slug !== 'staffing-solutions').map((service) => <option key={service.slug} value={service.slug}>{service.label}</option>)}
             </select>
           </label>
         </header>
