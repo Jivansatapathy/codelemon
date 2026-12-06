@@ -94,7 +94,7 @@ body:has(.service-detail) { padding-top: 0; }
 .service-breadcrumb a:hover { color: var(--service-ink); }
 
 .service-detail .service-hero h1 {
-  font-size: clamp(2.65rem, 5.05vw, 5.05rem);
+  font-size: clamp(2.25rem, 4.3vw, 4.3rem);
   line-height: .99;
   text-wrap: balance;
 }
@@ -439,7 +439,7 @@ body:has(.service-detail) { padding-top: 0; }
   .service-hero-media { aspect-ratio: 1.42; }
   .service-hero .service-breadcrumb { margin-bottom: 10px; }
   .service-hero .service-actions { margin-top: 20px; }
-  .service-detail .service-hero h1 { font-size: clamp(2.37rem, 8.8vw, 3.75rem); }
+  .service-detail .service-hero h1 { font-size: clamp(2.05rem, 7.5vw, 3.2rem); }
   .service-section-head h2 { font-size: clamp(2rem, 7.5vw, 3.25rem); }
   .service-project-grid { gap: 14px; }
   .service-index .service-wrap { justify-content: space-between; gap: 0 4px; }

@@ -7,8 +7,8 @@
 }
 .solutions-hero > .container, .solutions-grid-section > .container { width: min(1280px, 100% - 2 * clamp(20px, 6.2vw, 88px)); max-width: none; margin: 0 auto; padding: 0; }
 .solutions-hero { padding: clamp(120px, 14vw, 180px) 0 clamp(28px, 4vw, 52px); }
-.solutions-title { margin: 0; max-width: 14ch; font-size: clamp(2.75rem, 8vw, 6.5rem); font-weight: 650; line-height: .98; letter-spacing: -.055em; color: var(--pg-ink); }
-.solutions-title-blue { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; text-decoration-skip-ink: none; color: inherit; }
+.solutions-title { margin: 0; max-width: 14ch; font-size: clamp(2.35rem, 6.8vw, 5.5rem); font-weight: 650; line-height: .98; letter-spacing: -.055em; color: var(--pg-ink); }
+.solutions-title-blue { text-decoration: none; color: inherit; }
 .solutions-subtitle { margin: 24px 0 0; max-width: 58ch; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--pg-muted); }
 .solutions-grid-section { padding: clamp(32px, 5vw, 64px) 0 clamp(64px, 9vw, 120px); }
 .solutions-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); }

@@ -13,8 +13,8 @@
 .about-hero { padding: clamp(120px, 14vw, 180px) 0 clamp(36px, 5vw, 64px); }
 .about-hero-badge, .about-values-badge, .about-why-badge { display: block; width: fit-content; margin-bottom: 20px; padding: 6px 14px; border-radius: 99px; background: #0d1a21; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fffefa;}
 .about-hero-badge-icon, .about-values-badge-icon, .about-why-badge-icon { display: none; }
-.about-hero-title { margin: 0; max-width: 16ch; font-size: clamp(2.75rem, 8vw, 6.5rem); font-weight: 650; line-height: .98; letter-spacing: -.055em; color: var(--pg-ink); }
-.about-hero-title-accent { display: block; text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; text-decoration-skip-ink: none; width: fit-content; }
+.about-hero-title { margin: 0; max-width: 16ch; font-size: clamp(2.35rem, 6.8vw, 5.5rem); font-weight: 650; line-height: .98; letter-spacing: -.055em; color: var(--pg-ink); }
+.about-hero-title-accent { display: block; text-decoration: none; width: fit-content; }
 .about-hero-description { margin: 24px 0 0; max-width: 60ch; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--pg-muted); }
 .about-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .about-hero-btn, .about-why-button { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 8px; font-weight: 700; text-decoration: none; transition: transform 200ms var(--pg-ease); }
@@ -54,7 +54,7 @@
 .about-value-description { margin: 10px 0 0; color: var(--pg-muted); }
 .about-why { padding: clamp(48px, 7vw, 96px) 0; background: var(--pg-tone); }
 .about-why-content { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
-.about-why-title-accent { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; text-decoration-skip-ink: none; }
+.about-why-title-accent { text-decoration: none; }
 .about-why-list { margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--pg-ink); }
 .about-why-list li { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--pg-line); }
 .about-why-list i { color: var(--pg-ink); }

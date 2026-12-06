@@ -10,8 +10,8 @@
 .careers-badge, .careers-positions-badge, .careers-benefits-badge, .careers-culture-badge, .careers-application-badge { display: inline-flex; width: fit-content; gap: 6px; margin-bottom: 20px; padding: 6px 14px; border-radius: 99px; background: #0d1a21; color: #fffefa; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .careers-benefits .careers-benefits-badge { background: #fffefa; color: var(--pg-ink); }
 .careers-badge-icon, .careers-positions-badge-icon, .careers-benefits-badge-icon, .careers-culture-badge-icon { display: none; }
-.careers-hero-title { margin: 0; max-width: 14ch; font-size: clamp(2.75rem, 8vw, 6.5rem); font-weight: 650; line-height: .98; letter-spacing: -.055em; }
-.careers-hero-title-accent { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; text-decoration-skip-ink: none; }
+.careers-hero-title { margin: 0; max-width: 14ch; font-size: clamp(2.35rem, 6.8vw, 5.5rem); font-weight: 650; line-height: .98; letter-spacing: -.055em; }
+.careers-hero-title-accent { text-decoration: none; }
 .careers-hero-description { margin: 24px 0 0; max-width: 56ch; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--pg-muted); }
 .careers-positions, .careers-benefits, .careers-culture, .careers-application { padding: clamp(48px, 7vw, 96px) 0; }
 .careers-benefits { background: var(--pg-ink); color: var(--pg-paper); }

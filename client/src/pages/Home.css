@@ -231,7 +231,7 @@
   letter-spacing: .025em;
 }
 
-.Home h1 { font-size: clamp(3.15rem, 7.1vw, 7.25rem); }
+.Home h1 { font-size: clamp(2.7rem, 6vw, 6.15rem); }
 .home-title-line { display: block; }
 
 .home-title-area { max-width: 100%; }
@@ -544,7 +544,7 @@
 
 @media (max-width: 1023px) {
   .Home { --nav: 72px; }
-  .Home h1 { font-size: clamp(3rem, 7vw, 5.2rem); }
+  .Home h1 { font-size: clamp(2.55rem, 6vw, 4.4rem); }
 }
 
 @media (max-width: 767px) {
@@ -574,7 +574,7 @@
 @media (max-width: 480px) {
   .Home { --nav: 51px; }
   .home-hero-copy { padding-block: 32px; }
-  .Home h1 { font-size: clamp(2rem, 10.5vw, 3.4rem); }
+  .Home h1 { font-size: clamp(1.7rem, 9vw, 2.9rem); }
   .Home h2 { font-size: clamp(2.45rem, 10.4vw, 3.2rem); }
   .home-actions { width: 100%; }
   .home-actions > * { width: 100%; }
