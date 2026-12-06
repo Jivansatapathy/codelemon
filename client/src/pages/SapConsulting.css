@@ -84,7 +84,7 @@
 }
 
 .sap-hero h1 {
-  font-size: var(--fs-hero);
+  font-size: clamp(2.75rem, 5.6vw, 5.5rem);
   line-height: 1.01;
   text-wrap: balance;
 }
@@ -2105,7 +2105,7 @@
 }
 .sap-hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
 .sap-hero-kicker { display: block; width: fit-content; margin: 0 0 18px; padding: 6px 14px; border-radius: 99px; background: #0d1a21; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fffefa;}
-.sap-hero h1 { max-width: 13ch; font-size: var(--fs-hero); line-height: .97; letter-spacing: -.055em; }
+.sap-hero h1 { max-width: 13ch; font-size: clamp(2.75rem, 5.6vw, 5.5rem); line-height: .97; letter-spacing: -.055em; }
 .sap-hero-accent { text-decoration: none; }
 .sap-hero-subtitle { margin-top: clamp(16px, 2vw, 26px); font-size: clamp(1.15rem, 1.7vw, 1.4rem); }
 .sap-hero-body { font-size: 1.0625rem; max-width: 56ch; }
