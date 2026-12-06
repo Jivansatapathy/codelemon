@@ -6,6 +6,7 @@ import { serviceProjectsSeed } from '../data/serviceProjectsSeed';
 import { getPublishedPosts } from '../firebase/blogService';
 import { featuredBlog as fallbackFeatured, otherBlogs as fallbackOthers } from '../data/blogPosts';
 import { stripHtml } from '../utils/blogBlocks';
+import HomeProofSection from '../components/HomeProofSection';
 import './Home.css';
 
 const heroTitleLead = 'built around ';
@@ -407,8 +408,9 @@ function Home() {
         <div className="home-wrap wrap home-hero-copy">
           <HeroTitle />
           <p className="home-hero-intro t-lead">
-            Launch a website or app, modernize an internal platform, or automate repetitive work with AI.
-            We handle product design, engineering, and rollout.
+            Explore SAP consulting and training solutions, streamline enterprise operations,
+            strengthen SAP systems or build your career with industry focused SAP training.
+            We deliver consulting, implementation, technical support and hands-on professional learning.
           </p>
           <div className="home-actions btn-row">
             <Link to="/contact" className="home-button home-button-primary">Discuss your project <span aria-hidden="true">↗</span></Link>
@@ -519,14 +521,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="home-section home-proof" aria-labelledby="home-proof-title">
-        <div className="home-wrap wrap home-proof-grid">
-          <header className="home-section-head"><h2 id="home-proof-title">Code Lemon in numbers</h2><Link to="/about" className="home-plain-link">Meet Code Lemon <span aria-hidden="true">↗</span></Link></header>
-          <dl className="home-stat-grid">
-            {stats.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-          </dl>
-        </div>
-      </section>
+      <HomeProofSection stats={stats} />
 
       <section className="home-section home-testimonials" aria-labelledby="home-testimonials-title">
         <div className="home-wrap wrap">
