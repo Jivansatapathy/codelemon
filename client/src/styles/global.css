@@ -182,3 +182,16 @@ img {
   }
 }
 
+
+/* Centered page heroes (all non-service pages) */
+.about-hero, .contact-hero, .blog-hero, .careers-hero, .industries-hero, .investors-hero,
+.projects-hero, .cs-hero, .solutions-hero, .legal-hero, .Products__header { text-align: center; }
+.about-hero :is(h1, h2, p), .contact-hero :is(h1, h2, p), .blog-hero :is(h1, h2, p), .careers-hero :is(h1, h2, p),
+.industries-hero :is(h1, h2, p), .investors-hero :is(h1, h2, p), .projects-hero :is(h1, h2, p), .cs-hero :is(h1, h2, p),
+.solutions-hero :is(h1, h2, p), .legal-hero :is(h1, h2, p), .Products__header :is(h1, h2, p) { margin-left: auto; margin-right: auto; }
+.about-hero :is([class*="stats"], [class*="cta"], [class*="actions"], [class*="buttons"], [class*="badge"], [class*="eyebrow"]),
+.investors-hero :is([class*="stats"], [class*="cta"], [class*="actions"], [class*="buttons"], [class*="badge"], [class*="eyebrow"]),
+.contact-hero :is([class*="badge"], [class*="actions"]), .blog-hero :is([class*="badge"], [class*="actions"]),
+.careers-hero :is([class*="badge"], [class*="actions"], [class*="cta"]), .industries-hero :is([class*="badge"], [class*="actions"]),
+.projects-hero :is([class*="badge"], [class*="actions"]), .cs-hero :is([class*="eyebrow"], [class*="actions"]),
+.solutions-hero :is([class*="badge"], [class*="actions"]) { justify-content: center; margin-left: auto; margin-right: auto; }
