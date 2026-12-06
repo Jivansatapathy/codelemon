@@ -190,21 +190,26 @@ npm run dev
 
 ## Production Deployment
 
-### Server Deployment
+### Deploying Both Services to Railway
 
-1. Set production environment variables
-2. Build and start the server:
-   ```bash
-   npm start
-   ```
+Create two Railway services from this repository:
 
-### Client Deployment
+1. **Backend:** set the service root directory to `/server`. Railway uses `server/Dockerfile` and `server/railway.json`. Use `server/.env.example` as the variable reference:
+   - Required: `MONGO_URI` (set as a secret in Railway).
+   - Required for browser API requests: `CLIENT_URL`, set to the frontend's public Railway URL after deploying it.
+   - Optional for contact-form email: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `CONTACT_EMAIL`.
+   Railway supplies `PORT` automatically; do not set it in Railway.
+2. **Frontend:** set the service root directory to `/client`. Set these variables as **build-time variables** so Vite can include them in the static build:
+   - `VITE_API_URL=https://<backend-public-domain>/api`
+   - `VITE_FIREBASE_API_KEY`
+   - `VITE_FIREBASE_AUTH_DOMAIN`
+   - `VITE_FIREBASE_PROJECT_ID`
+   - `VITE_FIREBASE_STORAGE_BUCKET`
+   - `VITE_FIREBASE_MESSAGING_SENDER_ID`
+   - `VITE_FIREBASE_APP_ID`
+   `client/.env.example` lists these variables. Vite values are public in the browser bundle; never put backend secrets in them.
 
-1. Build the client:
-   ```bash
-   npm run build
-   ```
-2. Deploy the `client/dist/` folder to your hosting service (Netlify, Vercel, etc.)
+Deploy the backend first, then the frontend. Set the backend's `CLIENT_URL` to the frontend's Railway public URL and redeploy the backend if needed. The backend health check is `/api/health`; the frontend serves the Vite SPA with client-side route fallback.
 
 ## Need Help?
 
