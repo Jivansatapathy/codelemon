@@ -270,11 +270,11 @@ export function SapHeroVisualStage({ image }) {
               className="sap-deck-wave"
               d="M2 24 C 18 24, 24 8, 40 16 C 54 23, 66 6, 82 14 C 94 20, 100 10, 108 8"
               fill="none"
-              stroke="#bfe5d3"
+              stroke="#fffefa"
               strokeWidth="2"
               strokeLinecap="round"
             />
-            <circle cx="108" cy="8" r="3" fill="#bfe5d3" />
+            <circle cx="108" cy="8" r="3" fill="#fffefa" />
           </svg>
         </div>
       </div>
@@ -293,7 +293,7 @@ function ImplementationDiagram({ current }) {
       <defs>
         <linearGradient id="sap-step-beam" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#7fa299" stopOpacity="0.25" />
-          <stop offset="50%" stopColor="#bfe5d3" stopOpacity="1" />
+          <stop offset="50%" stopColor="#fffefa" stopOpacity="1" />
           <stop offset="100%" stopColor="#7fa299" stopOpacity="0.25" />
         </linearGradient>
       </defs>
@@ -356,7 +356,7 @@ function ApplicationSupportDiagram({ current }) {
     >
       <defs>
         <radialGradient id="sap-radar-grad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#bfe5d3" stopOpacity="0.28" />
+          <stop offset="0%" stopColor="#fffefa" stopOpacity="0.28" />
           <stop offset="70%" stopColor="#427263" stopOpacity="0.1" />
           <stop offset="100%" stopColor="#10252f" stopOpacity="0" />
         </radialGradient>
@@ -367,14 +367,14 @@ function ApplicationSupportDiagram({ current }) {
         <circle r="92" fill="url(#sap-radar-grad)" />
         <circle r="86" fill="none" stroke="#2c4e5c" strokeDasharray="3 5" />
         <circle r="58" fill="none" stroke="#3b6373" />
-        <circle r="30" fill="#173847" stroke="#bfe5d3" strokeWidth="1.8" />
+        <circle r="30" fill="#173847" stroke="#fffefa" strokeWidth="1.8" />
         <text y="-2" textAnchor="middle" className="sap-arch-core-code">BASIS</text>
         <text y="12" textAnchor="middle" className="sap-arch-core-sub">LIVE OPS</text>
 
         {/* Rotating sweep arm */}
         <g className="sap-radar-sweep">
-          <line x1="0" y1="0" x2="84" y2="0" stroke="#bfe5d3" strokeWidth="1.8" strokeOpacity="0.85" />
-          <circle cx="84" cy="0" r="3.5" fill="#bfe5d3" />
+          <line x1="0" y1="0" x2="84" y2="0" stroke="#fffefa" strokeWidth="1.8" strokeOpacity="0.85" />
+          <circle cx="84" cy="0" r="3.5" fill="#fffefa" />
         </g>
 
         {/* Orbital Control Nodes */}
@@ -427,7 +427,7 @@ function ApplicationSupportDiagram({ current }) {
         <path
           d="M 16 168 L 76 168 L 90 154 L 104 176 L 118 160 L 132 168 L 210 168 L 222 156 L 234 173 L 246 168 L 296 168"
           fill="none"
-          stroke="#bfe5d3"
+          stroke="#fffefa"
           strokeWidth="1.8"
           className="sap-heartbeat-line"
         />
@@ -447,8 +447,8 @@ function MigrationDiagram({ current }) {
       <defs>
         <linearGradient id="sap-mig-grad" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#7fa299" stopOpacity="0.3" />
-          <stop offset="50%" stopColor="#bfe5d3" stopOpacity="1" />
-          <stop offset="100%" stopColor="#bfe5d3" stopOpacity="0.6" />
+          <stop offset="50%" stopColor="#fffefa" stopOpacity="1" />
+          <stop offset="100%" stopColor="#fffefa" stopOpacity="0.6" />
         </linearGradient>
       </defs>
 
@@ -501,7 +501,7 @@ function MigrationDiagram({ current }) {
             />
           </circle>
           <g transform={`translate(256, ${stream.y - 13})`}>
-            <rect width="128" height="26" rx="13" fill="#132e3b" stroke="#bfe5d3" strokeWidth="1.2" />
+            <rect width="128" height="26" rx="13" fill="#132e3b" stroke="#fffefa" strokeWidth="1.2" />
             <text x="64" y="16.5" textAnchor="middle" className="sap-arch-lane-code">{stream.label}</text>
           </g>
         </g>
@@ -521,7 +521,7 @@ function MigrationDiagram({ current }) {
             { name: 'Post-Migration QA', status: 'Verified' },
           ].map((layer, idx) => (
             <g key={layer.name} transform={`translate(14, ${66 + idx * 38})`}>
-              <rect width="146" height="30" rx="6" fill="rgba(191, 229, 211, 0.1)" stroke="rgba(191, 229, 211, 0.48)" />
+              <rect width="146" height="30" rx="6" fill="rgba(255, 254, 250, 0.1)" stroke="rgba(255, 254, 250, 0.48)" />
               <text x="10" y="19" className="sap-arch-lane-title" style={{ fontSize: '10.5px' }}>{layer.name}</text>
               <text x="136" y="19" textAnchor="end" className="sap-arch-lane-code" style={{ fontSize: '9px' }}>{layer.status}</text>
             </g>
@@ -543,15 +543,15 @@ function ProductionSupportDiagram({ current }) {
       <defs>
         <linearGradient id="sap-sla-beam" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#7fa299" stopOpacity="0.3" />
-          <stop offset="50%" stopColor="#bfe5d3" stopOpacity="1" />
-          <stop offset="100%" stopColor="#bfe5d3" stopOpacity="0.4" />
+          <stop offset="50%" stopColor="#fffefa" stopOpacity="1" />
+          <stop offset="100%" stopColor="#fffefa" stopOpacity="0.4" />
         </linearGradient>
       </defs>
 
       {/* Left Intake Node */}
       <g transform="translate(26, 78)">
         <rect width="124" height="94" rx="12" className="sap-arch-lane-box" />
-        <circle cx="62" cy="30" r="14" fill="rgba(191, 229, 211, 0.16)" stroke="#bfe5d3" />
+        <circle cx="62" cy="30" r="14" fill="rgba(255, 254, 250, 0.16)" stroke="#fffefa" />
         <text x="62" y="34" textAnchor="middle" className="sap-arch-lane-code">SLA</text>
         <text x="62" y="60" textAnchor="middle" className="sap-arch-lane-title" style={{ fontSize: '12px' }}>Incidents &amp;</text>
         <text x="62" y="76" textAnchor="middle" className="sap-arch-lane-sub">Change Intake</text>
@@ -594,7 +594,7 @@ function ProductionSupportDiagram({ current }) {
       {/* Right Stabilized Output */}
       <g transform="translate(502, 74)">
         <rect width="114" height="102" rx="12" className="sap-tier-box is-prd" />
-        <circle cx="57" cy="34" r="15" fill="#bfe5d3" />
+        <circle cx="57" cy="34" r="15" fill="#fffefa" />
         <path d="M 50 34 L 55 39 L 64 29" fill="none" stroke="#10252f" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
         <text x="57" y="66" textAnchor="middle" className="sap-arch-lane-title" style={{ fontSize: '12px' }}>Resolved</text>
         <text x="57" y="82" textAnchor="middle" className="sap-arch-lane-sub">RCA &amp; SLA Met</text>
@@ -734,7 +734,7 @@ function GlobalSphereCanvas({ paused }) {
       // Subtle outer atmospheric rim
       const rim = ctx.createRadialGradient(cx, cy, radius * 0.55, cx, cy, radius * 1.18);
       rim.addColorStop(0, 'rgba(66, 114, 99, 0.14)');
-      rim.addColorStop(0.75, 'rgba(191, 229, 211, 0.08)');
+      rim.addColorStop(0.75, 'rgba(255, 254, 250, 0.08)');
       rim.addColorStop(1, 'rgba(16, 37, 47, 0)');
       ctx.fillStyle = rim;
       ctx.beginPath();
@@ -749,7 +749,7 @@ function GlobalSphereCanvas({ paused }) {
       ctx.stroke();
 
       // Equatorial & meridian rings
-      ctx.strokeStyle = 'rgba(191, 229, 211, 0.22)';
+      ctx.strokeStyle = 'rgba(255, 254, 250, 0.22)';
       ctx.beginPath();
       ctx.ellipse(cx, cy, radius, radius * 0.3, -0.15, 0, Math.PI * 2);
       ctx.stroke();
@@ -783,7 +783,7 @@ function GlobalSphereCanvas({ paused }) {
           beacons.push(pt);
         }
         ctx.fillStyle = pt.beacon && pt.z > -0.1
-          ? `rgba(191, 229, 211, ${0.4 + depth * 0.6})`
+          ? `rgba(255, 254, 250, ${0.4 + depth * 0.6})`
           : `rgba(196, 219, 211, ${0.1 + depth * 0.55})`;
         ctx.beginPath();
         ctx.arc(pt.sx, pt.sy, pt.beacon && pt.z > -0.1 ? 3 : 0.9 + depth * 1.1, 0, Math.PI * 2);
@@ -792,7 +792,7 @@ function GlobalSphereCanvas({ paused }) {
 
       // Connect visible beacons with subtle arc
       if (beacons.length >= 2) {
-        ctx.strokeStyle = 'rgba(191, 229, 211, 0.45)';
+        ctx.strokeStyle = 'rgba(255, 254, 250, 0.45)';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.moveTo(beacons[0].sx, beacons[0].sy);
@@ -984,8 +984,8 @@ export function SapOperationsConsole({ activeDomain, onDomainChange, visibleCoun
       <svg className="sap-console-wave" viewBox="0 0 480 64" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="sap-wave-fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#bfe5d3" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#bfe5d3" stopOpacity="0" />
+            <stop offset="0%" stopColor="#fffefa" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#fffefa" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path
@@ -996,7 +996,7 @@ export function SapOperationsConsole({ activeDomain, onDomainChange, visibleCoun
           className="sap-wave-stroke"
           d="M0 44 C 48 40, 84 18, 132 28 C 180 38, 220 14, 276 22 C 330 30, 384 10, 480 18"
           fill="none"
-          stroke="#bfe5d3"
+          stroke="#fffefa"
           strokeWidth="2"
         />
       </svg>

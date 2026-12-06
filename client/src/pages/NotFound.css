@@ -1,7 +1,7 @@
 /* 404 page */
 .not-found {
   --pg-paper: #f5f5ed; --pg-white: #fffefa; --pg-ink: #132c39; --pg-muted: #374b50;
-  --pg-line: #b8c9c2; --pg-accent: #bfe5d3; --pg-tone: #e1ebe3; --pg-ease: cubic-bezier(.22, 1, .36, 1);
+  --pg-line: #b8c9c2; --pg-accent: #0d1a21; --pg-tone: #e1ebe3; --pg-ease: cubic-bezier(.22, 1, .36, 1);
   font-family: 'Hanken Grotesk', system-ui, sans-serif; color: var(--pg-ink); background: var(--pg-paper);
   min-height: 70vh; display: grid; align-items: center; padding: clamp(120px, 14vw, 180px) 0 clamp(60px, 8vw, 110px);
 }
@@ -12,6 +12,6 @@
 .not-found-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .not-found-button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; font-weight: 700; text-decoration: none; transition: transform 200ms var(--pg-ease), background 200ms var(--pg-ease); }
 .not-found-button:hover { transform: translateY(-2px); }
-.not-found-button--primary { background: var(--pg-accent); color: var(--pg-ink); }
+.not-found-button--primary { background: #0d1a21; color: #fffefa; }
 .not-found-button--secondary { border: 1px solid var(--pg-ink); color: var(--pg-ink); }
 .not-found-button:focus-visible { outline: 3px solid var(--pg-ink); outline-offset: 3px; }

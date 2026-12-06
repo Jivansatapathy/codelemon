@@ -1,7 +1,7 @@
 /* Blog detail */
 .blog-detail {
   --pg-paper: #f5f5ed; --pg-white: #fffefa; --pg-ink: #132c39; --pg-muted: #374b50;
-  --pg-line: #b8c9c2; --pg-accent: #bfe5d3; --pg-tone: #e1ebe3; --pg-ease: cubic-bezier(.22, 1, .36, 1);
+  --pg-line: #b8c9c2; --pg-accent: #0d1a21; --pg-tone: #e1ebe3; --pg-ease: cubic-bezier(.22, 1, .36, 1);
   font-family: 'Hanken Grotesk', system-ui, sans-serif; color: var(--pg-ink); background: var(--pg-paper);
   min-height: 100vh;
 }
@@ -10,7 +10,7 @@
 .blog-detail-hero { padding: clamp(110px, 13vw, 170px) 0 clamp(24px, 3vw, 40px); }
 .blog-detail-back-link { display: inline-block; margin-bottom: 28px; color: var(--pg-ink); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--pg-line); }
 .blog-detail-back-link:hover { border-color: var(--pg-ink); }
-.blog-detail-badge { display: block; width: fit-content; margin-bottom: 20px; padding: 6px 14px; border-radius: 99px; background: var(--pg-accent); font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.blog-detail-badge { display: block; width: fit-content; margin-bottom: 20px; padding: 6px 14px; border-radius: 99px; background: #0d1a21; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fffefa;}
 .blog-detail-badge-icon { display: none; }
 .blog-detail-title { margin: 0; max-width: 20ch; font-size: clamp(2.3rem, 6vw, 5rem); font-weight: 650; line-height: 1.02; letter-spacing: -.055em; color: var(--pg-ink); }
 .blog-detail-subtitle { margin: 20px 0 0; max-width: 60ch; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--pg-muted); }
@@ -39,7 +39,7 @@
 .blog-detail-rich-content ul { list-style: disc; }
 .blog-detail-rich-content li { margin-bottom: .5rem; }
 .blog-detail-rich-content img { width: 100%; height: auto; margin: 1.5rem 0; border-radius: 12px; }
-.blog-detail-rich-content blockquote { margin: 1.75rem 0; padding: .5rem 0 .5rem 1.25rem; border-left: 4px solid var(--pg-accent); font-size: 1.2rem; font-weight: 500; color: var(--pg-ink); }
+.blog-detail-rich-content blockquote { margin: 1.75rem 0; padding: .5rem 0 .5rem 1.25rem; border-left: 4px solid #132c39; font-size: 1.2rem; font-weight: 500; color: var(--pg-ink); }
 .blog-detail-rich-content a { color: var(--pg-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .blog-detail-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--pg-ink); }
 .blog-detail-faq h2 { margin: 0 0 1.25rem; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 650; letter-spacing: -.035em; }

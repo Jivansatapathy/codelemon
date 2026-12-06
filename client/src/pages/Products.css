@@ -1,7 +1,7 @@
 /* Products list */
 .Products {
   --pg-paper: #f5f5ed; --pg-white: #fffefa; --pg-ink: #132c39; --pg-muted: #374b50;
-  --pg-line: #b8c9c2; --pg-accent: #bfe5d3; --pg-tone: #e1ebe3; --pg-ease: cubic-bezier(.22, 1, .36, 1);
+  --pg-line: #b8c9c2; --pg-accent: #0d1a21; --pg-tone: #e1ebe3; --pg-ease: cubic-bezier(.22, 1, .36, 1);
   font-family: 'Hanken Grotesk', system-ui, sans-serif; color: var(--pg-ink); background: var(--pg-paper);
   min-height: 100vh; padding: clamp(120px, 14vw, 170px) 0 clamp(64px, 9vw, 120px);
 }
@@ -14,7 +14,7 @@
 .Products__error { color: #8a2d1f; border-color: #d9a79f; }
 .Products__pagination { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: clamp(28px, 4vw, 48px); }
 .Products__pagination-button { min-height: 46px; padding: 0 20px; border: 1px solid var(--pg-ink); border-radius: 8px; background: transparent; color: var(--pg-ink); font: 700 .9375rem inherit; font-family: inherit; cursor: pointer; transition: background 200ms var(--pg-ease); }
-.Products__pagination-button:hover:not(:disabled) { background: var(--pg-accent); }
+.Products__pagination-button:hover:not(:disabled) { background: #0d1a21; color: #fffefa;}
 .Products__pagination-button:disabled { opacity: .4; cursor: not-allowed; }
 .Products__pagination-button:focus-visible { outline: 3px solid var(--pg-ink); outline-offset: 3px; }
 .Products__pagination-info { font-weight: 600; color: var(--pg-muted); }

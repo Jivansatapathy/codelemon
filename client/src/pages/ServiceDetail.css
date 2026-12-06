@@ -4,7 +4,7 @@
   --service-ink: #132c39;
   --service-muted: #374b50;
   --service-line: #b8c9c2;
-  --service-accent: #bfe5d3;
+  --service-accent: #0d1a21;
   --service-tone: #e1ebe3;
   --service-nav-height: 82px;
   --service-index-height: 54px;
@@ -36,19 +36,19 @@
 }
 
 .service-detail:has(.service-hero[data-tone='sky']) { --service-tone: #e1ebf0; }
-.service-detail:has(.service-hero[data-tone='sand']) { --service-tone: #ece8d8; }
+.service-detail:has(.service-hero[data-tone='sand']) { --service-tone: #e1e8e2; }
 
 body:has(.service-detail) { padding-top: 0; }
 .App:has(.service-detail) .navbar { background: #10252f; }
 .App:has(.service-detail) .nav-container { max-width: 1440px; padding-inline: clamp(20px, 6.2vw, 88px); }
-.App:has(.service-detail) .contact-icon { background: #bfe5d3; color: #10252f; }
-.App:has(.service-detail) .contact-icon:hover { background: #f5f9b5; }
+.App:has(.service-detail) .contact-icon { background: #fffefa; color: #10252f; }
+.App:has(.service-detail) .contact-icon:hover { background: #e1ebe3; }
 
-.service-detail :is(h1, h2, h3, a) { color: inherit; }
+.service-detail :where(h1, h2, h3, a) { color: inherit; }
 .service-detail img { display: block; }
 .service-detail ul { list-style: none; }
 .service-detail :focus-visible { outline: 2px solid var(--service-ink); outline-offset: 4px; }
-.service-detail .cta-section--service :focus-visible { outline-color: var(--service-accent); }
+.service-detail .cta-section--service :focus-visible { outline-color: #fffefa; }
 .service-detail [id^='service-'] { scroll-margin-top: calc(var(--nav) + 16px); }
 .service-detail :is(h1, h2, h3) {
   font-family: var(--font-display);
@@ -227,7 +227,7 @@ body:has(.service-detail) { padding-top: 0; }
   border-radius: var(--r-md);
   transition: background 200ms ease;
 }
-.service-feature-grid > li:hover .service-feature-icon { background: var(--service-accent); }
+.service-feature-grid > li:hover .service-feature-icon { background: #0d1a21; color: #fffefa;}
 .service-feature-grid h3, .service-industry-grid h3 { font-size: clamp(1.22rem, 2.1vw, 1.8rem); line-height: 1.14; }
 .service-feature-grid p { margin-top: 10px; color: var(--service-muted); }
 
@@ -280,9 +280,8 @@ body:has(.service-detail) { padding-top: 0; }
 .service-timeline-step button:hover .service-step-indicator,
 .service-timeline-step button[aria-pressed='true'] .service-step-indicator { transform: translate(2px, -2px); }
 .service-timeline-step button[aria-pressed='true'] .service-step-number {
-  background: var(--service-accent);
-  border-color: var(--service-accent);
-}
+  background: #0d1a21;
+  border-color: #132c39; color: #fffefa;}
 
 .service-timeline-step h3 { font-size: clamp(1.2rem, 2vw, 1.75rem); }
 .service-timeline-step p { margin-inline-start: calc(2.35rem + 12px); color: var(--service-muted); }
@@ -392,7 +391,7 @@ body:has(.service-detail) { padding-top: 0; }
 
 .service-detail .cta-section--service .cta-buttons { justify-content: flex-start; gap: 10px; margin-bottom: 30px; }
 .service-detail .cta-section--service .cta-button { min-width: min(100%, 198px); border-radius: 7px; box-shadow: none; padding: 11px 14px; text-align: left; }
-.service-detail .cta-section--service .cta-button--primary { background: var(--service-accent); color: var(--service-ink); }
+.service-detail .cta-section--service .cta-button--primary { background: #fffefa; color: var(--service-ink); }
 .service-detail .cta-section--service .cta-button--secondary { background: transparent; color: var(--service-white); border: 1px solid #799095; }
 .service-detail .cta-section--service .cta-button-label { font-size: 1rem; }
 .service-detail .cta-section--service .cta-button-subtitle { font-size: .8rem; }
@@ -412,7 +411,7 @@ body:has(.service-detail) { padding-top: 0; }
 }
 
 .service-detail .cta-section--service .cta-trust-divider { display: none; }
-.service-detail .cta-section--service .cta-trust-number { font-size: clamp(1.75rem, 3.7vw, 3.2rem); color: var(--service-accent); }
+.service-detail .cta-section--service .cta-trust-number { font-size: clamp(1.75rem, 3.7vw, 3.2rem); color: #fffefa; }
 .service-detail .cta-section--service .cta-trust-item { align-items: flex-start; }
 .service-cta-photo { width: 100%; margin: 0; overflow: hidden; aspect-ratio: 1.15; border-radius: var(--r-lg); }
 .service-cta-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 53%; }

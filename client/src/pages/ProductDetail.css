@@ -1,7 +1,7 @@
 /* Product detail */
 .ProductDetail {
   --pg-paper: #f5f5ed; --pg-white: #fffefa; --pg-ink: #132c39; --pg-muted: #374b50;
-  --pg-line: #b8c9c2; --pg-accent: #bfe5d3; --pg-tone: #e1ebe3; --pg-ease: cubic-bezier(.22, 1, .36, 1);
+  --pg-line: #b8c9c2; --pg-accent: #0d1a21; --pg-tone: #e1ebe3; --pg-ease: cubic-bezier(.22, 1, .36, 1);
   font-family: 'Hanken Grotesk', system-ui, sans-serif; color: var(--pg-ink); background: var(--pg-paper);
   min-height: 100vh; padding: clamp(110px, 13vw, 160px) 0 clamp(64px, 9vw, 120px);
 }
@@ -18,7 +18,7 @@
 .ProductDetail__price { margin-top: 20px; font-size: 1.75rem; font-weight: 650; letter-spacing: -.03em; }
 .ProductDetail__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .ProductDetail__tag { padding: 6px 14px; border: 1px solid var(--pg-line); border-radius: 99px; color: var(--pg-ink); font-weight: 600; font-size: .875rem; text-decoration: none; transition: background 200ms var(--pg-ease); }
-.ProductDetail__tag:hover { background: var(--pg-accent); }
+.ProductDetail__tag:hover { background: #0d1a21; color: #fffefa;}
 .ProductDetail__description { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--pg-line); }
 .ProductDetail__description h2 { margin: 0 0 10px; font-size: 1.25rem; font-weight: 650; }
 .ProductDetail__description p { margin: 0; color: var(--pg-muted); line-height: 1.7; }

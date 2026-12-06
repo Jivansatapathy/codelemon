@@ -1,7 +1,7 @@
 /* Investors - re-skinned to the site design system */
 .investors-page {
   --pg-paper: #f5f5ed; --pg-white: #fffefa; --pg-ink: #132c39; --pg-muted: #374b50;
-  --pg-line: #b8c9c2; --pg-accent: #bfe5d3; --pg-tone: #e1ebe3; --pg-ease: cubic-bezier(.22, 1, .36, 1);
+  --pg-line: #b8c9c2; --pg-accent: #0d1a21; --pg-tone: #e1ebe3; --pg-ease: cubic-bezier(.22, 1, .36, 1);
   font-family: 'Hanken Grotesk', system-ui, sans-serif; color: var(--pg-ink); background: var(--pg-paper);
   min-height: 100vh;
 }
@@ -14,17 +14,17 @@
 .investors-hero { padding: clamp(120px, 14vw, 180px) 0 clamp(36px, 5vw, 64px) !important; background: var(--pg-paper) !important; }
 .investors-stats { padding: 0 !important; background: var(--pg-ink) !important; color: var(--pg-paper); }
 
-.investors-opportunity-badge, .investors-solution-badge, .investors-traction-badge, .investors-market-badge, .investors-financial-badge, .investors-testimonials-badge, .investors-why-badge, .investors-opportunities-badge, .investors-form-badge, .investors-badge { display: block; width: fit-content; margin: 0 0 20px; padding: 6px 14px; border-radius: 99px; background: var(--pg-accent); color: var(--pg-ink); font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.investors-opportunity-badge, .investors-solution-badge, .investors-traction-badge, .investors-market-badge, .investors-financial-badge, .investors-testimonials-badge, .investors-why-badge, .investors-opportunities-badge, .investors-form-badge, .investors-badge { display: block; width: fit-content; margin: 0 0 20px; padding: 6px 14px; border-radius: 99px; background: #0d1a21; color: #fffefa; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .investors-opportunity-badge-icon, .investors-solution-badge-icon, .investors-traction-badge-icon, .investors-market-badge-icon, .investors-financial-badge-icon, .investors-testimonials-badge-icon, .investors-why-badge-icon, .investors-opportunities-badge-icon, .investors-form-badge-icon, .investors-badge-icon, .investors-stat-icon { display: none; }
 .investors-hero-title, .investors-opportunity-title, .investors-solution-title, .investors-traction-title, .investors-market-title, .investors-financial-title, .investors-testimonials-title, .investors-why-title, .investors-opportunities-title, .investors-form-title { margin: 0; font-weight: 650; line-height: 1.02; letter-spacing: -.05em; color: var(--pg-ink); }
 .investors-hero-title { max-width: 16ch; font-size: clamp(2.75rem, 8vw, 6.5rem); line-height: .98; letter-spacing: -.055em; }
 .investors-opportunity-title, .investors-solution-title, .investors-traction-title, .investors-market-title, .investors-financial-title, .investors-testimonials-title, .investors-why-title, .investors-opportunities-title, .investors-form-title { font-size: clamp(2rem, 4.5vw, 3.75rem); max-width: 22ch; }
-.investors-hero-title-accent, .investors-opportunity-title-accent, .investors-solution-title-accent, .investors-traction-title-accent, .investors-market-title-accent, .investors-financial-title-accent, .investors-testimonials-title-accent, .investors-why-title-accent, .investors-opportunities-title-accent, .investors-form-title-accent { background: linear-gradient(transparent 62%, var(--pg-accent) 62%); }
+.investors-hero-title-accent, .investors-opportunity-title-accent, .investors-solution-title-accent, .investors-traction-title-accent, .investors-market-title-accent, .investors-financial-title-accent, .investors-testimonials-title-accent, .investors-why-title-accent, .investors-opportunities-title-accent, .investors-form-title-accent { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; text-decoration-skip-ink: none; }
 .investors-hero-description, .investors-opportunity-description, .investors-solution-description, .investors-traction-description, .investors-market-description, .investors-financial-description, .investors-why-description, .investors-opportunities-description, .investors-form-subtitle { margin: 16px 0 0; max-width: 60ch; font-size: clamp(1.05rem, 1.5vw, 1.2rem); color: var(--pg-muted); line-height: 1.6; }
 .investors-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .investors-hero-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 22px; border: 1px solid var(--pg-ink); border-radius: 8px; background: transparent; color: var(--pg-ink); font: 700 1rem inherit; font-family: inherit; cursor: pointer; transition: transform 200ms var(--pg-ease); }
 .investors-hero-btn:hover { transform: translateY(-2px); }
-.investors-hero-btn--primary { background: var(--pg-accent); border-color: var(--pg-accent); }
+.investors-hero-btn--primary { background: #0d1a21; border-color: #132c39; color: #fffefa;}
 .investors-hero-btn--tertiary { border-color: transparent; text-decoration: underline; text-underline-offset: 4px; }
 .investors-hero-btn:focus-visible, .investors-submit:focus-visible { outline: 3px solid var(--pg-ink); outline-offset: 3px; }
 
@@ -36,10 +36,10 @@
 .investors-stats-grid { gap: 0; }
 .investors-stat-card:first-child { border-left: 0; }
 .investors-stat-content { display: flex; flex-direction: column-reverse; }
-.investors-stats [class*="-number"], .investors-stats .investors-stat-number { font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 650; letter-spacing: -.05em; line-height: 1; color: var(--pg-accent); }
+.investors-stats [class*="-number"], .investors-stats .investors-stat-number { font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 650; letter-spacing: -.05em; line-height: 1; color: #fffefa; }
 .investors-stat-label { margin-top: 6px; color: rgba(245, 245, 237, .78); }
 .investors-traction-card:hover, .investors-why-card:hover, .investors-opportunity-card:hover, .investors-testimonial-card:hover { transform: translateY(-3px); }
-.investors-traction-icon, .investors-why-card-icon, .investors-opportunity-icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 24px; border-radius: 50%; background: var(--pg-accent); color: var(--pg-ink); }
+.investors-traction-icon, .investors-why-card-icon, .investors-opportunity-icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 24px; border-radius: 50%; background: #0d1a21; color: #fffefa; }
 .investors-traction-number { font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-weight: 650; letter-spacing: -.045em; }
 .investors-why-card-title { margin: 0; font-size: 1.2rem; font-weight: 650; letter-spacing: -.03em; }
 .investors-why-card-description { margin: 10px 0 0; color: var(--pg-muted); }
@@ -77,13 +77,13 @@
 .market-segment-bar { display: flex; align-items: center; height: 100%; padding: 0 16px; border-radius: 8px; background: var(--pg-ink); }
 .market-tam .market-segment-bar { background: var(--pg-ink); }
 .market-sam .market-segment-bar { background: #3f6b5c; }
-.market-som .market-segment-bar { background: var(--pg-accent); }
+.market-som .market-segment-bar { background: #0d1a21; color: #fffefa;}
 .market-segment-label { color: var(--pg-paper); font-weight: 700; }
 .market-som .market-segment-label { color: var(--pg-ink); }
 .market-chart-legend { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
 .legend-item { display: flex; align-items: center; gap: 10px; color: var(--pg-muted); }
 .legend-color { width: 18px; height: 18px; border-radius: 4px; }
-.legend-tam { background: var(--pg-ink); } .legend-sam { background: #3f6b5c; } .legend-som { background: var(--pg-accent); border: 1px solid var(--pg-ink); }
+.legend-tam { background: var(--pg-ink); } .legend-sam { background: #3f6b5c; } .legend-som { background: #0d1a21; border: 1px solid var(--pg-ink); color: #fffefa;}
 
 .investors-form-wrapper { max-width: 860px; padding: clamp(22px, 3.5vw, 44px); border: 1px solid var(--pg-line); border-radius: 16px; background: var(--pg-white); }
 .investors-form { display: grid; gap: 16px; }
@@ -91,8 +91,8 @@
 .investors-form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: .9375rem; }
 .investors-form-group :is(input, select, textarea), .investors-form-select { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--pg-line); border-radius: 8px; background: var(--pg-paper); color: var(--pg-ink); font: 400 1rem inherit; font-family: inherit; }
 .investors-form-group textarea { min-height: 130px; resize: vertical; }
-.investors-form-group :is(input, select, textarea):focus { outline: none; border-color: var(--pg-ink); box-shadow: 0 0 0 3px var(--pg-accent); }
-.investors-submit { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border: 0; border-radius: 8px; background: var(--pg-accent); color: var(--pg-ink); font: 700 1rem inherit; font-family: inherit; cursor: pointer; }
+.investors-form-group :is(input, select, textarea):focus { outline: none; border-color: var(--pg-ink); box-shadow: 0 0 0 3px #132c39; }
+.investors-submit { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border: 0; border-radius: 8px; background: #0d1a21; color: #fffefa; font: 700 1rem inherit; font-family: inherit; cursor: pointer; }
 .investors-submit:disabled { opacity: .6; cursor: wait; }
 .investors-message { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; padding: 14px 16px; border-radius: 8px; font-weight: 600; }
 .investors-message--success { background: var(--pg-tone); color: #1d4a3a; }

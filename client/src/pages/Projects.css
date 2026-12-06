@@ -1,16 +1,16 @@
 /* Projects */
 .projects-page {
   --pg-paper: #f5f5ed; --pg-white: #fffefa; --pg-ink: #132c39; --pg-muted: #374b50;
-  --pg-line: #b8c9c2; --pg-accent: #bfe5d3; --pg-tone: #e1ebe3; --pg-ease: cubic-bezier(.22, 1, .36, 1);
+  --pg-line: #b8c9c2; --pg-accent: #0d1a21; --pg-tone: #e1ebe3; --pg-ease: cubic-bezier(.22, 1, .36, 1);
   font-family: 'Hanken Grotesk', system-ui, sans-serif; color: var(--pg-ink); background: var(--pg-paper);
   min-height: 100vh;
 }
 .projects-hero > .container, .projects-stats > .container, .projects-main > .container { width: min(1280px, 100% - 2 * clamp(20px, 6.2vw, 88px)); max-width: none; margin: 0 auto; padding: 0; }
 .projects-hero { padding: clamp(120px, 14vw, 180px) 0 clamp(28px, 4vw, 52px); }
-.projects-badge { display: inline-block; margin-bottom: 20px; padding: 6px 14px; border-radius: 99px; background: var(--pg-accent); font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.projects-badge { display: inline-block; margin-bottom: 20px; padding: 6px 14px; border-radius: 99px; background: #0d1a21; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fffefa;}
 .projects-badge-icon, .projects-stat-icon, .projects-card-overlay { display: none; }
 .projects-hero-title { margin: 0; max-width: 14ch; font-size: clamp(2.75rem, 8vw, 6.5rem); font-weight: 650; line-height: .98; letter-spacing: -.055em; color: var(--pg-ink); }
-.projects-hero-title-accent { background: linear-gradient(transparent 62%, var(--pg-accent) 62%); }
+.projects-hero-title-accent { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; text-decoration-skip-ink: none; }
 .projects-hero-description { margin: 24px 0 0; max-width: 56ch; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--pg-muted); }
 .projects-stats { border-block: 1px solid var(--pg-line); background: var(--pg-tone); }
 .projects-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
@@ -30,7 +30,7 @@
 .projects-card-image-wrapper { position: relative; aspect-ratio: 1.42; overflow: hidden; background: var(--pg-tone); }
 .projects-card-image { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 480ms var(--pg-ease); }
 .projects-card:hover .projects-card-image { transform: scale(1.03); }
-.projects-card-category { position: absolute; left: 14px; top: 14px; padding: 4px 12px; border-radius: 99px; background: var(--pg-accent); font-size: .75rem; font-weight: 700; letter-spacing: .04em; }
+.projects-card-category { position: absolute; left: 14px; top: 14px; padding: 4px 12px; border-radius: 99px; background: #0d1a21; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: #fffefa;}
 .projects-card-overlay { display: block; }
 .projects-card-content { display: flex; flex-direction: column; flex: 1; padding: clamp(18px, 2.4vw, 26px); }
 .projects-card-title { margin: 0; font-size: clamp(1.2rem, 1.9vw, 1.5rem); font-weight: 650; letter-spacing: -.03em; line-height: 1.15; }
@@ -42,7 +42,7 @@
 .projects-card-link:hover i { transform: translateX(3px); }
 .projects-load-more { display: flex; justify-content: center; margin-top: clamp(28px, 4vw, 48px); }
 .projects-load-more-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 26px; border: 1px solid var(--pg-ink); border-radius: 8px; background: transparent; color: var(--pg-ink); font: 700 1rem inherit; font-family: inherit; cursor: pointer; transition: background 200ms var(--pg-ease); }
-.projects-load-more-btn:hover { background: var(--pg-accent); }
+.projects-load-more-btn:hover { background: #0d1a21; color: #fffefa;}
 @media (max-width: 1023px) { .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .projects-stats-grid { grid-template-columns: repeat(2, 1fr); } .projects-stat-card:nth-child(3) { border-left: 0; padding-left: 0; } .projects-stat-card:nth-child(n+3) { border-top: 1px solid var(--pg-line); } }
 @media (max-width: 600px) { .projects-grid { grid-template-columns: 1fr; } }

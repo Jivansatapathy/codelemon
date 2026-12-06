@@ -16,7 +16,7 @@
   --navy: #132c39;
   --deep: #10252f;
   --soft: #deebe8;
-  --lime: #bfe5d3;
+  --lime: #0d1a21;
   --ink: var(--navy);
   --bg: var(--paper);
   --muted: #3b5056;
@@ -48,8 +48,8 @@
   left: 12px;
   z-index: 2000;
   padding: 12px 16px;
-  color: #132c39;
-  background: #bfe5d3;
+  color: #fffefa;
+  background: #0d1a21;
   transform: translateY(calc(-100% - 12px));
 }
 
@@ -62,7 +62,7 @@
 }
 
 .App:has(.Home) .nav-container { max-width: 1440px; padding-inline: var(--home-edge, clamp(20px, 5.5vw, 88px)); }
-.App:has(.Home) .nav-item.active .nav-link { color: #bfe5d3; }
+.App:has(.Home) .nav-item.active .nav-link { color: #fffefa; }
 .App:has(.Home) .Footer { font-family: 'Hanken Grotesk', system-ui, sans-serif; }
 
 .Home :focus-visible {
@@ -124,7 +124,7 @@
   pointer-events: none;
   background:
     radial-gradient(ellipse at 0 72%, #e3ece5, transparent 46%),
-    radial-gradient(ellipse at 100% 24%, #edf0d8, transparent 44%);
+    radial-gradient(ellipse at 100% 24%, #e8eeea, transparent 44%);
 }
 
 .home-hero-motion::before {
@@ -146,7 +146,7 @@
   inset: 0 auto auto 0;
   width: var(--spotlight-size);
   aspect-ratio: 1;
-  background: radial-gradient(circle, #bfe5d380, #bfe5d336 44%, transparent 72%);
+  background: radial-gradient(circle, rgba(19, 44, 57, .07), rgba(19, 44, 57, .03) 44%, transparent 72%);
   opacity: 0;
   transform: translate3d(var(--spotlight-left), var(--spotlight-top), 0);
   transition: opacity 240ms ease;
@@ -362,7 +362,7 @@
   transition: background 200ms ease, color 200ms ease;
 }
 
-.home-hero-video-toggle:hover { background: var(--lime); color: var(--deep); }
+.home-hero-video-toggle:hover { background: #fffefa; color: var(--deep); }
 .home-hero-video-toggle span { font-size: .75rem; }
 
 .home-hero-intro,
@@ -484,13 +484,13 @@
 .Home .home-ai .mo-wh .mo-w { color: #93aaa9; }
 .Home .home-ai .mo-wh .mo-w.is-on { color: var(--ink); }
 .Home .home-ai .home-button-primary,
-.Home .home-contact .home-button-primary { background: var(--lime); color: var(--navy); margin-top: 30px; }
+.Home .home-contact .home-button-primary { background: #fffefa; color: var(--navy); margin-top: 30px; }
 .Home .home-ai .home-button-primary:hover,
-.Home .home-contact .home-button-primary:hover { background: #f5f9b5; }
+.Home .home-contact .home-button-primary:hover { background: #e1ebe3; }
 .home-ai-map { border: 1px solid #6a8387; border-radius: var(--r-md); padding: clamp(18px, 3.5vw, 40px); }
-.home-ai-map > p { color: var(--lime); margin-bottom: 14px; }
+.home-ai-map > p { color: #fffefa; margin-bottom: 14px; }
 .home-ai-map li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding-block: 16px; border-top: 1px solid #566e74; }
-.home-ai-map li > span { color: var(--lime); font-size: .8rem; padding-top: 3px; }
+.home-ai-map li > span { color: #fffefa; font-size: .8rem; padding-top: 3px; }
 .home-ai-map h3 { font-size: 1.19rem; }
 .home-ai-map li p { margin-top: 5px; color: #c1d0cd; font-size: .94rem; }
 
@@ -584,8 +584,8 @@
 
 body:has(.Home) { padding-top: 0; }
 .App:has(.Home) { --home-edge: clamp(20px, 6.2vw, 88px); }
-.App:has(.Home) .contact-icon { color: #10252f; background: #bfe5d3; }
-.App:has(.Home) .contact-icon:hover { color: #10252f; background: #f5f9b5; }
+.App:has(.Home) .contact-icon { color: #10252f; background: #fffefa; }
+.App:has(.Home) .contact-icon:hover { color: #10252f; background: #e1ebe3; }
 .App:has(.Home) .Footer { background: #10252f; }
 .App:has(.Home) .Footer > .container { width: min(100% - 2 * var(--home-edge), 1264px); max-width: none; padding-inline: 0; }
 
