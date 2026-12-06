@@ -1,6 +1,6 @@
 /* Investor page motion graphs */
 .im-opportunity, .im-solution {
-  --im-ink: #132c39; --im-muted: #374b50; --im-line: #b8c9c2; --im-accent: #e7f476; --im-white: #fffefa; --im-tone: #e1ebe3; --im-teal: #3f6b5c;
+  --im-ink: #132c39; --im-muted: #374b50; --im-line: #b8c9c2; --im-accent: #bfe5d3; --im-white: #fffefa; --im-tone: #e1ebe3; --im-teal: #3f6b5c;
   --im-ease: cubic-bezier(.22, 1, .36, 1);
 }
 .im-lead { margin: 0; max-width: 56ch; font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.55; color: var(--im-ink); }

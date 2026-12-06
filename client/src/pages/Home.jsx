@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { servicesList } from '../data/servicesList';
+import { sapImages } from '../data/sapConsultingData';
 import { serviceProjectsSeed } from '../data/serviceProjectsSeed';
 import { getAllProjects } from '../firebase/projectsService';
 import './Home.css';
@@ -26,7 +27,7 @@ function advanceHeroWord({ index, count, phase }) {
 const serviceGroups = [
   { title: 'Design your product', copy: 'Give your product a clear identity and make it easy to use.', items: ['uiux-design', 'brand-identity-design'] },
   { title: 'Build your software', copy: 'Ship the website, store, app or platform your customers need.', items: ['web-development', 'app-development', 'ios-development', 'ecommerce-development', 'software-data-ai'] },
-  { title: 'Run and grow it', copy: 'Reach customers, automate repeat work and bring in the expertise to keep going.', items: ['digital-reach', 'ai-services', 'cloud-services', 'staffing-solutions'] },
+  { title: 'Run and grow it', copy: 'Reach customers, automate repeat work and bring in the expertise to keep going.', items: ['digital-reach', 'ai-services', 'cloud-services', 'sap-consulting', 'staffing-solutions'] },
 ];
 
 const stats = [
@@ -54,7 +55,19 @@ const testimonials = [
   ['Working with Code Lemon Technologies transformed our digital presence. They are truly professionals who understand business needs.', 'David Martinez', 'VP of Operations, Global Solutions'],
 ];
 
-const servicesBySlug = Object.fromEntries(servicesList.map((service) => [service.slug, service.label]));
+// Services that have a page but no Featured Projects grid, so they are not in servicesList.
+const extraServices = {
+  'sap-consulting': {
+    label: 'SAP Consulting & Training',
+    image: sapImages.heroEnterprise.src,
+    description: 'SAP implementation, consulting and corporate training for enterprise teams.',
+  },
+};
+
+const servicesBySlug = {
+  ...Object.fromEntries(servicesList.map((service) => [service.slug, service.label])),
+  ...Object.fromEntries(Object.entries(extraServices).map(([slug, service]) => [slug, service.label])),
+};
 
 const firstProjectByService = (projects) => {
   const byService = {};
@@ -409,7 +422,7 @@ function Home() {
                 <p>{group.copy}</p>
                 <ul>
                   {group.items.map((slug) => {
-                    const preview = seedProjects[slug];
+                    const preview = seedProjects[slug] || extraServices[slug];
                     return (
                       <li key={slug}>
                         <Link className="home-service-link" to={`/${slug}`}>

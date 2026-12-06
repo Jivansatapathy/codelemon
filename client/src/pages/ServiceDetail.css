@@ -4,7 +4,7 @@
   --service-ink: #132c39;
   --service-muted: #374b50;
   --service-line: #b8c9c2;
-  --service-accent: #e7f476;
+  --service-accent: #bfe5d3;
   --service-tone: #e1ebe3;
   --service-nav-height: 82px;
   --service-index-height: 54px;
@@ -41,7 +41,7 @@
 body:has(.service-detail) { padding-top: 0; }
 .App:has(.service-detail) .navbar { background: #10252f; }
 .App:has(.service-detail) .nav-container { max-width: 1440px; padding-inline: clamp(20px, 6.2vw, 88px); }
-.App:has(.service-detail) .contact-icon { background: #e7f476; color: #10252f; }
+.App:has(.service-detail) .contact-icon { background: #bfe5d3; color: #10252f; }
 .App:has(.service-detail) .contact-icon:hover { background: #f5f9b5; }
 
 .service-detail :is(h1, h2, h3, a) { color: inherit; }
