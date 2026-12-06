@@ -3,6 +3,72 @@ const { body, validationResult } = require('express-validator');
 const Contact = require('../models/Contact');
 const nodemailer = require('nodemailer');
 
+const escapeHtml = (value = '') =>
+  String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const parseRecipients = () =>
+  (process.env.CONTACT_EMAIL || process.env.SMTP_USER || '')
+    .split(',')
+    .map((e) => e.trim())
+    .filter(Boolean);
+
+// Sends the contact notification. Prefers Resend (HTTPS API - works on hosts that block SMTP,
+// such as Railway); falls back to SMTP when RESEND_API_KEY is not set.
+const sendContactEmail = async (data) => {
+  const recipients = parseRecipients();
+  if (recipients.length === 0) return;
+
+  const subject = `Contact Form: ${data.subject || 'New Inquiry'}`;
+  const html = `
+    <h2>New Contact Form Submission</h2>
+    <p><strong>Name:</strong> ${escapeHtml(data.name)}</p>
+    <p><strong>Email:</strong> ${escapeHtml(data.email)}</p>
+    <p><strong>Phone:</strong> ${escapeHtml(data.phone)}</p>
+    ${data.subject ? `<p><strong>Subject:</strong> ${escapeHtml(data.subject)}</p>` : ''}
+    ${data.message ? `<p><strong>Message:</strong><br>${escapeHtml(data.message).replace(/\n/g, '<br>')}</p>` : ''}
+    <p><em>Submitted at: ${new Date().toLocaleString()}</em></p>
+  `;
+
+  if (process.env.RESEND_API_KEY) {
+    // One request per recipient, so a recipient Resend rejects (e.g. before the sending domain is
+    // verified) does not stop the others from receiving the email.
+    const results = await Promise.allSettled(
+      recipients.map(async (to) => {
+        const response = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            from: process.env.RESEND_FROM || 'Code Lemon Website <onboarding@resend.dev>',
+            to: [to],
+            reply_to: data.email,
+            subject,
+            html,
+          }),
+        });
+        if (!response.ok) {
+          throw new Error(`${to}: Resend ${response.status}: ${await response.text()}`);
+        }
+      })
+    );
+    const failures = results.filter((r) => r.status === 'rejected');
+    failures.forEach((f) => console.error('Email to recipient failed:', f.reason.message));
+    return;
+  }
+
+  if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
+    const transporter = nodemailer.createTransport({
+      host: process.env.SMTP_HOST,
+      port: process.env.SMTP_PORT || 587,
+      secure: process.env.SMTP_PORT === '465',
+      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+    });
+    await transporter.sendMail({ from: process.env.SMTP_USER, to: recipients, replyTo: data.email, subject, html });
+  }
+};
+
 // Validation rules
 exports.validateContact = [
   body('name')
@@ -51,40 +117,10 @@ exports.submitContact = async (req, res) => {
     const contact = new Contact(sanitizedData);
     await contact.save();
 
-    // Send email if SMTP is configured
-    if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
-      try {
-        const transporter = nodemailer.createTransport({
-          host: process.env.SMTP_HOST,
-          port: process.env.SMTP_PORT || 587,
-          secure: process.env.SMTP_PORT === '465',
-          auth: {
-            user: process.env.SMTP_USER,
-            pass: process.env.SMTP_PASS,
-          },
-        });
-
-        const mailOptions = {
-          from: process.env.SMTP_USER,
-          to: process.env.CONTACT_EMAIL || process.env.SMTP_USER,
-          subject: `Contact Form: ${sanitizedData.subject || 'New Inquiry'}`,
-          html: `
-            <h2>New Contact Form Submission</h2>
-            <p><strong>Name:</strong> ${sanitizedData.name}</p>
-            <p><strong>Email:</strong> ${sanitizedData.email}</p>
-            <p><strong>Phone:</strong> ${sanitizedData.phone}</p>
-            ${sanitizedData.subject ? `<p><strong>Subject:</strong> ${sanitizedData.subject}</p>` : ''}
-            ${sanitizedData.message ? `<p><strong>Message:</strong><br>${sanitizedData.message.replace(/\n/g, '<br>')}</p>` : ''}
-            <p><em>Submitted at: ${new Date().toLocaleString()}</em></p>
-          `,
-        };
-
-        await transporter.sendMail(mailOptions);
-      } catch (emailError) {
-        console.error('Email sending failed:', emailError);
-        // Don't fail the request if email fails
-      }
-    }
+    // Send notification email in the background so the response is never blocked by email delivery.
+    sendContactEmail(sanitizedData).catch((emailError) => {
+      console.error('Email sending failed:', emailError.message || emailError);
+    });
 
     res.json({
       success: true,

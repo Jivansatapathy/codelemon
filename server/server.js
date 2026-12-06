@@ -9,6 +9,7 @@ const productsRoutes = require('./routes/products.route');
 const contactRoutes = require('./routes/contact.route');
 
 const app = express();
+app.set('trust proxy', 1); // behind Railway's proxy (needed for correct client IPs in rate limiting)
 const PORT = process.env.PORT || 5000;
 
 // Connect to MongoDB
