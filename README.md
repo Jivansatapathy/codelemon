@@ -31,7 +31,7 @@ A full-stack MERN (MongoDB, Express, React, Node.js) web application inspired by
 ## Prerequisites
 
 - Node.js 16+ and npm
-- MongoDB (local or Atlas)
+- MongoDB (local installation)
 - (Optional) SMTP server for email
 
 ## Installation & Setup
@@ -122,7 +122,6 @@ The `dist` folder contains the production-ready static files.
 
 - **Frontend**: Deploy `client/dist` to Vercel, Netlify, or similar
 - **Backend**: Deploy `server` to Render, AWS, GCP, or similar
-- **Database**: Use MongoDB Atlas for cloud database
 
 ### Environment Variables
 
@@ -198,7 +197,6 @@ codelemon/
 ### MongoDB Connection Issues
 - Verify MongoDB is running
 - Check `MONGO_URI` in `.env`
-- Ensure network access if using Atlas
 
 ### CORS Errors
 - Set `CLIENT_URL` in server `.env`

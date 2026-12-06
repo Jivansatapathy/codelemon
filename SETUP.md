@@ -8,7 +8,7 @@ Before you begin, make sure you have the following installed:
 
 - **Node.js** (v16 or higher recommended)
 - **npm** (comes with Node.js) or **yarn**
-- **MongoDB** (local installation or MongoDB Atlas account)
+- **MongoDB** (local installation)
 
 ## Project Structure
 
@@ -52,7 +52,6 @@ CLIENT_URL=http://localhost:5173
 
 **Example MongoDB URI:**
 - Local MongoDB: `mongodb://localhost:27017/codelemon`
-- MongoDB Atlas: `mongodb+srv://username:password@cluster.mongodb.net/codelemon?retryWrites=true&w=majority`
 
 ### Client Environment Variables (Optional)
 
@@ -159,7 +158,6 @@ npm run dev
 1. **MongoDB Connection Error**
    - Ensure MongoDB is running (if using local MongoDB)
    - Verify your `MONGO_URI` in the `.env` file is correct
-   - Check your network connection if using MongoDB Atlas
 
 2. **Port Already in Use**
    - Change the `PORT` in your `.env` file to a different port (e.g., 5001)
