@@ -1,4 +1,12 @@
 {
+  "name": "codelemon",
+  "private": true,
+  "scripts": {
+    "start": "npm ci --omit=dev --prefix server && node server/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "gsap": "^3.13.0"
   }
