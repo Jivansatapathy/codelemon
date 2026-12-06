@@ -9,7 +9,7 @@
 .projects-hero { padding: clamp(120px, 14vw, 180px) 0 clamp(28px, 4vw, 52px); }
 .projects-badge { display: inline-block; margin-bottom: 20px; padding: 6px 14px; border-radius: 99px; background: #0d1a21; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fffefa;}
 .projects-badge-icon, .projects-stat-icon, .projects-card-overlay { display: none; }
-.projects-hero-title { margin: 0; max-width: 14ch; font-size: clamp(2.35rem, 6.8vw, 5.5rem); font-weight: 650; line-height: .98; letter-spacing: -.055em; color: var(--pg-ink); }
+.projects-hero-title { margin: 0; max-width: 14ch; font-size: clamp(2.05rem, 5.8vw, 4.7rem); font-weight: 650; line-height: .98; letter-spacing: -.055em; color: var(--pg-ink); }
 .projects-hero-title-accent { text-decoration: none; }
 .projects-hero-description { margin: 24px 0 0; max-width: 56ch; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--pg-muted); }
 .projects-stats { border-block: 1px solid var(--pg-line); background: var(--pg-tone); }

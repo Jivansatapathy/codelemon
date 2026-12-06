@@ -5,5 +5,5 @@
   min-height: 70vh; padding: clamp(120px, 14vw, 180px) 0 80px;
 }
 .Services > .container { width: min(1280px, 100% - 2 * clamp(20px, 6.2vw, 88px)); max-width: none; margin: 0 auto; padding: 0; }
-.Services__title { margin: 0; font-size: clamp(2.35rem, 6.8vw, 5.1rem); font-weight: 650; line-height: 1; letter-spacing: -.055em; }
+.Services__title { margin: 0; font-size: clamp(2.05rem, 5.8vw, 4.35rem); font-weight: 650; line-height: 1; letter-spacing: -.055em; }
 .Services__subtitle { margin: 20px 0 0; font-size: 1.25rem; color: var(--pg-muted); }

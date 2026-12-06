@@ -13,7 +13,7 @@
 .about-hero { padding: clamp(120px, 14vw, 180px) 0 clamp(36px, 5vw, 64px); }
 .about-hero-badge, .about-values-badge, .about-why-badge { display: block; width: fit-content; margin-bottom: 20px; padding: 6px 14px; border-radius: 99px; background: #0d1a21; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fffefa;}
 .about-hero-badge-icon, .about-values-badge-icon, .about-why-badge-icon { display: none; }
-.about-hero-title { margin: 0; max-width: 16ch; font-size: clamp(2.35rem, 6.8vw, 5.5rem); font-weight: 650; line-height: .98; letter-spacing: -.055em; color: var(--pg-ink); }
+.about-hero-title { margin: 0; max-width: 16ch; font-size: clamp(2.05rem, 5.8vw, 4.7rem); font-weight: 650; line-height: .98; letter-spacing: -.055em; color: var(--pg-ink); }
 .about-hero-title-accent { display: block; text-decoration: none; width: fit-content; }
 .about-hero-description { margin: 24px 0 0; max-width: 60ch; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--pg-muted); }
 .about-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
