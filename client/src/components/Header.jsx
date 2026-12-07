@@ -5,28 +5,50 @@ import './Header.css';
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
-  const [resourcesOpen, setResourcesOpen] = useState(false);
-  const servicesTimeoutRef = useRef(null);
-  const resourcesTimeoutRef = useRef(null);
+  const [openMenu, setOpenMenu] = useState(null);
+  const closeTimeoutRef = useRef(null);
   const location = useLocation();
 
-  const services = [
-    { name: 'Web Development', path: '/web-development' },
-    { name: 'App Development', path: '/app-development' },
-    { name: 'Ecommerce Development', path: '/ecommerce-development' },
-    { name: 'iOS Development', path: '/ios-development' },
-    { name: 'Digital Reach', path: '/digital-reach' },
-    { name: 'AI Services', path: '/ai-services' },
-    { name: 'Software Development', path: '/software-data-ai' },
-    { name: 'Logo and Brand Design', path: '/brand-identity-design' },
-    { name: 'UI/UX Design', path: '/uiux-design' },
-    { name: 'Cloud Services', path: '/cloud-services' },
-    { name: 'Staffing Solutions', path: '/staffing-solutions' },
-    { name: 'SAP Consulting & Training', path: '/sap-consulting' }
+  const serviceGroups = [
+    {
+      title: 'Development',
+      items: [
+        { name: 'Web Development', path: '/web-development' },
+        { name: 'App Development', path: '/app-development' },
+        { name: 'iOS Development', path: '/ios-development' },
+        { name: 'Ecommerce Development', path: '/ecommerce-development' },
+        { name: 'Software Development', path: '/software-data-ai' }
+      ]
+    },
+    {
+      title: 'AI, Cloud & Consulting',
+      items: [
+        { name: 'AI Services', path: '/ai-services' },
+        { name: 'Cloud Services', path: '/cloud-services' },
+        { name: 'SAP Consulting & Training', path: '/sap-consulting' },
+        { name: 'Staffing Solutions', path: '/staffing-solutions' }
+      ]
+    },
+    {
+      title: 'Design & Growth',
+      items: [
+        { name: 'UI/UX Design', path: '/uiux-design' },
+        { name: 'Logo and Brand Design', path: '/brand-identity-design' },
+        { name: 'Digital Reach', path: '/digital-reach' }
+      ]
+    }
   ];
 
-  const closeMenu = () => setIsMobileMenuOpen(false);
+  const resources = [
+    { name: 'Projects', path: '/projects' },
+    { name: 'Blog', path: '/blog' },
+    { name: 'Solutions', path: '/solutions' }
+  ];
+
+  const closeMenu = () => {
+    setIsMobileMenuOpen(false);
+    setOpenMenu(null);
+  };
 
   useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
@@ -35,29 +57,43 @@ const Header = () => {
     };
   }, [isMobileMenuOpen]);
 
+  useEffect(() => () => clearTimeout(closeTimeoutRef.current), []);
+
   useEffect(() => {
-    return () => {
-      clearTimeout(servicesTimeoutRef.current);
-      clearTimeout(resourcesTimeoutRef.current);
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setOpenMenu(null);
     };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const handleServicesEnter = () => {
-    clearTimeout(servicesTimeoutRef.current);
-    setServicesOpen(true);
-  };
-  const handleServicesLeave = () => {
-    servicesTimeoutRef.current = setTimeout(() => setServicesOpen(false), 200);
-  };
-  const handleResourcesEnter = () => {
-    clearTimeout(resourcesTimeoutRef.current);
-    setResourcesOpen(true);
-  };
-  const handleResourcesLeave = () => {
-    resourcesTimeoutRef.current = setTimeout(() => setResourcesOpen(false), 200);
-  };
+  // Hover is mouse-only so a touch tap opens the menu through onClick without toggling it shut.
+  const hoverProps = (menu) => ({
+    onPointerEnter: (event) => {
+      if (event.pointerType !== 'mouse') return;
+      clearTimeout(closeTimeoutRef.current);
+      setOpenMenu(menu);
+    },
+    onPointerLeave: (event) => {
+      if (event.pointerType !== 'mouse') return;
+      closeTimeoutRef.current = setTimeout(() => setOpenMenu(null), 400);
+    }
+  });
+  const toggleMenu = (menu) => setOpenMenu((current) => (current === menu ? null : menu));
 
-  const resourcesActive = ['/projects', '/blog', '/solutions'].includes(location.pathname);
+  const servicesActive = serviceGroups.some((group) => group.items.some((item) => item.path === location.pathname));
+  const resourcesActive = resources.some((item) => item.path === location.pathname);
+  const dropdownLink = (item) => (
+    <Link
+      key={item.path}
+      to={item.path}
+      className="dropdown-item"
+      aria-current={location.pathname === item.path ? 'page' : undefined}
+      onClick={closeMenu}
+    >
+      {item.name}
+    </Link>
+  );
   const callHref = 'tel:+919831453360';
 
   return (
@@ -86,19 +122,19 @@ const Header = () => {
               <Link to="/about" className="nav-link" onClick={closeMenu}>About Us</Link>
             </li>
             <li
-              className="nav-item dropdown"
-              onMouseEnter={handleServicesEnter}
-              onMouseLeave={handleServicesLeave}
+              className={`nav-item dropdown has-mega ${servicesActive ? 'active' : ''}`}
+              {...hoverProps('services')}
             >
-              <button type="button" className="nav-link" aria-expanded={servicesOpen} onClick={() => setServicesOpen(!servicesOpen)}>
+              <button type="button" className="nav-link" aria-expanded={openMenu === 'services'} onClick={() => toggleMenu('services')}>
                 Services <i className="fas fa-chevron-down" aria-hidden="true"></i>
               </button>
-              {servicesOpen && (
-                <div className="dropdown-menu" onMouseEnter={handleServicesEnter} onMouseLeave={handleServicesLeave}>
-                  {services.map((service, index) => (
-                    <Link key={index} to={service.path} className="dropdown-item" onClick={closeMenu}>
-                      {service.name}
-                    </Link>
+              {openMenu === 'services' && (
+                <div className="dropdown-menu mega-menu">
+                  {serviceGroups.map((group) => (
+                    <div className="mega-group" key={group.title}>
+                      <p className="mega-title">{group.title}</p>
+                      {group.items.map(dropdownLink)}
+                    </div>
                   ))}
                 </div>
               )}
@@ -108,17 +144,14 @@ const Header = () => {
             </li>
             <li
               className={`nav-item dropdown ${resourcesActive ? 'active' : ''}`}
-              onMouseEnter={handleResourcesEnter}
-              onMouseLeave={handleResourcesLeave}
+              {...hoverProps('resources')}
             >
-              <button type="button" className="nav-link" aria-expanded={resourcesOpen} onClick={() => setResourcesOpen(!resourcesOpen)}>
+              <button type="button" className="nav-link" aria-expanded={openMenu === 'resources'} onClick={() => toggleMenu('resources')}>
                 Resources <i className="fas fa-chevron-down" aria-hidden="true"></i>
               </button>
-              {resourcesOpen && (
-                <div className="dropdown-menu resources-dropdown" onMouseEnter={handleResourcesEnter} onMouseLeave={handleResourcesLeave}>
-                  <Link to="/projects" className="dropdown-item" onClick={closeMenu}>Projects</Link>
-                  <Link to="/blog" className="dropdown-item" onClick={closeMenu}>Blog</Link>
-                  <Link to="/solutions" className="dropdown-item" onClick={closeMenu}>Solutions</Link>
+              {openMenu === 'resources' && (
+                <div className="dropdown-menu resources-dropdown">
+                  {resources.map(dropdownLink)}
                 </div>
               )}
             </li>

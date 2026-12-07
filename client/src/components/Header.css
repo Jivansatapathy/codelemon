@@ -1,6 +1,7 @@
 /* Header / Navbar styles - matches the live site's navbar exactly */
 
 .navbar {
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
   position: fixed;
   top: 0;
   left: 0;
@@ -127,8 +128,7 @@ button.nav-link {
   transition: transform 0.3s ease;
 }
 
-.nav-item.dropdown:hover .nav-link i,
-.nav-item.dropdown:focus-within .nav-link i {
+.nav-item.dropdown .nav-link[aria-expanded="true"] i {
   transform: rotate(180deg);
 }
 
@@ -138,54 +138,76 @@ button.nav-link {
   top: 100%;
   left: 0;
   background-color: #ffffff;
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-  min-width: 500px;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+  margin-top: 0.75rem;
   padding: 0.75rem;
-  margin-top: 0.5rem;
   z-index: 1001;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0;
-  column-gap: 0.5rem;
 }
 
+/* Invisible bridge so the pointer can cross the gap to the panel */
 .dropdown-menu::before {
   content: '';
   position: absolute;
-  top: -15px;
+  bottom: 100%;
   left: 0;
   right: 0;
-  height: 15px;
-  background: transparent;
-  pointer-events: auto;
+  height: 24px;
+}
+
+/* Services panel: centred on the header rather than on its trigger */
+.nav-item.dropdown.has-mega {
+  position: static;
+}
+
+.mega-menu {
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(920px, calc(100% - 2rem));
+  margin-top: -0.25rem;
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.mega-group + .mega-group {
+  border-left: 1px solid #e6e9ec;
+  padding-left: 1.5rem;
+}
+
+.mega-title {
+  margin: 0 0 0.5rem;
+  padding: 0 0.75rem 0.75rem;
+  border-bottom: 1px solid #e6e9ec;
+  color: #5b6770;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .dropdown-item {
   display: block;
-  padding: 0.75rem 1rem;
+  padding: 0.65rem 0.75rem;
   color: var(--neutral-900);
   text-decoration: none;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
-  transition: all 0.3s ease;
-  border-left: 3px solid transparent;
-  border-radius: 4px;
+  line-height: 1.4;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.dropdown-item:hover {
-  background-color: #f8f9fa;
+.dropdown-item:hover,
+.dropdown-item:focus-visible,
+.dropdown-item[aria-current="page"] {
+  background-color: #f1f3f5;
   color: var(--brand-secondary);
-  border-left-color: var(--brand-secondary);
-  padding-left: 1.5rem;
 }
 
 .resources-dropdown {
-  min-width: 200px;
-  display: flex;
-  flex-direction: column;
-  grid-template-columns: 1fr;
-  padding: 0.5rem 0;
+  min-width: 240px;
 }
 
 /* Mobile-only elements (hidden on desktop) */
@@ -382,20 +404,38 @@ button.nav-link {
     justify-content: space-between;
   }
 
-  .dropdown-menu {
+  .nav-item.active > .nav-link {
+    padding-inline: 0.75rem;
+  }
+
+  .dropdown-menu,
+  .mega-menu {
     position: static;
+    transform: none;
     width: 100%;
-    margin-top: 0;
-    margin-left: 1rem;
+    min-width: 0;
+    margin: 0 0 0.75rem;
     background-color: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 8px;
     box-shadow: none;
-    display: flex;
-    flex-direction: column;
+    padding: 0.5rem;
+  }
+
+  .mega-menu {
     grid-template-columns: 1fr;
-    min-width: auto;
-    padding: 0.5rem 0;
+    gap: 0.75rem;
+  }
+
+  .mega-group + .mega-group {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .mega-title {
+    color: rgba(255, 255, 255, 0.6);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+    padding-top: 0.5rem;
   }
 
   .dropdown-menu::before {
@@ -404,21 +444,13 @@ button.nav-link {
 
   .dropdown-item {
     color: rgba(255, 255, 255, 0.9);
-    border-left: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   }
 
-  .dropdown-item:hover {
+  .dropdown-item:hover,
+  .dropdown-item:focus-visible,
+  .dropdown-item[aria-current="page"] {
     background-color: rgba(255, 255, 255, 0.1);
     color: #ffffff;
-    padding-left: 1.25rem;
-    border-left: 3px solid var(--brand-secondary);
-  }
-
-  .resources-dropdown {
-    min-width: auto;
-    display: flex;
-    flex-direction: column;
   }
 
   .mobile-only {
