@@ -481,8 +481,8 @@
 .home-ai-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: var(--gutter); align-items: center; }
 .Home .home-ai .mo-wh .mo-w { color: #93aaa9; }
 .Home .home-ai .mo-wh .mo-w.is-on { color: var(--ink); }
-.Home .home-ai .home-button-primary,
-.Home .home-ai .home-button-primary:hover,
+.Home .home-ai .home-button-primary { background: #fffefa; color: var(--navy); margin-top: 30px; }
+.Home .home-ai .home-button-primary:hover { background: #e1ebe3; }
 .home-ai-map { border: 1px solid #6a8387; border-radius: var(--r-md); padding: clamp(18px, 3.5vw, 40px); }
 .home-ai-map > p { color: #fffefa; margin-bottom: 14px; }
 .home-ai-map li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding-block: 16px; border-top: 1px solid #566e74; }
