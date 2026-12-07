@@ -7,6 +7,7 @@ const helmet = require('helmet');
 const connectDB = require('./config/db');
 const productsRoutes = require('./routes/products.route');
 const contactRoutes = require('./routes/contact.route');
+const careersRoutes = require('./routes/careers.route');
 
 const app = express();
 app.set('trust proxy', 1); // behind Railway's proxy (needed for correct client IPs in rate limiting)
@@ -24,13 +25,15 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Request logging
 app.use((req, res, next) => {
-  console.log(`${req.method} ${req.path}`);
+  // Keep resume link tokens out of the logs
+  console.log(`${req.method} ${req.path.replace(/(\/resume\/[^/]+\/).+/, '$1***')}`);
   next();
 });
 
 // Routes
 app.use('/api/products', productsRoutes);
 app.use('/api/contact', contactRoutes);
+app.use('/api/careers', careersRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {

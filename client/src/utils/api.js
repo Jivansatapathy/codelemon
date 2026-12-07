@@ -55,5 +55,14 @@ export const submitContact = async (formData) => {
   return response.data;
 };
 
+// Submit job application (FormData with an optional resume file)
+export const submitApplication = async (formData) => {
+  const response = await api.post('/careers/apply', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+    timeout: 60000, // resume uploads can be slow on mobile connections
+  });
+  return response.data;
+};
+
 export default api;
 

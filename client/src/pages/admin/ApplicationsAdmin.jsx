@@ -1,4 +1,4 @@
-/* Admin - Job applications inbox, with resume download links */
+/* Admin - Job applications inbox, with resume preview links */
 import React, { useEffect, useState } from 'react';
 import { getJobApplications, markApplicationRead, deleteJobApplication } from '../../firebase/inquiriesService';
 import './Admin.css';
@@ -77,9 +77,9 @@ const ApplicationsAdmin = () => {
                       rel="noopener noreferrer"
                       className="admin-icon-btn admin-icon-btn--edit"
                       onClick={(e) => e.stopPropagation()}
-                      title="Download resume"
+                      title="Preview resume"
                     >
-                      <i className="fas fa-file-download"></i>
+                      <i className="fas fa-file-alt"></i>
                     </a>
                   )}
                   <span>{formatDate(item)}</span>
@@ -96,7 +96,7 @@ const ApplicationsAdmin = () => {
                   {item.resumeUrl ? (
                     <p>
                       <strong>Resume:</strong>{' '}
-                      <a href={item.resumeUrl} target="_blank" rel="noopener noreferrer">Download resume</a>
+                      <a href={item.resumeUrl} target="_blank" rel="noopener noreferrer">Preview resume</a>
                     </p>
                   ) : (
                     <p><strong>Resume:</strong> Not attached</p>

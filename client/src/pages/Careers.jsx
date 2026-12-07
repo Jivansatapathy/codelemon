@@ -1,10 +1,9 @@
 /* Careers page - open positions (from Firestore, falls back to static seed data), benefits, culture, application form */
 import React, { useEffect, useState } from 'react';
-import { submitContact } from '../utils/api';
+import { submitApplication } from '../utils/api';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { getActiveJobs } from '../firebase/jobsService';
-import { uploadResume, createJobApplication } from '../firebase/inquiriesService';
-import { sendInquiryNotification } from '../utils/emailNotify';
+import { createJobApplication } from '../firebase/inquiriesService';
 import { positions as fallbackPositions, benefits, cultureValues } from '../data/jobsData';
 import './Careers.css';
 
@@ -78,57 +77,28 @@ const Careers = () => {
     setError(null);
     setSuccess(false);
 
+    const form = e.target;
+    const payload = new FormData();
+    Object.entries(formData).forEach(([key, value]) => payload.append(key, value));
+    if (resumeFile) payload.append('resume', resumeFile);
+
     let resumeUrl = '';
-    if (resumeFile) {
-      try {
-        resumeUrl = await uploadResume(resumeFile);
-      } catch {
-        // Cloudinary may not be configured yet - continue without blocking the application
-      }
+    try {
+      ({ resumeUrl } = await submitApplication(payload));
+    } catch (err) {
+      setError(err.response?.data?.error || 'We could not submit your application. Please try again, or email your resume to info@codelemontech.com.');
+      setLoading(false);
+      return;
     }
 
-    const applicationMessage = `Position Applied: ${formData.position}\n\nCover Letter:\n${formData.coverLetter}\n\n${resumeUrl ? `Resume: ${resumeUrl}` : 'No resume attached.'}`;
-
-    // Each channel below is independent - one failing must never block the others
-    // or stop the user from seeing a successful submission.
+    // Copy for the admin inbox - the application is already delivered, so never fail on this
     try {
-      await createJobApplication({
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        position: formData.position,
-        coverLetter: formData.coverLetter,
-        resumeUrl,
-      });
+      await createJobApplication({ ...formData, resumeUrl });
     } catch {
       // Firebase may not be configured yet
     }
 
-    try {
-      await sendInquiryNotification({
-        formType: 'Job Application',
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        subject: `Job Application: ${formData.position}`,
-        message: applicationMessage,
-      });
-    } catch {
-      // EmailJS may not be configured yet
-    }
-
-    try {
-      await submitContact({
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        subject: `Job Application: ${formData.position}`,
-        message: applicationMessage,
-      });
-    } catch {
-      // Legacy backend SMTP may not be configured
-    }
-
+    form.reset(); // clears the file input, which React does not control
     setSuccess(true);
     setFormData({ name: '', email: '', phone: '', position: '', coverLetter: '' });
     setResumeFile(null);
@@ -321,6 +291,7 @@ const Careers = () => {
               <div className="careers-form-group">
                 <label htmlFor="coverLetter">Cover Letter</label>
                 <textarea
+                  maxLength={5000}
                   id="coverLetter"
                   name="coverLetter"
                   rows="6"
