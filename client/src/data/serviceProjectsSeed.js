@@ -1,9 +1,9 @@
-/* Seed data for the serviceProjects Firestore collection - one entry per example
+/* Seed data for the serviceProjects collection - one entry per example
    project currently hardcoded on each service page. Used by:
-   - The admin "Seed Sample Projects" action (writes all of these into Firestore)
+   - The admin "Seed Sample Projects" action (writes all of these into the database)
    - The Home page Projects showcase, as a fallback before anything's been seeded
    Each service page also keeps its own local fallback array so it still renders
-   correctly even if Firestore is unreachable. */
+   correctly even if the database is unreachable. */
 
 const raw = {
   'web-development': [

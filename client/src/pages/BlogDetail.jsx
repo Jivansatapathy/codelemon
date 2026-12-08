@@ -1,11 +1,11 @@
-/* Blog Detail Page - Full article view, sourced from Firestore (falls back to static seed data),
+/* Blog Detail Page - Full article view, sourced from the API (falls back to static seed data),
    with an auto-generated Table of Contents sidebar built from the article's headings. */
 import React, { useEffect, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import CTASection from '../components/CTASection';
 import { useSeo } from '../components/Seo';
 import BlogContentBlocks from '../components/BlogContentBlocks';
-import { getPostById, getPublishedPosts } from '../firebase/blogService';
+import { getPostById, getPublishedPosts } from '../services/blogService';
 import { featuredBlog, otherBlogs } from '../data/blogPosts';
 import { slugify as slugifyText, stripHtml } from '../utils/blogBlocks';
 import './Blog.css';

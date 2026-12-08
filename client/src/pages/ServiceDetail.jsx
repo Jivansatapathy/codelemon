@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import CTASection from '../components/CTASection';
-import { getProjectsByService } from '../firebase/projectsService';
+import { getProjectsByService } from '../services/projectsService';
 import { useLottiePlayerScript } from '../hooks/useLottiePlayerScript';
 import './ServiceDetail.css';
 

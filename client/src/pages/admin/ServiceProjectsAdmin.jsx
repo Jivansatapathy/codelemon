@@ -1,7 +1,7 @@
 /* Admin - Service page "Featured Projects" list, filterable by service, with delete */
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getAllProjects, deleteProject, createProject } from '../../firebase/projectsService';
+import { getAllProjects, deleteProject, createProject } from '../../services/projectsService';
 import { servicesList } from '../../data/servicesList';
 import { serviceProjectsSeed } from '../../data/serviceProjectsSeed';
 import './Admin.css';

@@ -1,7 +1,7 @@
 /* Investors Page - Designed to attract investors and partners */
 import React, { useState, useEffect, useRef } from 'react';
 import { submitContact } from '../utils/api';
-import { createInquiry } from '../firebase/inquiriesService';
+import { createInquiry } from '../services/inquiriesService';
 import { sendInquiryNotification } from '../utils/emailNotify';
 import CTASection from '../components/CTASection';
 import { OpportunityGraphs, SolutionGraphs } from '../components/InvestorMotion';
@@ -45,7 +45,7 @@ const Investors = () => {
     try {
       await createInquiry({ ...formData, subject: 'Investment Inquiry', type: 'investor' });
     } catch {
-      // Firebase may not be configured yet
+      // The admin inbox copy is best-effort
     }
 
     try {

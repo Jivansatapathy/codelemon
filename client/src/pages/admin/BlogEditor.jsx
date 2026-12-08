@@ -1,6 +1,6 @@
 /* Admin - Create / Edit a blog post: structured content-block builder (Heading,
    Paragraph, Image, List, Video, Link, Image Slideshow) with a live preview,
-   SEO fields, FAQ accordion, and Firebase Storage image upload. Title,
+   SEO fields, FAQ accordion, and Cloudinary image upload. Title,
    Subtitle, Excerpt, Author, and Paragraph blocks all use CKEditor for rich
    inline formatting (bold/italic/underline/links/lists/quote); everywhere
    else that needs the plain text (page <title>, meta tags, list cards, admin
@@ -9,7 +9,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { CKEditor } from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
-import { getPostById, createPost, updatePost, uploadBlogImage } from '../../firebase/blogService';
+import { getPostById, createPost, updatePost, uploadBlogImage } from '../../services/blogService';
 import { blogCategories } from '../../data/blogCategories';
 import { createBlock, blockTypeLabels, slugify, stripHtml } from '../../utils/blogBlocks';
 import BlogContentBlocks from '../../components/BlogContentBlocks';
@@ -21,8 +21,8 @@ const inlineEditorConfig = {
   toolbar: ['undo', 'redo', '|', 'bold', 'italic', 'underline', 'link', '|', 'bulletedList', 'numberedList', 'blockQuote'],
 };
 
-/* CKEditor upload adapter that stores images in Firebase Storage and returns their download URL */
-class FirebaseUploadAdapter {
+/* CKEditor upload adapter that stores images in Cloudinary and returns their download URL */
+class ImageUploadAdapter {
   constructor(loader) {
     this.loader = loader;
   }
@@ -38,8 +38,8 @@ class FirebaseUploadAdapter {
   }
 }
 
-function FirebaseUploadAdapterPlugin(editor) {
-  editor.plugins.get('FileRepository').createUploadAdapter = (loader) => new FirebaseUploadAdapter(loader);
+function ImageUploadAdapterPlugin(editor) {
+  editor.plugins.get('FileRepository').createUploadAdapter = (loader) => new ImageUploadAdapter(loader);
 }
 
 const todayISO = () => new Date().toISOString().slice(0, 10);
@@ -395,7 +395,7 @@ const BlogEditor = () => {
                     <CKEditor
                       editor={ClassicEditor}
                       data={block.html}
-                      config={{ extraPlugins: [FirebaseUploadAdapterPlugin] }}
+                      config={{ extraPlugins: [ImageUploadAdapterPlugin] }}
                       onChange={(event, editor) => updateBlock(block.id, { html: editor.getData() })}
                     />
                   )}

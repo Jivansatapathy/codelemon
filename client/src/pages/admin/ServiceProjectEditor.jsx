@@ -1,7 +1,7 @@
 /* Admin - Create / Edit a service page project (Featured Projects grid) */
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { getProjectById, createProject, updateProject, uploadProjectImage } from '../../firebase/projectsService';
+import { getProjectById, createProject, updateProject, uploadProjectImage } from '../../services/projectsService';
 import { servicesList } from '../../data/servicesList';
 import './Admin.css';
 

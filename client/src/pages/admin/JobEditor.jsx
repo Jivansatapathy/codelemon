@@ -1,7 +1,7 @@
 /* Admin - Create / Edit a job posting */
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { getJobById, createJob, updateJob } from '../../firebase/jobsService';
+import { getJobById, createJob, updateJob } from '../../services/jobsService';
 import './Admin.css';
 
 const emptyJob = {

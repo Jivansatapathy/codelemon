@@ -1,6 +1,6 @@
 /* Admin - Contact & Investor inquiries inbox */
 import React, { useEffect, useState } from 'react';
-import { getInquiries, markInquiryRead, deleteInquiry } from '../../firebase/inquiriesService';
+import { getInquiries, markInquiryRead, deleteInquiry } from '../../services/inquiriesService';
 import './Admin.css';
 
 const formatDate = (item) => {

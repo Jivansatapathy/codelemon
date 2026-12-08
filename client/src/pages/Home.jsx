@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { servicesList } from '../data/servicesList';
 import { sapImages } from '../data/sapConsultingData';
 import { serviceProjectsSeed } from '../data/serviceProjectsSeed';
-import { getPublishedPosts } from '../firebase/blogService';
+import { getPublishedPosts } from '../services/blogService';
 import { featuredBlog as fallbackFeatured, otherBlogs as fallbackOthers } from '../data/blogPosts';
 import { stripHtml } from '../utils/blogBlocks';
 import HomeProofSection from '../components/HomeProofSection';

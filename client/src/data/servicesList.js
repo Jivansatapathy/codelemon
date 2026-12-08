@@ -1,6 +1,6 @@
 /* Canonical list of service pages that have a "Featured Projects" grid.
    The `slug` must match both the route path in App.jsx and the `service`
-   field stored on each serviceProjects document in Firestore. */
+   field stored on each serviceProjects document in the database. */
 export const servicesList = [
   { slug: 'web-development', label: 'Web Development' },
   { slug: 'app-development', label: 'App Development' },

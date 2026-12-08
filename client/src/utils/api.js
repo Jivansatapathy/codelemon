@@ -12,10 +12,25 @@ const api = axios.create({
   timeout: 10000, // 10 second timeout
 });
 
+const TOKEN_KEY = 'adminToken';
+export const getToken = () => localStorage.getItem(TOKEN_KEY);
+export const setToken = (token) =>
+  (token ? localStorage.setItem(TOKEN_KEY, token) : localStorage.removeItem(TOKEN_KEY));
+
+api.interceptors.request.use((config) => {
+  const token = getToken();
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
 // Add error interceptor for better error handling
 api.interceptors.response.use(
   (response) => response,
   (error) => {
+    if (error.response?.status === 401 && getToken() && !error.config.url.startsWith('/auth/login')) {
+      setToken(null);
+      window.dispatchEvent(new Event('auth:expired'));
+    }
     if (error.code === 'ECONNREFUSED' || error.message === 'Network Error') {
       error.message = 'Unable to connect to the API. Check the backend server and API URL.';
     }

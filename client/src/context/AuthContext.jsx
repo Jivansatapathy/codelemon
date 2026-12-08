@@ -1,9 +1,6 @@
-/* Auth context - tracks Firebase Auth state and verifies admin status via Firestore.
-   Degrades gracefully (no user, not loading) when Firebase hasn't been configured yet. */
+/* Auth context - admin session against the Railway API. */
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from 'firebase/auth';
-import { doc, getDoc } from 'firebase/firestore';
-import { auth, db, isFirebaseConfigured } from '../firebase/config';
+import api, { getToken, setToken } from '../utils/api';
 
 const AuthContext = createContext(null);
 
@@ -17,54 +14,38 @@ export const useAuth = () => {
 
 export const AuthProvider = ({ children }) => {
   const [currentUser, setCurrentUser] = useState(null);
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [loading, setLoading] = useState(isFirebaseConfigured);
+  const [loading, setLoading] = useState(() => Boolean(getToken()));
 
   useEffect(() => {
-    if (!isFirebaseConfigured) return;
+    const signedOut = () => setCurrentUser(null);
+    window.addEventListener('auth:expired', signedOut);
 
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        try {
-          const adminDoc = await getDoc(doc(db, 'admins', user.uid));
-          setIsAdmin(adminDoc.exists());
-        } catch {
-          setIsAdmin(false);
-        }
-        setCurrentUser(user);
-      } else {
-        setCurrentUser(null);
-        setIsAdmin(false);
-      }
-      setLoading(false);
-    });
+    if (getToken()) {
+      api.get('/auth/me')
+        .then(({ data }) => setCurrentUser({ email: data.email }))
+        .catch(signedOut)
+        .finally(() => setLoading(false));
+    }
 
-    return unsubscribe;
+    return () => window.removeEventListener('auth:expired', signedOut);
   }, []);
 
   const login = async (email, password) => {
-    if (!isFirebaseConfigured) {
-      throw new Error('Firebase is not configured yet. Set VITE_FIREBASE_* values in client/.env.');
+    try {
+      const { data } = await api.post('/auth/login', { email, password });
+      setToken(data.token);
+      setCurrentUser({ email: data.email });
+    } catch (err) {
+      throw new Error(err.response?.data?.error || err.message);
     }
-    const result = await signInWithEmailAndPassword(auth, email, password);
-    const adminDoc = await getDoc(doc(db, 'admins', result.user.uid));
-    if (!adminDoc.exists()) {
-      await signOut(auth);
-      throw new Error('This account is not authorized for admin access.');
-    }
-    return result.user;
   };
 
-  const logout = () => (isFirebaseConfigured ? signOut(auth) : Promise.resolve());
-
-  const resetPassword = (email) => {
-    if (!isFirebaseConfigured) {
-      throw new Error('Firebase is not configured yet. Set VITE_FIREBASE_* values in client/.env.');
-    }
-    return sendPasswordResetEmail(auth, email);
+  const logout = async () => {
+    setToken(null);
+    setCurrentUser(null);
   };
 
-  const value = { currentUser, isAdmin, loading, login, logout, resetPassword };
+  const value = { currentUser, isAdmin: Boolean(currentUser), loading, login, logout };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

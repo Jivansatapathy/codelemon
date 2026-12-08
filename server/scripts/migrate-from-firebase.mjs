@@ -68,6 +68,9 @@ for (const name of ['blogPosts', 'jobs', 'serviceProjects', 'inquiries', 'jobApp
       const data = decodeFields(doc.fields);
       data.createdAt ||= doc.createTime;
       data.updatedAt ||= doc.updateTime;
+      if (JSON.stringify(data).includes('firebasestorage.googleapis.com')) {
+        console.warn(`  note: ${name}/${doc.name.split('/').pop()} still links to a file in Firebase Storage`);
+      }
       const id = doc.name.split('/').pop();
       await call(`${API}/content/${name}/${encodeURIComponent(id)}/import`, json('PUT', data, token));
       count += 1;

@@ -1,10 +1,10 @@
 /* Admin Dashboard - overview landing page after login */
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getAllPosts } from '../../firebase/blogService';
-import { getAllJobs } from '../../firebase/jobsService';
-import { getInquiries, getJobApplications } from '../../firebase/inquiriesService';
-import { getAllProjects } from '../../firebase/projectsService';
+import { getAllPosts } from '../../services/blogService';
+import { getAllJobs } from '../../services/jobsService';
+import { getInquiries, getJobApplications } from '../../services/inquiriesService';
+import { getAllProjects } from '../../services/projectsService';
 import './Admin.css';
 
 const AdminDashboard = () => {

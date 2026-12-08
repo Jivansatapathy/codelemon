@@ -1,7 +1,7 @@
 /* Admin - Job Postings list, with activate/deactivate and delete */
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getAllJobs, deleteJob, updateJob, createJob } from '../../firebase/jobsService';
+import { getAllJobs, deleteJob, updateJob, createJob } from '../../services/jobsService';
 import { positions as sampleJobs } from '../../data/jobsData';
 import './Admin.css';
 

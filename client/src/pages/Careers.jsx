@@ -1,9 +1,9 @@
-/* Careers page - open positions (from Firestore, falls back to static seed data), benefits, culture, application form */
+/* Careers page - open positions (from the API, falls back to static seed data), benefits, culture, application form */
 import React, { useEffect, useState } from 'react';
 import { submitApplication } from '../utils/api';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { getActiveJobs } from '../firebase/jobsService';
-import { createJobApplication } from '../firebase/inquiriesService';
+import { getActiveJobs } from '../services/jobsService';
+import { createJobApplication } from '../services/inquiriesService';
 import { positions as fallbackPositions, benefits, cultureValues } from '../data/jobsData';
 import './Careers.css';
 
@@ -95,7 +95,7 @@ const Careers = () => {
     try {
       await createJobApplication({ ...formData, resumeUrl });
     } catch {
-      // Firebase may not be configured yet
+      // The admin inbox copy is best-effort
     }
 
     form.reset(); // clears the file input, which React does not control

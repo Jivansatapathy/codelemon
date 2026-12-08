@@ -1,6 +1,6 @@
 /* Admin - Job applications inbox, with resume preview links */
 import React, { useEffect, useState } from 'react';
-import { getJobApplications, markApplicationRead, deleteJobApplication } from '../../firebase/inquiriesService';
+import { getJobApplications, markApplicationRead, deleteJobApplication } from '../../services/inquiriesService';
 import './Admin.css';
 
 const formatDate = (item) => {

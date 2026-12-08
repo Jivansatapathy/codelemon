@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { submitContact } from '../utils/api';
-import { createInquiry } from '../firebase/inquiriesService';
+import { createInquiry } from '../services/inquiriesService';
 import { sendInquiryNotification } from '../utils/emailNotify';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import './Contact.css';
@@ -48,7 +48,7 @@ const Contact = () => {
     try {
       await createInquiry({ ...formData, type: 'contact' });
     } catch {
-      // Firebase may not be configured yet
+      // The admin inbox copy is best-effort
     }
 
     try {

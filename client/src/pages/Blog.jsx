@@ -1,7 +1,7 @@
-/* Blog Page - Featured blog and grid of other blog posts, sourced from Firestore (falls back to static seed data) */
+/* Blog Page - Featured blog and grid of other blog posts, sourced from the API (falls back to static seed data) */
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getPublishedPosts } from '../firebase/blogService';
+import { getPublishedPosts } from '../services/blogService';
 import { featuredBlog as fallbackFeatured, otherBlogs as fallbackOthers } from '../data/blogPosts';
 import { stripHtml } from '../utils/blogBlocks';
 import './Blog.css';

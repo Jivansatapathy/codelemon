@@ -1,10 +1,10 @@
 /* Projects Showcase - Home page section spotlighting one project per service.
-   Pulls the first project (by `order`) for each service from Firestore, falling
+   Pulls the first project (by `order`) for each service from the database, falling
    back to the same seed data used to bootstrap the admin panel so the section
    never looks empty before anything's been added there. */
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getAllProjects } from '../firebase/projectsService';
+import { getAllProjects } from '../services/projectsService';
 import { servicesList } from '../data/servicesList';
 import { serviceProjectsSeed } from '../data/serviceProjectsSeed';
 import { useScrollReveal } from '../hooks/useScrollReveal';

@@ -1,7 +1,7 @@
 /* Admin - Blog Posts list, with publish/unpublish and delete */
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getAllPosts, deletePost, updatePost, createPost } from '../../firebase/blogService';
+import { getAllPosts, deletePost, updatePost, createPost } from '../../services/blogService';
 import { stripHtml, slugify } from '../../utils/blogBlocks';
 import { blogPostsSeed } from '../../data/blogPostsSeed';
 import './Admin.css';

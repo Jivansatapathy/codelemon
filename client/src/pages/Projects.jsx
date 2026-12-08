@@ -1,11 +1,11 @@
 /* Projects Page - Portfolio showcase sourced from the same serviceProjects
-   Firestore collection managed at /admin/projects, so anything added/edited
+   collection managed at /admin/projects, so anything added/edited
    there (per service) shows up here automatically. Falls back to the seed
-   data if Firestore is empty/unreachable. */
+   data if the database is empty/unreachable. */
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import CTASection from '../components/CTASection';
-import { getAllProjects } from '../firebase/projectsService';
+import { getAllProjects } from '../services/projectsService';
 import { servicesList } from '../data/servicesList';
 import { serviceProjectsSeed } from '../data/serviceProjectsSeed';
 import './Projects.css';

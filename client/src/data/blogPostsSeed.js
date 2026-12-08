@@ -1,4 +1,4 @@
-/* Seed data for the blogPosts Firestore collection - the same 10 posts already
+/* Seed data for the blogPosts collection - the same 10 posts already
    used as static fallback data (data/blogPosts.js), converted into the current
    block-based post schema so they're editable in the admin panel's Content
    Blocks builder instead of living only as a hardcoded fallback. */
