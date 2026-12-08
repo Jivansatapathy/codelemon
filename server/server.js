@@ -8,6 +8,8 @@ const connectDB = require('./config/db');
 const productsRoutes = require('./routes/products.route');
 const contactRoutes = require('./routes/contact.route');
 const careersRoutes = require('./routes/careers.route');
+const authRoutes = require('./routes/auth.route');
+const contentRoutes = require('./routes/content.route');
 
 const app = express();
 app.set('trust proxy', 1); // behind Railway's proxy (needed for correct client IPs in rate limiting)
@@ -34,6 +36,8 @@ app.use((req, res, next) => {
 app.use('/api/products', productsRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/careers', careersRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/content', contentRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
