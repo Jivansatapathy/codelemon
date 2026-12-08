@@ -1,6 +1,7 @@
 /* Copies the Firestore data into the Railway API. Reads Firebase only; never deletes.
-   Run from the repo root:  node server/scripts/migrate-from-firebase.mjs
-   Needs the Firebase admin login and the new Railway admin login. */
+   Run from the repo root:
+     railway run --service codelemon node server/scripts/migrate-from-firebase.mjs
+   That supplies the new admin login; only the Firebase one is asked for. */
 import { readFile } from 'node:fs/promises';
 import readline from 'node:readline';
 
@@ -48,8 +49,8 @@ const decodeFields = (fields = {}) => Object.fromEntries(Object.entries(fields).
 
 const firebaseEmail = await ask('Firebase admin email: ');
 const firebasePassword = await ask('Firebase admin password: ', true);
-const newEmail = await ask('Railway ADMIN_EMAIL: ');
-const newPassword = await ask('Railway ADMIN_PASSWORD: ', true);
+const newEmail = process.env.ADMIN_EMAIL || await ask('Railway ADMIN_EMAIL: ');
+const newPassword = process.env.ADMIN_PASSWORD || await ask('Railway ADMIN_PASSWORD: ', true);
 rl.close();
 
 const { idToken } = await call(
