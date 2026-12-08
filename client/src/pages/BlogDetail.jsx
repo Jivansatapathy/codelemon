@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import CTASection from '../components/CTASection';
+import { useSeo } from '../components/Seo';
 import BlogContentBlocks from '../components/BlogContentBlocks';
 import { getPostById, getPublishedPosts } from '../firebase/blogService';
 import { featuredBlog, otherBlogs } from '../data/blogPosts';
@@ -64,13 +65,23 @@ const BlogDetail = () => {
 
   // SEO: meta title/description fall back to the post's title/excerpt when left blank.
   // Title/excerpt may contain inline HTML (edited via CKEditor) - strip it for these plain-text contexts.
-  useEffect(() => {
-    if (!blog) return;
-    const title = stripHtml(blog.metaTitle) || stripHtml(blog.title);
-    if (title) document.title = `${title} | Code Lemon Technologies`;
-    const descTag = document.querySelector('meta[name="description"]');
-    if (descTag) descTag.setAttribute('content', stripHtml(blog.metaDescription) || stripHtml(blog.excerpt) || '');
-  }, [blog]);
+  useSeo(blog === null ? { noindex: true, title: 'Blog Post Not Found | Code Lemon Technologies' } : blog && {
+    title: `${stripHtml(blog.metaTitle) || stripHtml(blog.title)} | Code Lemon Technologies`,
+    description: stripHtml(blog.metaDescription) || stripHtml(blog.excerpt),
+    label: stripHtml(blog.title),
+    image: blog.image,
+    type: 'article',
+    article: {
+      author: stripHtml(blog.author)
+        ? { '@type': 'Person', name: stripHtml(blog.author) }
+        : { '@type': 'Organization', name: 'Code Lemon Technologies' },
+      ...(blog.createdAt?.seconds && { datePublished: new Date(blog.createdAt.seconds * 1000).toISOString() }),
+      ...(blog.updatedAt?.seconds && { dateModified: new Date(blog.updatedAt.seconds * 1000).toISOString() }),
+    },
+    faqs: (blog.faqs || [])
+      .filter((f) => f.question && f.answer)
+      .map(({ question, answer }) => ({ question, answer })),
+  });
 
   // Build the Table of Contents from headings in the rendered article body
   useEffect(() => {

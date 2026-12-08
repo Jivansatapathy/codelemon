@@ -56,10 +56,6 @@ export default function SapConsulting() {
   const [eligibilityFilter, setEligibilityFilter] = useState('all');
 
   useEffect(() => {
-    document.title = 'SAP Consulting, Implementation & Corporate Training | Code Lemon Technologies';
-  }, []);
-
-  useEffect(() => {
     const root = pageRef.current;
     if (!root) return undefined;
 

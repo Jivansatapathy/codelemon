@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { getProductBySlug, getProducts } from '../utils/api';
 import ProductCard from '../components/ProductCard';
+import { useSeo } from '../components/Seo';
 import './ProductDetail.css';
 
 const ProductDetail = () => {
@@ -43,6 +44,12 @@ const ProductDetail = () => {
 
     fetchProduct();
   }, [slug]);
+
+  useSeo(!loading && (product ? {
+    title: `${product.name} | Code Lemon Technologies`,
+    description: product.shortDescription,
+    label: product.name,
+  } : { noindex: true, title: 'Product Not Found | Code Lemon Technologies' }));
 
   if (loading) {
     return (

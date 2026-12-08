@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import ScrollToTop from './components/ScrollToTop';
+import RouteSeo from './components/Seo';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
@@ -73,6 +74,7 @@ function App() {
     <Router>
       <AuthProvider>
         <ScrollToTop />
+        <RouteSeo />
         <Routes>
           {/* Admin routes - own layout, no public Header/Footer */}
           <Route path="/admin/login" element={<AdminLogin />} />

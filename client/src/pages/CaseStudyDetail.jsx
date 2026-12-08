@@ -2,6 +2,7 @@
 import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import CTASection from '../components/CTASection';
+import { useSeo } from '../components/Seo';
 import './CaseStudyDetail.css';
 
 const CaseStudyDetail = () => {
@@ -412,6 +413,13 @@ const CaseStudyDetail = () => {
   const label = (key) => key.replace(/([A-Z])/g, ' $1').toLowerCase();
 
   useEffect(() => { window.scrollTo(0, 0); }, [id]);
+
+  useSeo(study ? {
+    title: `${study.title} | Case Study | Code Lemon Technologies`,
+    description: study.challenge.description.slice(0, 155).replace(/\s+\S*$/, '…'),
+    label: study.title,
+    image: study.image,
+  } : { noindex: true, title: 'Case Study Not Found | Code Lemon Technologies' });
 
   if (!study) {
     return (
